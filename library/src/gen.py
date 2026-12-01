@@ -143,8 +143,9 @@ def icon_item(key, title, detail, size, tsize, dsize, gap, color=BLACK, w=None):
         text('Title', title, 'h3', color, tsize) + (text('Detail', detail, 'body', color, dsize) if detail else '') + '</div>'
     return f'<div class="row" data-name="{esc(title)}" style="gap:{gap}px;align-items:flex-start;{("width:"+px(w)) if w else ""}">{inner}</div>'
 
-def artboard(aid, name, w, h, bg, inner, use, fmt):
-    return (f'<figure class="frame" id="{aid}" data-fmt="{fmt}">'
+def artboard(aid, name, w, h, bg, inner, use, fmt, client=False):
+    """client=True: a client-approved final reproduced as designed; the audit checks it for legibility only."""
+    return (f'<figure class="frame" id="{aid}" data-fmt="{fmt}"{" data-client=" + chr(34) + "1" + chr(34) if client else ""}>'
             f'<figcaption class="frame-meta"><b>{esc(name)}</b><span>{w} × {h} px{"" if use.replace(" ", "") == f"{w}×{h}" else " · " + esc(use)}</span></figcaption>'
             f'<div class="ab-wrap" style="width:{w}px;height:{h}px"><div class="ab" data-name="{esc(name)} · {w}×{h}" style="width:{w}px;height:{h}px;background:{bg}">'
             f'{inner}</div></div></figure>')

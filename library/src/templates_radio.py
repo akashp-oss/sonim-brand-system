@@ -16,20 +16,18 @@ def post(aid, name, bg, inner, use):
     F.append(('radio', artboard(aid, name, W, H, bg, inner, use, 'post')))
 
 # ================================================================ FIGMA FINALS (client-edited, 2026-12-01)
-# The client finished the carousel, listicle, tagline card and myth vs. fact carousel in Figma
-# (NEXA file, section "Social media", node 3854:3). Those are the approved versions: shown here exactly as
-# exported, full-size crops of the section render (loose layers included). Masters: reference/figma-final/radio-linkedin/.
-# They replace the coded drafts of those pieces, and the $2,600 stat card too. Note: the Figma file sets them in Inter Bold, not Akzidenz.
+# The client finished the carousel, listicle, tagline card, stat card and myth vs. fact carousel in Figma
+# (NEXA file, section "Social media", node 3854:3). Those are the approved versions, rebuilt here layer for layer
+# (live text, auto layout stacks, separate photo and vector layers) by templates_figma.poster().
+# Masters: reference/figma-final/radio-linkedin/. Note: the Figma file sets them in Inter, not Akzidenz.
+from templates_figma import poster
 FIGMA = [('rr-car-1', 'Radio carousel · 1 Cover'), ('rr-car-2', 'Radio carousel · 2 The quote'), ('rr-car-3', 'Radio carousel · 3 The switch'),
          ('rr-car-4', 'Radio carousel · 4 What they gained'), ('rr-car-5', 'Radio carousel · 5 The result'), ('rr-car-6', 'Radio carousel · 6 End slide'),
-         ('rr-list', 'Radio · 5 things to know'), ('rr-tagline', 'Radio · Radio simplicity, one rugged device'),
+         ('rr-list', 'Radio · 5 things to know'), ('rr-tagline', 'Radio · Radio simplicity, one rugged device'), ('rr-stat', 'Radio · Stat card $2,600'),
          ('rr-mf-1', 'Radio myth vs. fact · 1 Cover'), ('rr-mf-2', 'Radio myth vs. fact · 2 Myth 1'), ('rr-mf-3', 'Radio myth vs. fact · 3 Myth 2'),
          ('rr-mf-4', 'Radio myth vs. fact · 4 Myth 3'), ('rr-mf-5', 'Radio myth vs. fact · 5 End slide')]
-stat = [('radio', artboard('rr-stat', 'Radio · Stat card $2,600', W, H, WHITE, photo('Figma final', 'figma_rr_stat', 0, 0, W, H),
-                          'Final from Figma (client-edited) · exact export, reference master in reference/figma-final', 'post'))]
-F = [('radio', artboard(aid, name, W, H, WHITE, photo('Figma final', 'figma_' + aid.replace('-', '_'), 0, 0, W, H),
-                        'Final from Figma (client-edited) · exact export, reference master in reference/figma-final', 'post'))
-     for aid, name in FIGMA[:8]] + stat + [
-    ('radio', artboard(aid, name, W, H, WHITE, photo('Figma final', 'figma_' + aid.replace('-', '_'), 0, 0, W, H),
-                       'Final from Figma (client-edited) · exact export, reference master in reference/figma-final', 'post'))
-    for aid, name in FIGMA[8:]]
+DARK = {'rr-car-4', 'rr-car-5', 'rr-mf-1', 'rr-mf-2', 'rr-mf-3', 'rr-mf-4'}
+F = []
+for aid, name in FIGMA:
+    bg, inner = poster(aid, W, H, aid in DARK)
+    F.append(('radio', artboard(aid, name, W, H, bg, inner, 'Final from Figma, rebuilt as editable layers', 'post', client=True)))

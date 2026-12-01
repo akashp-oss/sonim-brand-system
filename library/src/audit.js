@@ -26,7 +26,7 @@ const MARG = { web: 12, blog: 96, doc: 60, slide: 120, post: 80, story: 80, land
     for (const f of document.querySelectorAll('.frame')) {
       if (only && !only.includes(f.id)) continue;
       const ab = f.querySelector('.ab'), W = ab.offsetWidth, H = ab.offsetHeight, m = MARG[f.dataset.fmt] || 60;
-      const issues = [];
+      const issues = [], client = !!f.dataset.client;   // client finals: legibility checks only (layout is the approved design)
       const txs = [...ab.querySelectorAll('.tx')].filter(t => t.textContent.trim() && getComputedStyle(t).visibility !== 'hidden');
       const name = t => `${t.dataset.name} "${t.textContent.trim().slice(0, 28)}"`;
       for (const t of txs) {
@@ -44,14 +44,14 @@ const MARG = { web: 12, blog: 96, doc: 60, slide: 120, post: 80, story: 80, land
         // glyphs outside the format margin (decorative full-bleed elements don't carry text)
         const sb = parseFloat(cs.fontSize) >= 120 ? parseFloat(cs.fontSize) * 0.06 : 0;   // big numerals hang into the margin by their side bearing
         if (ls.some(q => q.l < m - 2 - sb || q.r > W - m + 2 || q.t < Math.min(m, 24) - 2 || q.b > H - Math.min(m, 24) + 2)) {
-          if (!bleed(t)) issues.push(`outside ${m}px margin: ${name(t)}`);
+          if (!bleed(t) && !client) issues.push(`outside ${m}px margin: ${name(t)}`);
         }
       }
       // text hidden under something painted on top of it (photo, panel, shape): sample points along each line
       const opaque = e => { if (e.tagName === 'IMG' || e.closest('svg')) return true; const bg = getComputedStyle(e).backgroundColor;
         return bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg); };
       for (const t of txs) {
-        if (bleed(t)) continue;   // deliberate: product render over the model number
+        if (bleed(t) || client) continue;   // deliberate: product render over the model number
         t.scrollIntoView({ block: 'center', inline: 'center' });
         const rg = document.createRange(); rg.selectNodeContents(t);
         outer: for (const q of [...rg.getClientRects()].filter(q => q.width > 4)) {
@@ -68,7 +68,7 @@ const MARG = { web: 12, blog: 96, doc: 60, slide: 120, post: 80, story: 80, land
       const marks = [...ab.querySelectorAll('.logo, .icon')];
       for (let i = 0; i < txs.length; i++) {
         const li = lines(txs[i], ab);
-        for (let j = i + 1; j < txs.length; j++) {
+        for (let j = i + 1; j < txs.length && !client; j++) {
           if (txs[i].contains(txs[j]) || txs[j].contains(txs[i])) continue;
           if (bleed(txs[i]) && bleed(txs[j])) continue;
           const lj = lines(txs[j], ab);
@@ -80,7 +80,7 @@ const MARG = { web: 12, blog: 96, doc: 60, slide: 120, post: 80, story: 80, land
       const C = Math.round(m * 0.4);
       const feet = [...ab.querySelectorAll('[data-name="Footer"], .logo')].filter(e => R(e, ab).t > H * 0.75);
       const content = [...ab.querySelectorAll('.tx, .icon, .shape, .photo, .rugged, [data-name="Icon tiles"]')];
-      for (const ft of feet) {
+      for (const ft of client ? [] : feet) {
         const fr = R(ft, ab);
         for (const c of content) {
           if (ft.contains(c) || c.contains(ft) || c.closest('[data-name="Footer"]')) continue;
@@ -94,7 +94,7 @@ const MARG = { web: 12, blog: 96, doc: 60, slide: 120, post: 80, story: 80, land
         }
       }
       // logos and icons sit inside the margin (logos) / the artboard (icons)
-      for (const lg of ab.querySelectorAll('.logo')) { const q = R(lg, ab), mm = Math.min(m, 24);
+      for (const lg of client ? [] : ab.querySelectorAll('.logo')) { const q = R(lg, ab), mm = Math.min(m, 24);
         if (q.l < Math.min(m, 40) - 2 || q.r > W - Math.min(m, 40) + 2 || q.t < mm - 2 || q.b > H - mm + 2) issues.push(`logo outside margin at ${Math.round(q.l)},${Math.round(q.t)}`); }
       for (const ic of ab.querySelectorAll('.icon')) { const q = R(ic, ab); if (q.l < 0 || q.t < 0 || q.r > W || q.b > H) issues.push(`icon outside artboard: ${ic.dataset.name}`); }
       for (const im of ab.querySelectorAll('img')) if (!im.complete || !im.naturalWidth) issues.push(`broken image: ${im.dataset.name}`);

@@ -30,6 +30,12 @@ FONT_FACES = ''.join(
     f'@font-face{{font-family:"Akzidenz-Grotesk Pro";font-style:normal;font-weight:{w};font-display:block;'
     f'src:url(data:font/otf;base64,{base64.b64encode(open(HERE / "fonts" / f"AkzidenzGroteskPro-{n}.otf", "rb").read()).decode()}) format("opentype")}}'
     for w, n in ((400, 'Regular'), (700, 'Bold')))
+# Fonts the client's Figma posters use (templates_figma.py), embedded so those posters render as designed.
+# SIL Open Font License 1.1 (Fontsource builds, latin subset). Arial falls back to Liberation Sans / Helvetica.
+FONT_FACES += ''.join(
+    f'@font-face{{font-family:"{fam}";font-style:normal;font-weight:{w};font-display:block;'
+    f'src:url(data:font/woff2;base64,{base64.b64encode(open(HERE / "fonts" / f"{key}-latin-{w}-normal.woff2", "rb").read()).decode()}) format("woff2")}}'
+    for fam, key, ws in (('Inter', 'inter', (400, 700, 800)), ('Roboto', 'roboto', (400, 700, 800)), ('Alumni Sans', 'alumni-sans', (700,))) for w in ws)
 
 CSS = r"""
 :root{--red:#CF102D;--black:#000;--gray:#E5ECEE;--white:#fff;--line:#E5ECEE;--ui:"Akzidenz-Grotesk Pro",sans-serif;--head:"Akzidenz-Grotesk Pro",sans-serif;--body:"Akzidenz-Grotesk Pro",sans-serif;--top:64px;--side:288px;--bg:#F5F5F5}
