@@ -16,6 +16,8 @@ F = []
 # (whitepaper/src/Sonim_EMS_Whitepaper.html), so the library, the PDF and the editor are the same pages
 import templates_wpdoc as TW
 F.extend(TW.EMS)
+# Radio replacement white paper (5 pages, client-approved V7 layout: no red closing band, full-bleed photo close)
+F.extend(TW.RR)
 
 # ---------------------------------------------------------------- PRESENTATION 1920x1080
 X, M = 24, 120

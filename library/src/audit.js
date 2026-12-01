@@ -34,7 +34,8 @@ const MARG = { web: 12, blog: 96, doc: 60, slide: 120, post: 80, story: 80, land
         const r = R(t, ab), ls = lines(t, ab);
         if (fs < 12) issues.push(`font ${fs}px < 12: ${name(t)}`);
         // bold under 16 px; inline emphasis spans inherit, so check the element and its spans
-        if (fs < 16 && fw >= 600) issues.push(`bold at ${fs}px: ${name(t)}`);
+        // white papers follow the client-approved V7 rule: bold is fine down to body size (12px)
+        if (fs < (t.closest('.wpdoc') ? 11.9 : 16) && fw >= 600) issues.push(`bold at ${fs}px: ${name(t)}`);
         for (const q of ls) if (q.l < -1 || q.t < -1 || q.r > W + 1 || q.b > H + 1) { issues.push(`outside artboard: ${name(t)}`); break; }
         if ((cs.overflow !== 'visible' || t.style.height) && (t.scrollHeight > t.clientHeight + 2 || t.scrollWidth > t.clientWidth + 2)) issues.push(`clipped by own box: ${name(t)}`);
         if (ls.some(q => q.r > r.r + 2)) issues.push(`runs past its box: ${name(t)}`);
