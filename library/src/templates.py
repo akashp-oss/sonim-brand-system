@@ -320,6 +320,12 @@ F.extend(TP.F)
 _p = [s[0] for s in SECTION_META].index('radio') + 1
 SECTION_META[_p:_p] = TP.SECTION_META_EXTRA
 
+# Client-made social posts finished in Figma (XP3plus 5G launch, XP5plus 5G, XP Pro Thermal, moments)
+import templates_figma as TF
+F.extend(TF.F)
+_f = [s[0] for s in SECTION_META].index('radio') + 1
+SECTION_META[_f:_f] = TF.SECTION_META_EXTRA
+
 # official client assets (Logo/, Icons/, Rugged Template/) as reference artboards
 import templates_assets as TA
 F.extend(TA.F)

@@ -347,6 +347,11 @@ no attribution required; photo ID in each `S0x_…_pexels-<id>.jpg` file name). 
   brand icons → v2 spacing/font fixes (genuine Arial) → content-only Word file → editor (Figma-style,
   auto layout, locking, self-contained save).
 - 2026-09-25 — Brand template library (38 templates, Figma import view) → repo organised and pushed.
+- 2026-12-01 — All client-made posts in the Figma "Social media" section added to the library as image artboards
+  (templates_figma.py), grouped: XP3plus 5G · Verizon launch (17, variants side by side), XP5plus 5G · social (4),
+  XP Pro Thermal · launch (1), Moments (2). Firefighter and Reddit posts and the edited $2,600 card sit on the page
+  above the section, not inside it, so they were exported separately. No exact duplicates: "twins" are dark/light
+  or flip open/closed variants. Raw source photos on the canvas left out. Masters: reference/figma-final/<section>/.
 - 2026-12-01 — Radio LinkedIn set: client finished it in Figma (NEXA file, section "Social media", 3854:3). Finals
   saved as exact 1080×1350 renders in reference/figma-final/radio-linkedin/ (cropped from a full-size section render
   so loose layers are included) and shown in the library in place of the coded drafts: carousel (6), listicle,
