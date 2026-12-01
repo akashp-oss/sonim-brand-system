@@ -347,6 +347,11 @@ no attribution required; photo ID in each `S0x_…_pexels-<id>.jpg` file name). 
   brand icons → v2 spacing/font fixes (genuine Arial) → content-only Word file → editor (Figma-style,
   auto layout, locking, self-contained save).
 - 2026-09-25 — Brand template library (38 templates, Figma import view) → repo organised and pushed.
+- 2026-12-01 — Radio LinkedIn set: client finished it in Figma (NEXA file, section "Social media", 3854:3). Finals
+  saved as exact 1080×1350 renders in reference/figma-final/radio-linkedin/ (cropped from a full-size section render
+  so loose layers are included) and shown in the library in place of the coded drafts: carousel (6), listicle,
+  new tagline card, 5-slide myth vs. fact. The coded stat card stays. Figma set them in Inter Bold (not Akzidenz);
+  slide 2 photo carries an iStock watermark (comp image).
 - 2026-11-27 — RPS series round 3 (client: icons/white tiles clunky, numbers random): one fixed grid on every post
   (templates_rps.py header): visual zone 0–620, label/headline 680, RPS icon top-right 920/680 with no tile, spec
   number at 950, spec line at 1110, footer. Intro: 12 RPS icons on an even 4×3 grid on Sonim Gray.
