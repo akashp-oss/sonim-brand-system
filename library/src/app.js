@@ -109,5 +109,22 @@
   $('.scrim').onclick=closeNav; $$('.nav-item').forEach(n=>n.addEventListener('click',closeNav));
 
   function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),2600); }
+
+  /* ---------- search + device filter (top of the canvas); "/" focuses search, Esc clears it ---------- */
+  (function(){ const q=$('#q'); if(!q) return; let dev='';
+    function apply(){
+      const words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean); let n=0, total=0;
+      $$('.frame').forEach(f=>{ total++; const ok=(!dev || (f.dataset.devices||'').split('|').includes(dev)) && words.every(w=>(f.dataset.q||'').includes(w));
+        f.classList.toggle('filtered',!ok); if(ok) n++; });
+      $$('.lib-section').forEach(sec=>{ const k=$$('.frame:not(.filtered)',sec).length; sec.classList.toggle('filtered',!k);
+        const a=$(`.nav-item[data-sec="${sec.id.slice(4)}"]`); if(a){ a.classList.toggle('filtered',!k); $('em',a).textContent=k; } });
+      $('#found').textContent = (words.length||dev) ? `${n} of ${total} templates` : `${total} templates`;
+      document.body.classList.toggle('no-results', !n); layout(); }
+    q.addEventListener('input',apply);
+    q.addEventListener('keydown',e=>{ if(e.key==='Escape'){ q.value=''; apply(); q.blur(); } });
+    $$('.dchip').forEach(b=>b.onclick=()=>{ dev=b.dataset.dev; $$('.dchip').forEach(x=>x.classList.toggle('on',x===b)); apply(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='/' && document.activeElement!==q && !e.target.isContentEditable && !/INPUT|TEXTAREA/.test(e.target.tagName)){ e.preventDefault(); q.focus(); } });
+    apply();
+  })();
   window.lib={layout,setFigma};
 })();

@@ -343,3 +343,29 @@ import templates_blog as TB
 F.extend(TB.F)
 _j = [s[0] for s in SECTION_META].index('social') + 1
 SECTION_META[_j:_j] = TB.SECTION_META_EXTRA
+
+# ---------------------------------------------------------------- organise by format, not by product or campaign
+# Product / campaign sets (radio, rps, xp3, xp5s, xppt, moments) are folded into the format sections; the search box
+# and the device filter in the library (build.py) find them again by name, copy or device.
+def _format_of(sid, h):
+    aid = re.search(r'id="([^"]+)"', h).group(1)
+    w, hh = map(int, re.search(r'(\d+) × (\d+) px', h).groups())
+    if re.match(r'rr-(car|mf)-', aid): return 'carousel'
+    if aid == 'xppt-banner': return 'banners'
+    if aid == 'xp5s-web': return 'web'
+    if hh >= w * 1.6: return 'stories'
+    if w > hh * 1.3: return 'social'
+    return 'ig'
+_FOLD = {'radio', 'rps', 'xp3', 'xp5s', 'xppt', 'moments'}
+F = [(_format_of(s, h) if s in _FOLD else s, h) for s, h in F]
+_TITLES = {
+    'wp': ('Whitepapers', 'Long-form print and PDF. 45 pt margins, 12-column grid, notch-anchored headlines.'),
+    'slides': ('Presentations', '16:9 master slides: label, bold headline with a red key phrase, one idea per slide.'),
+    'ig': ('Social posts', 'Single feed posts, 4:5 and square: campaign posts, product posts, series and client finals.'),
+    'carousel': ('Carousels', 'Multi-slide document posts for LinkedIn and Instagram. Upload LinkedIn carousels as a PDF.'),
+    'social': ('Landscape posts', 'Link posts, quote cards, page covers, event cards and landscape product posts for LinkedIn, Facebook and X.'),
+    'stories': ('Stories', '9:16 with platform safe zones: keep type and logo out of the top 250 px and bottom 340 px.'),
+}
+SECTION_META = [(sid, *_TITLES.get(sid, (t, i))) for sid, t, i in SECTION_META if sid not in _FOLD]
+_order = ['wp', 'slides', 'ig', 'carousel', 'social', 'stories']
+SECTION_META.sort(key=lambda m: _order.index(m[0]) if m[0] in _order else len(_order))
