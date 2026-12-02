@@ -45,7 +45,8 @@ def pages(src_name, id_prefix, title, uses):
     S = f'.ab .wpdoc.wp-{id_prefix}'          # each paper's stylesheet only reaches its own pages
     html = open(WP / src_name).read().replace('{{LOGO}}', LOGO)
     html = re.sub(r'\{\{icon:([a-z0-9-]+)\}\}', lambda m: ICONS_ALL.get(m.group(1), m.group(0)), html)
-    css = open(WP / 'assets/sonim-whitepaper.css').read() + '\n'.join(re.findall(r'<style>(.*?)</style>', html, flags=re.S))
+    sheets = re.findall(r'<link rel="stylesheet" href="(assets/[^"]+\.css)">', html) or ['assets/sonim-whitepaper.css']
+    css = '\n'.join(open(WP / f).read() for f in sheets) + '\n'.join(re.findall(r'<style>(.*?)</style>', html, flags=re.S))
     style = f'<style>{RESET(S)}{_scope_css(css, S)}{PLACE(S)}</style>'
     def img(m):
         path = m.group(1); key = 'wp_' + re.sub(r'[^a-z0-9]+', '_', path.rsplit('/', 1)[-1].rsplit('.', 1)[0].lower())
@@ -61,7 +62,7 @@ def pages(src_name, id_prefix, title, uses):
     out = []
     for n, sec in enumerate(re.findall(r'<section class="page[^"]*">.*?</section>', html, flags=re.S)):
         sec = re.sub(r'src="(assets/img/[^"]+)"', img, sec)
-        aid, name, use = uses[n]
+        aid, name, use = uses[n] if n < len(uses) else (f'p{n + 1}', f'Page {n + 1}', 'Interior page')
         inner = f'{style if n == 0 else ""}<div class="wpdoc wp-{id_prefix} abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px">{sec}</div>'
         out.append(('wp', artboard(f'{id_prefix}-{aid}', f'{title} · {name}', 816, 1056, WHITE, inner, use, 'doc')))
     return out, style
@@ -81,3 +82,12 @@ RR, _style = pages('Sonim_Radio_Replacement_Whitepaper.html', 'rr', 'Radio repla
     ('stack', 'Solution stack', 'Interior · devices, networks, applications, accessories'),
     ('story', 'Closing photo page', 'Full-bleed photo with the closing message (replaces the red band)')])
 RR = [(s, h.replace('<div class="wpdoc wp-rr abs"', _style + '<div class="wpdoc wp-rr abs"', 1) if i else h) for i, (s, h) in enumerate(RR)]
+
+# Long-form case study (whitepaper/src/case-studies/*.html → scripts/paginate.js → Sonim_CaseStudy_*.html): page count varies
+CS, _style = pages('Sonim_CaseStudy_Disney_Marathon.html', 'cs', 'Case study · Marathon (FLORIAN + XP Pro)', [
+    ('opening', 'Opening page', 'US Letter · hero, co-brand with customer logo slot, title, at-a-glance sidebar, Challenge starts'),
+    ('p2', 'Page 2', 'Challenge continues (pain-point cards) · Solution block'),
+    ('p3', 'Page 3', 'Solution continues · Why Sonim block'),
+    ('p4', 'Page 4', 'Results block: stats, outcome cards, customer quote'),
+    ('p5', 'Closing page', 'Results end, About Sonim, closing photo')])
+CS = [(s, h.replace('<div class="wpdoc wp-cs abs"', _style + '<div class="wpdoc wp-cs abs"', 1) if i else h) for i, (s, h) in enumerate(CS)]

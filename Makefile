@@ -18,6 +18,8 @@ library:          ## library/dist/Sonim_Brand_Template_Library.html
 whitepaper:       ## PDFs for the white paper, blank template and design system
 	node whitepaper/scripts/render.js whitepaper/src/Sonim_EMS_Whitepaper.html whitepaper/dist/Sonim_EMS_Whitepaper_Connected_Care_in_Motion.pdf
 	node whitepaper/scripts/render.js whitepaper/src/Sonim_Radio_Replacement_Whitepaper.html whitepaper/dist/Sonim_Radio_Replacement_Whitepaper.pdf
+	node whitepaper/scripts/paginate.js whitepaper/src/case-studies/disney-marathon.html
+	node whitepaper/scripts/render.js whitepaper/src/Sonim_CaseStudy_Disney_Marathon.html whitepaper/dist/Sonim_CaseStudy_Disney_Marathon.pdf
 	node whitepaper/scripts/render.js whitepaper/src/whitepaper-template.html whitepaper/dist/Sonim_Whitepaper_Template_Blank.pdf
 	node whitepaper/scripts/render.js whitepaper/src/design-system.html whitepaper/dist/Sonim_Whitepaper_Design_System.pdf "" .sheet
 	rm -f whitepaper/src/*.built.html

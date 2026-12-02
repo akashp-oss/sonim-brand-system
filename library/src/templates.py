@@ -18,6 +18,8 @@ import templates_wpdoc as TW
 F.extend(TW.EMS)
 # Radio replacement white paper (5 pages, client-approved V7 layout: no red closing band, full-bleed photo close)
 F.extend(TW.RR)
+# Long-form case study template (repeatable Challenge / Solution / Why Sonim / Results blocks, paginated)
+F.extend(TW.CS)
 
 # ---------------------------------------------------------------- PRESENTATION 1920x1080
 X, M = 24, 120
