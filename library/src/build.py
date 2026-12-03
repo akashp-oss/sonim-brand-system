@@ -205,7 +205,7 @@ body.editing .ab img{cursor:copy}
   .seg,.sep{display:none}
 }
 @media (max-width:640px){
-  .topbar .brand b,#btn-guides,#btn-save,#btn-plugin{display:none}
+  .topbar .brand b,#btn-guides,#btn-save,#btn-plugin,#btn-ai{display:none}
   .canvas{padding:24px 16px 80px}.sec-head{margin-left:-16px;gap:8px}.sec-head h2{font-size:30px}
   .frame-tools{opacity:1;transform:none}
 }
@@ -281,6 +281,7 @@ page = f"""<!doctype html>
   <button class="btn" id="btn-guides" title="Show margins and story safe zones">Guides</button>
   <button class="btn" id="btn-edit" title="Edit text and replace images">Edit</button>
   <button class="btn" id="btn-save" title="Save a self-contained copy with your edits">Save file</button>
+  <a class="btn" id="btn-ai" href="Sonim_Join_Text_Lines.jsx" download title="Illustrator script: open a library PDF in Illustrator, then File › Scripts › Other Script… joins each paragraph's lines into one editable text box">Illustrator script</a>
   <a class="btn" id="btn-plugin" href="Sonim_Figma_Plugin.zip" download title="Figma plugin for “Copy for Figma”: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest and pick manifest.json">Figma plugin</a>
   <button class="btn red" id="btn-figma" title="True size, no labels: use this view for HTML to Figma import">Figma import view</button>
 </header>
@@ -320,3 +321,5 @@ import zipfile
 with zipfile.ZipFile(HERE.parent / 'dist' / 'Sonim_Figma_Plugin.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for name in ('manifest.json', 'code.js', 'ui.html', 'README.md'):
         z.write(HERE.parent.parent / 'figma-plugin' / name, 'Sonim_Figma_Plugin/' + name)
+import shutil
+shutil.copy(HERE.parent.parent / 'illustrator' / 'Sonim_Join_Text_Lines.jsx', HERE.parent / 'dist' / 'Sonim_Join_Text_Lines.jsx')
