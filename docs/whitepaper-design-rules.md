@@ -51,6 +51,7 @@ The values below were measured from those files (Illustrator PDF geometry). They
 - **Fill the page:** content runs down to about 17pt above the logo (y ≈ 966 px). Spread leftover space between sections, but never more than about 43pt per gap (V7 gaps run 22–43pt), and never between a lead and the block that belongs to it. On a page with a photo, the photo takes the spare height instead.
   - In code: `.page.v2` with `<div class="grow">` between sections (`Sonim_Radio_Replacement_Whitepaper_V2.html`).
 - **Inside containers:** centre icons and captions in tiles and icon rows.
+- **Divider rules** sit exactly midway between the blocks they separate (22pt + rule + 22pt). This applies to stretching gaps too.
 
 ## 2. Type scale (Akzidenz-Grotesk Pro only)
 

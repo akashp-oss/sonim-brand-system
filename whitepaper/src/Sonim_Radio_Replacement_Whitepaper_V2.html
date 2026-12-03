@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Radio replacement with the Sonim XP Series and push-to-talk over cellular — Sonim white paper V2</title>
+<title>Radio simplicity, broadband capability — Sonim white paper V2</title>
 <link rel="stylesheet" href="assets/sonim-whitepaper.css">
 <style>
   /* Radio replacement white paper V2 (Dec 2026).
@@ -27,12 +27,14 @@
      minimum between sections; sections spread so every page fills down to the footer like the finals. */
   .page.v2 { display: flex; flex-direction: column; padding-bottom: 68pt; }   /* content ends ~17pt above the logo, as in V7 */
   .page.v2 > .grow { flex: 1 1 0; min-height: var(--s5); max-height: 43pt; }   /* V7 section gaps: 22-43pt */
-  .page.v2 .sec-top { padding-top: var(--s4); border-top: .75pt solid var(--rule); }
+  /* Divider rules sit exactly midway between the blocks they separate: a fixed divider (.sep) is 22pt + rule + 22pt;
+     a stretching one (.grow.rule-mid) keeps its rule centred however much it grows. */
+  .page.v2 .sep { height: 44pt; flex: none; }
+  .page.v2 .sep, .page.v2 .grow.rule-mid { background: linear-gradient(var(--rule), var(--rule)) no-repeat center / 100% .75pt; }
+  .page.v2 > .grow.rule-mid { min-height: 44pt; max-height: 64pt; }
 
   /* p1 cover */
-  .cover-photo { height: 404pt; }   /* takes the cover's spare height, so the text keeps its rhythm */
-  .cover-title .display { font-size: 48pt; line-height: 46pt; letter-spacing: -0.035em; }
-  .cover-title .sub { margin-top: 8pt; font-size: var(--h1-size); line-height: var(--h1-lead); letter-spacing: var(--h1-track); font-weight: 700; color: var(--sonim-red); max-width: 470pt; }
+  .cover-photo { height: 430pt; }   /* takes the cover's spare height, so the text keeps its rhythm */
   .reasons4 { display: flex; justify-content: space-between; align-items: flex-start; }   /* each item hugs its icon and label; equal space between */
   .reasons4 > div { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6pt; }
   .reasons4 .ico { width: 38pt; height: 38pt; }
@@ -114,14 +116,14 @@
 <!-- ================= PAGE 1 · Cover ================= -->
 <section class="page v2 frame-b notch-in-image">
   <div class="photo cover-photo bleed-top"><img src="assets/img/rr2/firefighter_radio.jpg" alt="Firefighter using a two-way radio in front of a fire truck" style="object-position: 50% 30%"></div>
-  <div class="img-notch" style="top: 121pt"></div>
+  <div class="img-notch" style="top: 134pt"></div>
   <div class="notch-anchor cover-title" style="margin-top: 26pt;">
     <div class="label">White paper · Radio replacement</div>
-    <h1 class="display" style="margin-top: 8pt;">Radio replacement</h1>
-    <div class="sub">with the Sonim XP Series and <span style="white-space:nowrap">push-to-talk</span> over cellular.</div>
+    <h1 class="display" style="margin-top: 8pt;">Radio simplicity.<br><span class="em">Broadband capability.</span></h1>
     <p class="lead" style="margin-top: 12pt; max-width: 480pt;">Interoperability, price, application support, and accessory support are some of the key reasons why using the Sonim XP Series of rugged phones as a PTT over cellular (PTToC) solution is a great replacement or addition to your existing radio solution.</p>
   </div>
-  <div class="reasons4 sec-top" style="margin-top: var(--s5);">
+  <div class="sep"></div>
+  <div class="reasons4">
     <div><span class="ico">{{icon:wireless-hub}}</span><b>Interoperability</b></div>
     <div><span class="ico">{{icon:cost-down}}</span><b>Price</b></div>
     <div><span class="ico">{{icon:software}}</span><b>Application support</b></div>
@@ -142,8 +144,8 @@
     <p>However, with the tremendous advances in cellular communications and low-cost devices with multi-faceted capabilities, moving beyond a simple verbal exchange can be just as important during emergency and/or business-critical situations.</p>
   </div>
 
-  <div class="grow"></div>
-  <div class="sec-top">
+  <div class="grow rule-mid"></div>
+  <div>
   <div class="label">Interoperability</div>
   <div class="bigq" style="margin-top: 8pt; max-width: 470pt;">The XP Series with PTToC can work alongside existing LMR systems, allowing organizations to modernize communications <span class="em">without requiring an all-or-nothing transition away from radio.</span></div>
 
@@ -182,7 +184,8 @@
     <h1 class="h1" style="margin-top: 4pt;">Those costs can <span class="em">add up quickly.</span></h1>
   </div>
   <p class="lead" style="margin-top: 14pt; max-width: 520pt;">Traditional LMR systems can require significant investment in radios, repeaters, towers, and ongoing maintenance. As organizations grow, those costs can add up quickly, whether they are investing in infrastructure or paying recurring costs to rent LMR devices.</p>
-  <div class="cases sec-top" style="margin-top: var(--s5);">
+  <div class="sep"></div>
+  <div class="cases">
     <article>
       <div class="tag">Case study 01 · School bus fleet, Midwest</div>
       <div class="stat" style="margin-top: 6pt;"><div class="n">$130,000+</div></div>
@@ -218,8 +221,8 @@
     </div>
     <div><div class="device-tile"><img src="assets/img/rr2/xp5plus_5g.png" alt="Sonim XP5plus 5G"></div><div class="cap">Sonim XP5plus 5G</div></div>
   </div>
-  <div class="grow"></div>
-  <div class="features sec-top">
+  <div class="grow rule-mid"></div>
+  <div class="features">
     <div><span class="ico">{{icon:rps-general}}</span><span><b>Military rated</b>Tested with industry-leading Rugged Performance Standards in mind.</span></div>
     <div><span class="ico">{{icon:spray}}</span><span><b>Aggressively cleaned</b>From simple soap and water to bleach and isopropyl alcohol.</span></div>
     <div><span class="ico">{{icon:warranty-3yr}}</span><span><b>3-year robust warranty</b>Clean away without worry that you’ll ruin your device or lose your warranty.</span></div>
