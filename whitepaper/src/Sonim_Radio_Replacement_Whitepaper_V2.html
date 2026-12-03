@@ -33,8 +33,7 @@
   .cover-photo { height: 372pt; }
   .cover-title .display { font-size: 48pt; line-height: 46pt; letter-spacing: -0.035em; }
   .cover-title .sub { margin-top: 8pt; font-size: var(--h1-size); line-height: var(--h1-lead); letter-spacing: var(--h1-track); font-weight: 700; color: var(--sonim-red); max-width: 470pt; }
-  .reasons4 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; }
-  .reasons4 > div + div { border-left: .75pt solid var(--rule); }
+  .reasons4 { display: flex; justify-content: space-between; align-items: flex-start; }   /* each item hugs its icon and label; equal space between */
   .reasons4 > div { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6pt; }
   .reasons4 .ico { width: 38pt; height: 38pt; }
   .reasons4 b { display: block; font-size: var(--h3-size); line-height: var(--h3-lead); white-space: nowrap; }
