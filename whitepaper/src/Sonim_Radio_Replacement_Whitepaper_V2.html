@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Radio replacement with the Sonim XP Series and push-to-talk over cellular — Sonim white paper V2</title>
+<link rel="stylesheet" href="assets/sonim-whitepaper.css">
+<style>
+  /* Radio replacement white paper V2 (Dec 2026).
+     CONTENT: every section of the sonimtech.com blog "Radio Replacement with the Sonim XP Series and Push to Talk over
+     Cellular", in the blog's own words, shortened by cutting only. Headings are the blog's headings or phrases
+     lifted from the section they open. Nothing is added that the blog does not say.
+     IMAGES: the photos and product cut-outs of the designer's V1 (reference/Radio Replacement Whitepaper V1/),
+     taken at full resolution from the files embedded in it (assets/img/rr2/).
+     FRAME: Inova V3 frame as in V1 (logo bottom-left, copyright bottom-right). Approved type scale. One notch per
+     page; tall photos on the left edge carry it, white and centred. */
+  :root { --ink-lead: #515151; }
+  .ico { display: inline-block; line-height: 0; }
+  .ico svg { width: 100%; height: 100%; }
+  .lead { color: var(--ink-lead); }
+  p b, p strong, li b { color: var(--sonim-black); font-weight: 700; }
+  .page p + p { margin-top: 8pt; }
+  .page-note { color: var(--ink-lead); }
+  .rule-top { border-top: .75pt solid var(--rule); }
+  .h3 { color: var(--sonim-black); }
+
+  /* p1 cover */
+  .cover-photo { height: 372pt; }
+  .cover-title .display { font-size: 48pt; line-height: 46pt; letter-spacing: -0.035em; }
+  .cover-title .sub { margin-top: 8pt; font-size: var(--h1-size); line-height: var(--h1-lead); letter-spacing: var(--h1-track); font-weight: 700; color: var(--sonim-red); max-width: 470pt; }
+  .reasons4 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter); margin-top: 22pt; padding-top: 12pt; }
+  .reasons4 > div { display: grid; grid-template-columns: 36pt 1fr; column-gap: 8pt; align-items: start; }
+  .reasons4 .ico { width: 36pt; height: 36pt; margin-top: -6pt; color: var(--sonim-red); }
+  .reasons4 b { display: block; font-size: var(--h3-size); line-height: var(--h3-lead); }
+  .reasons4 span.pg { font-size: 9pt; line-height: 12pt; color: var(--ink-lead); }
+  .reasons-h { margin-top: 20pt; font-size: 9.375pt; line-height: 12pt; color: var(--ink-lead); }
+
+  /* p2 interoperability diagram */
+  .bigq { position: relative; padding-left: 14pt; font-size: var(--quote-size); line-height: var(--quote-lead); font-weight: 700; letter-spacing: -0.01em; }
+  .bigq::before { content: ""; position: absolute; left: 0; top: 2pt; bottom: 2pt; width: 3pt; background: var(--sonim-red); }
+  .diagram { background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: 16pt; }
+  .diagram .flow3 { display: grid; grid-template-columns: 1fr 22pt 1fr 22pt 1fr; align-items: center; }
+  .diagram .node { background: var(--white); padding: 11pt 10pt 10pt; text-align: center; min-height: 96pt; }
+  .diagram .node .ico { width: 46pt; height: 46pt; display: block; margin: -6pt auto 0; }
+  .diagram .node b { display: block; font-size: 10.5pt; line-height: 13pt; }
+  .diagram .node span { display: block; margin-top: 3pt; font-size: 9pt; line-height: 11.5pt; color: var(--ink-lead); }
+  .diagram .node.hub { box-shadow: inset 0 0 0 1.5pt var(--sonim-red); }
+  
+  
+  .diagram .arrow { color: var(--sonim-red); line-height: 0; padding: 0 3pt; } .diagram .arrow svg { width: 100%; height: 10pt; display: block; }
+  .diagram .adds { display: grid; grid-template-columns: auto repeat(4, 1fr); column-gap: 12pt; align-items: center; margin-top: 12pt; padding-top: 10pt; border-top: .75pt solid rgba(0,0,0,.15); font-size: 9pt; line-height: 11.5pt; }
+  .diagram .adds > b { font-size: 9pt; }
+  .diagram .adds > div { display: grid; grid-template-columns: 24pt 1fr; column-gap: 5pt; align-items: center; }
+  .diagram .adds .ico { width: 24pt; height: 24pt; color: var(--sonim-red); }
+
+  /* p3 cost */
+  .bus-photo { height: 236pt; }
+  .cases { display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; margin-top: 16pt; padding-top: 14pt; }
+  .cases .stat .n { font-size: 37.5pt; line-height: 37.5pt; }
+  .cases .h2 { margin: 6pt 0 8pt; }
+  .cases .tag { font-size: 9.375pt; line-height: 12pt; color: var(--sonim-red); }
+
+  /* p4 rugged + public safety */
+  .rugged-grid { display: grid; grid-template-columns: 1fr 168pt; column-gap: 22pt; margin-top: 12pt; align-items: start; }
+  .device-tile { background: var(--sonim-gray); height: 196pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
+  .device-tile img { height: 100%; width: auto; }
+  .device-tile + .cap { margin-top: 5pt; font-size: 9pt; line-height: 11.5pt; color: var(--ink-lead); }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 14pt; padding-top: 12pt; }
+  .features > div { display: grid; grid-template-columns: 36pt 1fr; column-gap: 8pt; align-items: start; font-size: 9.375pt; line-height: 12.5pt; }
+  .features .ico { width: 36pt; height: 36pt; margin-top: -5pt; color: var(--sonim-red); }
+  .features b { display: block; }
+  .carriers { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 10pt; }
+  .carriers div { padding-top: 7pt; border-top: 2pt solid var(--sonim-red); font-size: var(--h3-size); line-height: var(--h3-lead); font-weight: 700; }
+
+  /* p5 applications */
+  .apps { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22pt; margin-top: 14pt; }
+  .apps > div { padding: 10pt 0 11pt; border-top: .75pt solid var(--rule); }
+  .apps .h3 { display: flex; align-items: center; gap: 7pt; margin-bottom: 3pt; }
+  .apps .h3 .ico { width: 26pt; height: 26pt; margin: -5pt -2pt -5pt 0; color: var(--sonim-red); }
+  .apps p { font-size: 9.375pt; line-height: 13pt; }
+  .apps .free { margin-left: auto; font-size: 9.375pt; line-height: 12pt; font-weight: 400; color: var(--sonim-red); }
+
+  /* p6 accessories */
+  .acc-row { display: grid; grid-template-columns: 132pt 1fr; column-gap: 20pt; padding: 10pt 0; border-top: .75pt solid var(--rule); align-items: start; }
+  .acc-row .tile { background: var(--sonim-gray); height: 100pt; display: flex; align-items: center; justify-content: center; padding: 10pt; }
+  .acc-row .tile img { height: 100%; width: auto; }
+  .acc-row .tile.text { flex-direction: column; justify-content: center; align-items: flex-start; padding: 12pt 14pt; }
+  .acc-row .tile.text .ico { width: 54pt; height: 54pt; margin: -8pt 0 0 -8pt; }
+  .acc-row .tile.text span { font-size: 9pt; line-height: 11.5pt; color: var(--ink-lead); }
+  .acc-row .h2 { margin-bottom: 5pt; }
+  .acc-row.shop { align-items: center; padding-top: 10pt; }
+  .acc-row .tile.small { height: 54pt; }
+
+  /* p7 closing: photo + gray band */
+  .close-photo { height: 330pt; }
+  .band { position: absolute; left: 0; right: 0; top: 330pt; bottom: 0; background: var(--sonim-gray); padding: 26pt var(--m-x) 0; }
+  .band-grid { display: grid; grid-template-columns: 1fr 186pt; column-gap: 24pt; }
+  .band .h1 { margin-top: 4pt; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 8pt; align-items: end; margin-top: 6pt; }
+  .trio figure { text-align: center; }
+  .trio img { height: 112pt; width: auto; display: block; margin: 0 auto; }
+  .trio figcaption { margin-top: 6pt; font-size: 9pt; line-height: 11pt; font-weight: 700; }
+  .cta { margin-top: 12pt; padding-top: 10pt; border-top: .75pt solid rgba(0,0,0,.2); font-weight: 700; }
+  .page-note.src { left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 · Cover ================= -->
+<section class="page frame-b notch-in-image">
+  <div class="photo cover-photo bleed-top"><img src="assets/img/rr2/firefighter_radio.jpg" alt="Firefighter using a two-way radio in front of a fire truck" style="object-position: 50% 30%"></div>
+  <div class="img-notch" style="top: 105pt"></div>
+  <div class="notch-anchor cover-title" style="margin-top: 26pt;">
+    <div class="label">White paper · Radio replacement</div>
+    <h1 class="display" style="margin-top: 8pt;">Radio replacement</h1>
+    <div class="sub">with the Sonim XP Series and <span style="white-space:nowrap">push-to-talk</span> over cellular.</div>
+    <p class="lead" style="margin-top: 12pt; max-width: 480pt;">Interoperability, price, application support, and accessory support are some of the key reasons why using the Sonim XP Series of rugged phones as a PTT over cellular (PTToC) solution is a great replacement or addition to your existing radio solution.</p>
+  </div>
+  <div class="reasons4 rule-top">
+    <div><span class="ico">{{icon:wireless-hub}}</span><span><b>Interoperability</b><span class="pg">Page 2 and 4</span></span></div>
+    <div><span class="ico">{{icon:cost-down}}</span><span><b>Price</b><span class="pg">Page 3</span></span></div>
+    <div><span class="ico">{{icon:software}}</span><span><b>Application support</b><span class="pg">Page 5</span></span></div>
+    <div><span class="ico">{{icon:ptt}}</span><span><b>Accessory support</b><span class="pg">Page 6</span></span></div>
+  </div>
+  <div class="page-note">© 2026. Sonim, a NEXA company. All rights reserved. / 01</div>
+  <div class="page-logo">{{LOGO}}</div>
+</section>
+
+<!-- ================= PAGE 2 · Introduction + interoperability ================= -->
+<section class="page frame-b">
+  <div class="notch-anchor">
+    <div class="label">Introduction</div>
+    <h1 class="h1" style="margin-top: 4pt; max-width: 500pt;">Moving beyond <span class="em">a simple verbal exchange.</span></h1>
+  </div>
+  <div class="cols-2" style="margin-top: 12pt;">
+    <p>Historically, radio systems, such as land mobile radio (LMR), have been a cornerstone of mobile critical communications, particularly in industries like public safety and transportation as well as construction, hospitality, retail, and more. The simplicity and reliability of instant push-to-talk (PTT) communications with radios (both LMRs and walkie-talkies) are considered essential for critical communications, especially when involved in a dangerous or high-pressure situation where dependable ease of use is a top priority.</p>
+    <p>However, with the tremendous advances in cellular communications and low-cost devices with multi-faceted capabilities, moving beyond a simple verbal exchange can be just as important during emergency and/or business-critical situations.</p>
+  </div>
+
+  <div class="label" style="margin-top: 20pt; padding-top: 12pt; border-top: .75pt solid var(--rule);">Interoperability</div>
+  <div class="bigq" style="margin-top: 8pt; max-width: 470pt;">The XP Series with PTToC can work alongside existing LMR systems, allowing organizations to modernize communications <span class="em">without requiring an all-or-nothing transition away from radio.</span></div>
+
+  <div class="diagram">
+    <div class="flow3">
+      <div class="node"><span class="ico">{{icon:tower}}</span><b>Traditional two-way radios</b><span>Teams operating on existing LMR infrastructure</span></div>
+      <div class="arrow"><svg viewBox="0 0 24 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5h22M5 1L1 5l4 4M19 1l4 4-4 4"/></svg></div>
+      <div class="node hub"><span class="ico">{{icon:wireless-hub}}</span><b>PTToC with LMR interoperability</b><span>Supported PTToC solutions</span></div>
+      <div class="arrow"><svg viewBox="0 0 24 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5h22M5 1L1 5l4 4M19 1l4 4-4 4"/></svg></div>
+      <div class="node"><span class="ico">{{icon:devices}}</span><b>Sonim XP Series phones</b><span>The benefits of broadband connectivity</span></div>
+    </div>
+    <div class="adds">
+      <b>Expanded capabilities</b>
+      <div><span class="ico">{{icon:data-transfer}}</span>Messaging</div>
+      <div><span class="ico">{{icon:gps}}</span>Location services</div>
+      <div><span class="ico">{{icon:visible-camera}}</span>Image sharing</div>
+      <div><span class="ico">{{icon:data}}</span>Data-enabled workflows</div>
+    </div>
+  </div>
+
+  <div class="cols-2" style="margin-top: 14pt;">
+    <p>Through supported PTToC solutions with LMR interoperability, users on Sonim XP Series phones can communicate with teams operating on traditional two-way radios while gaining the benefits of broadband connectivity and expanded capabilities such as messaging, location services, image sharing, and other data-enabled workflows. This gives organizations a practical way to extend the value of their existing LMR infrastructure while introducing more advanced communications where and when they need them.</p>
+    <p>Utilizing Sonim’s powerful XP5plus 5G handset as a PTToC solution enables users to communicate and connect with other Wi-Fi and Bluetooth-enabled devices, such as body cameras and wireless headsets, and share captured information over PTToC in real time. By making this information available across both broadband and LMR-connected users, organizations can improve coordination, share a common operating picture, and make more informed decisions during routine operations and emergency response scenarios.</p>
+  </div>
+  <div class="page-note">© 2026. Sonim, a NEXA company. All rights reserved. / 02</div>
+  <div class="page-logo">{{LOGO}}</div>
+</section>
+
+<!-- ================= PAGE 3 · When the cost of LMR adds up ================= -->
+<section class="page frame-b notch-in-image">
+  <div class="photo bus-photo bleed-top"><img src="assets/img/rr2/school_buses.jpg" alt="Yellow school buses parked in a row" style="object-position: 50% 62%"></div>
+  <div class="img-notch" style="top: 37pt"></div>
+  <div class="notch-anchor" style="margin-top: 22pt;">
+    <div class="label">When the cost of LMR adds up</div>
+    <h1 class="h1" style="margin-top: 4pt;">Those costs can <span class="em">add up quickly.</span></h1>
+  </div>
+  <p class="lead" style="margin-top: 10pt; max-width: 520pt;">Traditional LMR systems can require significant investment in radios, repeaters, towers, and ongoing maintenance. As organizations grow, those costs can add up quickly, whether they are investing in infrastructure or paying recurring costs to rent LMR devices.</p>
+  <div class="cases rule-top">
+    <article>
+      <div class="tag">Case study 01 · School bus fleet, Midwest</div>
+      <div class="stat" style="margin-top: 6pt;"><div class="n">$130,000+</div></div>
+      <h2 class="h2">Avoiding a $130,000+ LMR upgrade</h2>
+      <p>One school bus fleet in the Midwest was facing a proposal of more than <b>$130,000 to expand its existing LMR environment with just two repeaters and radios.</b></p>
+      <p>With tight budgets, the district needed a more future-ready alternative at a fraction of the cost. Rather than make another major investment in aging LMR infrastructure, the organization deployed Sonim XP5plus 5G devices with push-to-talk over cellular and interoperability software.</p>
+      <p>The solution saved the district <b>tens of thousands of dollars in upfront infrastructure costs</b> while adding encrypted communications, GPS location services, multi-channel communications, cloud-based device management, and coverage beyond traditional radio boundaries.</p>
+    </article>
+    <article>
+      <div class="tag">Case study 02 · “Company X”, energy and environmental</div>
+      <div class="stat" style="margin-top: 6pt;"><div class="n">~$2,600</div></div>
+      <h2 class="h2">Cutting nearly $2,600 per device from LMR rental costs</h2>
+      <p>For another organization, the cost challenge wasn’t upgrading LMR infrastructure. <b>It was the ongoing expense of renting LMR devices.</b></p>
+      <p>A global leader in energy and environmental technologies and services, referred to here as “Company X,” compared its existing LMR rental model against Sonim XP5plus 5G and XP Pro devices.</p>
+      <p>The company’s own cost analysis showed a significant financial impact: <b>nearly $2,600 in savings per deployed communication device.</b> At fleet scale, the comparison demonstrated just how quickly the recurring cost of rented LMR devices can add up.</p>
+    </article>
+  </div>
+  <div class="page-note">© 2026. Sonim, a NEXA company. All rights reserved. / 03</div>
+  <div class="page-logo">{{LOGO}}</div>
+</section>
+
+<!-- ================= PAGE 4 · Ultra rugged capabilities + public safety network interoperability ================= -->
+<section class="page frame-b">
+  <div class="notch-anchor">
+    <div class="label">Ultra rugged capabilities</div>
+    <h1 class="h1" style="margin-top: 4pt; max-width: 500pt;">Clean away <span class="em">without worry.</span></h1>
+  </div>
+  <div class="rugged-grid">
+    <div>
+      <p>Like all Sonim devices, the Sonim XP5plus 5G is tested with industry-leading Rugged Performance Standards in mind and is military rated for its durability. All of Sonim’s ultra-rugged devices, including the XP5plus 5G, can be aggressively cleaned and disinfected. This includes being fully submerged or cleaned with a variety of different cleaning products, from simple soap and water to heavy-duty cleansers and disinfectants, such as bleach and isopropyl alcohol.</p>
+      <p>Sonim devices are also backed by a <b>3-year robust warranty.</b> Other device manufacturers recommend “gently” cleaning or caution you to avoid using aerosol sprays, antibacterial products, bleaches, and other cleaners directly on the device or risk voiding their warranty. <b>This is not necessary with a Sonim device.</b></p>
+      <p>For more information on Sonim’s Rugged Performance Standards and the total cost of ownership for rugged devices vs. standard consumer devices, download the Ultimate Guide to Understanding Ultra-Rugged.</p>
+    </div>
+    <div><div class="device-tile"><img src="assets/img/rr2/xp5plus_5g.png" alt="Sonim XP5plus 5G"></div><div class="cap">Sonim XP5plus 5G</div></div>
+  </div>
+  <div class="features rule-top">
+    <div><span class="ico">{{icon:rps-general}}</span><span><b>Military rated</b>Tested with industry-leading Rugged Performance Standards in mind.</span></div>
+    <div><span class="ico">{{icon:spray}}</span><span><b>Aggressively cleaned</b>From simple soap and water to bleach and isopropyl alcohol.</span></div>
+    <div><span class="ico">{{icon:warranty-3yr}}</span><span><b>3-year robust warranty</b>Clean away without worry that you’ll ruin your device or lose your warranty.</span></div>
+  </div>
+
+  <div class="rc" style="margin-top: 20pt;">
+    <div class="label">Public safety network interoperability</div>
+    <h2 class="h2" style="margin-top: 4pt;">Stay connected across devices, networks, and agencies with the Sonim XP Pro.</h2>
+    <p style="margin-top: 7pt;">Modern interoperability solutions available across AT&amp;T FirstNet, Verizon Frontline, and T-Mobile T-Priority help bring together LMR and broadband push-to-talk communications. These platforms can connect broadband PTT users with virtually any LMR system, allowing existing radio infrastructure and broadband devices to work together rather than requiring an all-or-nothing transition away from LMR. Additional capabilities, including secure messaging, location services, mutual aid coordination, and dispatch tools, help expand communications beyond voice alone.</p>
+    <div class="carriers"><div>AT&amp;T FirstNet</div><div>Verizon Frontline</div><div>T-Mobile T-Priority</div></div>
+  </div>
+  <div class="page-note">© 2026. Sonim, a NEXA company. All rights reserved. / 04</div>
+  <div class="page-logo">{{LOGO}}</div>
+</section>
+
+<!-- ================= PAGE 5 · Application support ================= -->
+<section class="page frame-b">
+  <div class="notch-anchor">
+    <div class="label">Application support</div>
+    <h1 class="h1" style="margin-top: 4pt; max-width: 520pt;">Applications that enhance <span class="em">the PTT experience.</span></h1>
+  </div>
+  <p class="lead" style="margin-top: 10pt; max-width: 520pt;">Sonim partners with an assortment of innovative push-to-talk applications that enhance the PTT experience on our handsets. The following applications provide solutions that make utilizing PTToC an easy and productive experience.</p>
+  <div class="apps">
+    <div><div class="h3"><span class="ico">{{icon:lock}}</span>ESChat</div><p>The Enterprise Secure Chat (ESChat) product suite includes encrypted push-to-talk, secure group messaging, and location tracking and mapping. ESChat also supports a Radio over Internet Protocol (RoIP) interface that allows it to be interfaced with first responder dispatch and Land Mobile Radio (LMR) networks, providing a seamless and secure communication environment.</p></div>
+    <div><div class="h3"><span class="ico">{{icon:multiple-users}}</span>Zello</div><p>Zello provides the leading push-to-talk solution for increasing communication and collaboration in businesses with mobile workforces. With instant voice communication, text messages, photo sharing, location tracking, emergency alerts, and more, mobile workforces use Zello to save time and money at the push of a button.</p></div>
+    <div><div class="h3"><span class="ico">{{icon:ptt}}</span>TASSTA</div><p>T.Flex is TASSTA’s application designed for smartphones or tablets but also desktop computers. With T.Flex you can use MCPTT according to the 3GPP standard in combination with Push to Video (PTV) and further features like emergency alarm and Lone Worker Protection (LWP) solutions, indoor localization plus GPS, or organizing users with a Task Manager.</p></div>
+    <div><div class="h3"><span class="ico">{{icon:video}}</span>Visual Labs</div><p>Visual Labs, now part of Versaterm, provides a software-based body camera solution for the Sonim XP Pro, utilizing the device’s built-in camera to capture body-worn video. The XP Pro’s programmable keys provide quick access for camera activation, bringing communications and video together on a single rugged device.</p></div>
+    <div><div class="h3"><span class="ico">{{icon:gps}}</span>FLORIAN</div><p>FLORIAN® by 3AM Innovations enhances critical communications with real-time personnel and resource location data for the Sonim XP Pro and XP5plus 5G. The platform provides 3D mapping with Z-axis support, adding vertical positioning to help command teams understand not only where personnel are located but also their elevation.</p></div>
+    <div><div class="h3"><span class="ico">{{icon:sos}}</span>SonimSOS <span class="free">At no cost</span></div><p>With the press of a button, Sonim SOS sends instant messages and location data to emergency contacts, making it faster and easier to request help. And because you can’t put a price on worker safety, Sonim SOS provides this additional level of security at no cost on the Sonim XP3, XP5plus 5G, and XP Pro.</p></div>
+    <div><div class="h3"><span class="ico">{{icon:dispatch}}</span>Kodiak</div><p>The Kodiak PTT platform enables high-performance and feature-rich instant communications. The Kodiak-powered PTT solution delivers a rich ecosystem of PTT-enabled devices, can be integrated with third-party applications, interoperates with two-way radio systems, and supports a wide scope of accessories to meet the diverse needs of customers.</p></div>
+    <div><div class="h3"><span class="ico">{{icon:platform}}</span>Full list of partner applications</div><p>For a full list of partner applications, visit sonimtech.com/partners/applications.</p></div>
+  </div>
+  <div class="page-note">© 2026. Sonim, a NEXA company. All rights reserved. / 05</div>
+  <div class="page-logo">{{LOGO}}</div>
+</section>
+
+<!-- ================= PAGE 6 · Accessory support ================= -->
+<section class="page frame-b">
+  <div class="notch-anchor">
+    <div class="label">Accessory support</div>
+    <h1 class="h1" style="margin-top: 4pt; max-width: 520pt;">A seamless experience <span class="em">with Sonim’s PTT enabled devices.</span></h1>
+  </div>
+  <p class="lead" style="margin-top: 10pt; max-width: 520pt;">Sonim’s accessory partners provide top of the line products that work together with Sonim’s PTT enabled devices to provide a seamless experience.</p>
+  <div style="margin-top: 14pt;">
+    <div class="acc-row">
+      <div class="tile"><img src="assets/img/rr2/acc_rsm.png" alt="Remote speaker microphone"></div>
+      <div><h2 class="h2">Stone Mountain</h2><p>Sonim compatible accessories include cutting edge technology like that provided by Stone Mountain’s Epic RSM Series with ProClear™ Digital Signal Processing (DSP) noise cancellation. The Epic RSM Series is compatible with the Sonim XP Pro and XP5plus 5G rugged phones and, when combined with a PTT-over-cellular service, provides DSP noise cancellation for clear audio even in the noisiest environments.</p></div>
+    </div>
+    <div class="acc-row">
+      <div class="tile text"><span class="ico">{{icon:vehicle}}</span><span>Vehicle dock with remote speaker microphone</span></div>
+      <div><h2 class="h2">RAM Mounts</h2><p>RAM® Mounts help extend Sonim’s PTT capabilities to vehicles by combining a remote speaker microphone with a powered, locking dock and adjustable mounting system to give mobile teams a convenient external PTT interface while keeping the device secure, accessible and charged.</p></div>
+    </div>
+    <div class="acc-row">
+      <div class="tile text"><span class="ico">{{icon:dispatch}}</span><span>Hands-free car kit and desktop base station</span></div>
+      <div><h2 class="h2">AdvanceTec</h2><p>AdvanceTec Industries provides communication solutions that extend Sonim PTT devices into both vehicle and desktop environments. The AdvanceProComm® hands-free car kit combines a secure device cradle with an external speaker, remote PTT control, and noise-cancelling microphone to support PTT and cellular communications. For fixed work environments, the AdvanceCommunicator™ provides a desktop base station and speakerphone with built-in PTT controls, hands-free or private handset communication, and rapid charging.</p></div>
+    </div>
+    <div class="acc-row" style="border-bottom: .75pt solid var(--rule);">
+      <div class="tile"><img src="assets/img/rr2/acc_earpiece.png" alt="Earpiece headset"><img src="assets/img/rr2/acc_holster.png" alt="Sonim device holster" style="height:70%"></div>
+      <div><h2 class="h2">Klein Electronics</h2><p>Klein Electronics provides audio accessories designed to work with Sonim’s PTT-enabled devices. Available solutions include wired headsets and remote speaker microphones with large, tactile PTT controls that can be easily accessed even while wearing work gloves. Noise-reduction microphones and amplified audio options help support clear communications in loud environments.</p></div>
+    </div>
+  </div>
+  <p style="margin-top: 9pt; font-weight: 700;">Shop all Sonim accessories at store.sonimtech.com.</p>
+  <div class="page-note">© 2026. Sonim, a NEXA company. All rights reserved. / 06</div>
+  <div class="page-logo">{{LOGO}}</div>
+</section>
+
+<!-- ================= PAGE 7 · Why the Sonim XP Series? (photo + gray band) ================= -->
+<section class="page frame-b notch-in-image">
+  <div class="photo close-photo bleed-top"><img src="assets/img/rr2/worker_roof.jpg" alt="Worker in a safety harness on a metal roof" style="object-position: 50% 55%"></div>
+  <div class="img-notch" style="top: 84pt"></div>
+  <div class="band">
+    <div class="band-grid">
+      <div>
+        <div class="label">Why the Sonim XP Series?</div>
+        <h1 class="h1">Maintaining the simplicity <span class="em">of push-to-talk communications.</span></h1>
+        <p style="margin-top: 10pt;">The Sonim XP Series provides organizations with flexible options for replacing or supplementing traditional radio systems while maintaining the simplicity of push-to-talk communications.</p>
+        <p>From the familiar form factors of the XP3plus 5G and the XP5plus 5G to the robust XP Pro smartphone, the Sonim XP Series combines rugged, purpose-built devices with modern broadband communications that support everything from legacy LMR systems to advanced enterprise workflows.</p>
+        <p class="cta">If you would like to learn more about how Sonim XP Series devices can support your communications strategy as a replacement for, or complement to, existing radio systems, contact a Sonim representative or your network provider.</p>
+      </div>
+      <div class="trio">
+        <figure><img src="assets/img/rr2/xp3plus_5g.png" alt="Sonim XP3plus 5G"><figcaption>XP3plus 5G</figcaption></figure>
+        <figure><img src="assets/img/rr2/xp5plus_5g.png" alt="Sonim XP5plus 5G"><figcaption>XP5plus 5G</figcaption></figure>
+        <figure><img src="assets/img/rr2/xp_pro.png" alt="Sonim XP Pro"><figcaption>XP Pro</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="page-note src" style="z-index: 2;">Source: Sonim blog, “Radio Replacement with the Sonim XP Series and Push to Talk over Cellular,” sonimtech.com.</div>
+  <div class="page-note" style="z-index: 2;">© 2026. Sonim, a NEXA company. All rights reserved. / 07</div>
+  <div class="page-logo" style="z-index: 2;">{{LOGO}}</div>
+</section>
+</body>
+</html>

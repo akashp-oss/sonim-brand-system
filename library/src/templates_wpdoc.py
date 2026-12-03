@@ -84,6 +84,16 @@ RR, _style = pages('Sonim_Radio_Replacement_Whitepaper.html', 'rr', 'Radio repla
     ('story', 'Why the Sonim XP Series?', 'Designer V1 · full-bleed closing photo')])
 RR = [(s, h.replace('<div class="wpdoc wp-rr abs"', _style + '<div class="wpdoc wp-rr abs"', 1) if i else h) for i, (s, h) in enumerate(RR)]
 
+RR2, _style = pages('Sonim_Radio_Replacement_Whitepaper_V2.html', 'rr2', 'Radio replacement white paper V2', [
+    ('cover', 'Cover', 'US Letter · full blog text · V1 photo, title, the four key reasons'),
+    ('interop', 'Introduction and interoperability', 'Interior · introduction, pull statement, LMR interoperability diagram'),
+    ('cost', 'When the cost of LMR adds up', 'Interior · V1 photo, two customer stories with their numbers'),
+    ('rugged', 'Ultra rugged · public safety networks', 'Interior · rugged text and device tile, three features, public safety panel'),
+    ('apps', 'Application support', 'Interior · the seven PTT application partners'),
+    ('accessories', 'Accessory support', 'Interior · four accessory partners with V1 product images'),
+    ('closing', 'Why the Sonim XP Series?', 'V1 photo over a gray band with the XP Series devices')])
+RR2 = [(s, h.replace('<div class="wpdoc wp-rr2 abs"', _style + '<div class="wpdoc wp-rr2 abs"', 1) if i else h) for i, (s, h) in enumerate(RR2)]
+
 # Long-form case study (whitepaper/src/case-studies/*.html → scripts/paginate.js → Sonim_CaseStudy_*.html): page count varies
 CS, _style = pages('Sonim_CaseStudy_Disney_Marathon.html', 'cs', 'Case study · Marathon (FLORIAN + XP Pro)', [
     ('opening', 'Opening page', 'US Letter · hero, co-brand with customer logo slot, title, at-a-glance sidebar, Challenge starts'),
