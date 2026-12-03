@@ -2709,10 +2709,13 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .page-note{ color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .rule-top{ border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .h3{ color: var(--sonim-black); }
+.ab .wpdoc.wp-rr2 .page.v2{ display: flex; flex-direction: column; padding-bottom: 68pt; }
+.ab .wpdoc.wp-rr2 .page.v2 > .grow{ flex: 1 1 0; min-height: var(--s5); }
+.ab .wpdoc.wp-rr2 .page.v2 .sec-top{ padding-top: var(--s4); border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .cover-photo{ height: 372pt; }
 .ab .wpdoc.wp-rr2 .cover-title .display{ font-size: 48pt; line-height: 46pt; letter-spacing: -0.035em; }
 .ab .wpdoc.wp-rr2 .cover-title .sub{ margin-top: 8pt; font-size: var(--h1-size); line-height: var(--h1-lead); letter-spacing: var(--h1-track); font-weight: 700; color: var(--sonim-red); max-width: 470pt; }
-.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; margin-top: 22pt; padding-top: 16pt; }
+.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; }
 .ab .wpdoc.wp-rr2 .reasons4 > div + div{ border-left: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .reasons4 > div{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6pt; }
 .ab .wpdoc.wp-rr2 .reasons4 .ico{ width: 38pt; height: 38pt; }
@@ -2720,7 +2723,7 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .reasons-h{ margin-top: 20pt; font-size: 9.375pt; line-height: 12pt; color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .bigq{ position: relative; padding-left: 14pt; font-size: var(--quote-size); line-height: var(--quote-lead); font-weight: 700; letter-spacing: -0.01em; }
 .ab .wpdoc.wp-rr2 .bigq::before{ content: ""; position: absolute; left: 0; top: 2pt; bottom: 2pt; width: 3pt; background: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: 16pt; }
+.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: var(--s4); }
 .ab .wpdoc.wp-rr2 .diagram .flow3{ display: grid; grid-template-columns: 1fr 22pt 1fr 22pt 1fr; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .node{ background: var(--white); padding: 11pt 10pt 10pt; text-align: center; min-height: 96pt; }
 .ab .wpdoc.wp-rr2 .diagram .node .ico{ width: 46pt; height: 46pt; display: block; margin: -6pt auto 0; }
@@ -2734,21 +2737,21 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .diagram .adds > div{ display: grid; grid-template-columns: 24pt 1fr; column-gap: 5pt; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .adds .ico{ width: 24pt; height: 24pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .bus-photo{ height: 236pt; }
-.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; margin-top: 16pt; padding-top: 14pt; }
+.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; }
 .ab .wpdoc.wp-rr2 .cases .stat .n{ font-size: 37.5pt; line-height: 37.5pt; }
 .ab .wpdoc.wp-rr2 .cases .h2{ margin: 6pt 0 8pt; }
 .ab .wpdoc.wp-rr2 .cases .tag{ font-size: 9.375pt; line-height: 12pt; color: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 168pt; column-gap: 22pt; margin-top: 12pt; align-items: start; }
-.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 196pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
+.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 180pt; column-gap: 24pt; margin-top: 14pt; align-items: start; }
+.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 212pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
 .ab .wpdoc.wp-rr2 .device-tile img{ height: 100%; width: auto; }
 .ab .wpdoc.wp-rr2 .device-tile + .cap{ margin-top: 5pt; font-size: 9pt; line-height: 11.5pt; color: var(--ink-lead); }
-.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 14pt; padding-top: 12pt; }
+.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .features > div{ display: grid; grid-template-columns: 36pt 1fr; column-gap: 8pt; align-items: start; font-size: 9.375pt; line-height: 12.5pt; }
 .ab .wpdoc.wp-rr2 .features .ico{ width: 36pt; height: 36pt; margin-top: -5pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .features b{ display: block; }
 .ab .wpdoc.wp-rr2 .carriers{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 10pt; }
 .ab .wpdoc.wp-rr2 .carriers div{ padding-top: 7pt; border-top: 2pt solid var(--sonim-red); font-size: var(--h3-size); line-height: var(--h3-lead); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 22pt; margin-top: 14pt; }
+.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .apps > div{ padding: 10pt 0 11pt; border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .apps .h3{ display: flex; align-items: center; gap: 7pt; margin-bottom: 3pt; }
 .ab .wpdoc.wp-rr2 .apps .h3 .ico{ width: 26pt; height: 26pt; margin: -5pt -2pt -5pt 0; color: var(--sonim-red); }
@@ -2772,7 +2775,7 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .trio img{ height: 112pt; width: auto; display: block; margin: 0 auto; }
 .ab .wpdoc.wp-rr2 .trio figcaption{ margin-top: 6pt; font-size: 9pt; line-height: 11pt; font-weight: 700; }
 .ab .wpdoc.wp-rr2 .cta{ margin-top: 12pt; padding-top: 10pt; border-top: .75pt solid rgba(0,0,0,.2); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page frame-b notch-in-image">
+.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page v2 frame-b notch-in-image">
   <div class="photo cover-photo bleed-top"><img data-img="wp_firefighter_radio" alt="Firefighter using a two-way radio in front of a fire truck" style="object-position: 50% 30%"></div>
   <div class="img-notch" style="top: 105pt"></div>
   <div class="notch-anchor cover-title" style="margin-top: 26pt;">
@@ -2781,7 +2784,8 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
     <div class="sub">with the Sonim XP Series and <span style="white-space:nowrap">push-to-talk</span> over cellular.</div>
     <p class="lead" style="margin-top: 12pt; max-width: 480pt;">Interoperability, price, application support, and accessory support are some of the key reasons why using the Sonim XP Series of rugged phones as a PTT over cellular (PTToC) solution is a great replacement or addition to your existing radio solution.</p>
   </div>
-  <div class="reasons4 rule-top">
+  <div class="grow"></div>
+  <div class="reasons4 sec-top">
     <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450.25 450.25" fill="none"><path fill="#000000" d="M355.58,344.96c-7.58,0-15.05-1.93-21.66-5.59H116.33c-6.62,3.66-14.09,5.59-21.66,5.59s-15.58-2.07-22.37-5.99c-7.71-4.45-13.87-11.01-17.82-18.97-3.08-6.22-4.65-12.91-4.65-19.88s1.46-13.2,4.33-19.24v-111.53c-2.88-6.04-4.33-12.51-4.33-19.24s1.56-13.66,4.65-19.88c3.94-7.96,10.11-14.52,17.82-18.97,6.79-3.92,14.53-5.99,22.37-5.99s15.05,1.93,21.66,5.59h217.58c6.62-3.66,14.09-5.59,21.66-5.59s15.58,2.07,22.37,5.99c7.71,4.45,13.87,11.01,17.82,18.97,3.08,6.22,4.65,12.91,4.65,19.88s-1.46,13.2-4.33,19.24v111.53c2.88,6.04,4.33,12.51,4.33,19.24s-1.56,13.66-4.65,19.88c-3.94,7.96-10.11,14.52-17.82,18.97-6.79,3.92-14.53,5.99-22.37,5.99ZM114.74,333.38h220.76l.7.4c5.88,3.39,12.58,5.18,19.38,5.18s13.5-1.79,19.38-5.18c6.68-3.86,12.02-9.54,15.44-16.44,2.67-5.39,4.02-11.18,4.02-17.21s-1.35-11.83-4.02-17.21l-.31-.63v-114.32l.31-.63c2.67-5.39,4.02-11.18,4.02-17.21s-1.35-11.83-4.02-17.21c-3.42-6.9-8.76-12.58-15.44-16.44-5.88-3.39-12.58-5.18-19.37-5.18s-13.5,1.79-19.38,5.18l-.7.4H114.74l-.7-.4c-5.88-3.39-12.58-5.18-19.38-5.18s-13.5,1.79-19.38,5.18c-6.68,3.86-12.02,9.54-15.44,16.44-2.67,5.39-4.02,11.18-4.02,17.21s1.35,11.83,4.02,17.21l.31.63v114.32l-.31.63c-2.67,5.39-4.02,11.18-4.02,17.21s1.35,11.83,4.02,17.21c3.42,6.9,8.76,12.58,15.44,16.44,5.88,3.39,12.58,5.18,19.38,5.18s13.5-1.79,19.38-5.18l.7-.4Z"></path><path fill="#CF102D" d="M225.45,164.3c-52.19,0-83.03,20.33-86.38,22.65l3.42,4.93c3.19-2.21,32.59-21.58,82.96-21.58,42.17,0,72.23,14.65,83.19,20.95l2.99-5.2c-11.38-6.54-42.57-21.74-86.18-21.74Z"></path><path fill="#CF102D" d="M154.01,210.11l3.34,4.98c2.72-1.82,27.75-17.83,68.25-17.83,34.25,0,59.01,12.02,68.07,17.19l2.97-5.21c-9.47-5.41-35.36-17.98-71.04-17.98-42.27,0-68.71,16.92-71.59,18.84Z"></path><path fill="#CF102D" d="M168.96,233.26l3.23,5.05c3.67-2.35,23.52-14.08,53.55-14.08,26.34,0,45.8,9.4,52.94,13.44l2.96-5.22c-7.56-4.28-28.13-14.22-55.9-14.22-31.7,0-52.86,12.52-56.78,15.03Z"></path><path fill="#CF102D" d="M184.04,256.33l-.1.06,3.07,5.15.11-.07c5.17-3.09,19.3-10.28,38.77-10.28,18.43,0,32.6,6.78,37.83,9.69l2.92-5.24c-5.64-3.14-20.91-10.45-40.75-10.45-20.96,0-36.25,7.79-41.85,11.13Z"></path><path fill="#CF102D" d="M199.23,279.36l-.26.14,2.79,5.31.31-.17c7.75-4.18,16.25-6.48,23.95-6.48,10.54,0,19.41,4.17,22.73,5.96l2.85-5.28c-3.72-2.01-13.67-6.68-25.58-6.68-8.8,0-18.07,2.49-26.8,7.19Z"></path></svg></span><b>Interoperability</b></div>
     <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125 125" fill="none"><g transform="translate(12.5 12.5) scale(4.16667)" stroke="#000000" stroke-width="0.4" stroke-linecap="square" stroke-linejoin="miter"><circle cx="10" cy="12" r="7.5"/><path d="M12.5 9h-3.2a1.6 1.6 0 0 0 0 3.2h1.4a1.6 1.6 0 0 1 0 3.2h-3.2M10 7.5v1.5M10 15.4v1.6" stroke="#CF102D"/><path d="M21 5v12M18.5 14.5l2.5 2.5l2.5 -2.5"/></g></svg></span><b>Price</b></div>
     <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125 125" fill="none"><path d="M91.9406 109.27C90.5552 111.879 87.8095 113.662 84.653 113.662H19.5253C14.9778 113.662 11.2771 109.961 11.2771 105.414V40.2886C11.2771 37.132 13.0622 34.3835 15.6746 32.9982V31.1548C12.1155 32.6595 9.61132 36.1881 9.61132 40.2886V105.414C9.61132 110.88 14.0589 115.327 19.5253 115.327H84.6502C88.7507 115.327 92.2765 112.826 93.784 109.27H91.9378H91.9406Z" fill="#000000"></path><path d="M102.351 98.8588C100.966 101.468 98.2204 103.251 95.0638 103.251H29.9361C25.3887 103.251 21.6879 99.5501 21.6879 95.0026V29.8777C21.6879 26.599 23.6091 23.7644 26.3853 22.4346V20.6245C22.668 22.0543 20.0222 25.6634 20.0222 29.8777V95.0026C20.0222 100.469 24.4697 104.917 29.9361 104.917H95.0611C99.1616 104.917 102.687 102.415 104.195 98.8588H102.349H102.351Z" fill="#000000"></path><path d="M105.475 9.67236H40.3498C34.8834 9.67236 30.4359 14.1199 30.4359 19.5863V84.7112C30.4359 90.1776 34.8834 94.6252 40.3498 94.6252H105.475C110.941 94.6252 115.389 90.1776 115.389 84.7112V19.5863C115.389 14.1199 110.941 9.67236 105.475 9.67236ZM113.723 84.7112C113.723 89.2587 110.022 92.9594 105.475 92.9594H40.3498C35.8023 92.9594 32.1016 89.2587 32.1016 84.7112V19.5863C32.1016 15.0388 35.8023 11.3381 40.3498 11.3381H105.475C110.022 11.3381 113.723 15.0388 113.723 19.5863V84.7112Z" fill="#CF102D"></path><path d="M47.3876 44.2116L50.6913 50.4526C51.7185 49.803 60.1943 44.703 73.0983 44.703C84.0977 44.703 92.4514 48.7341 95.4026 50.3499L98.7673 43.9756C95.4525 42.0711 86.0799 37.5015 73.0761 37.5015C57.5958 37.5015 48.3703 43.5314 47.3903 44.2116H47.3876Z" fill="#CF102D"></path><path d="M54.6946 54.911L58.1066 61.338C59.1449 60.5801 64.1144 57.3319 73.065 57.3319C81.0966 57.3319 86.1133 60.1442 87.8845 61.3269L91.3326 54.8083C89.1088 53.3674 83.1094 50.2441 73.065 50.2441C62.1016 50.2441 56.2826 53.7811 54.6946 54.911Z" fill="#CF102D"></path><path d="M62.0211 65.7831L65.4636 72.3489C65.9189 72.1074 69.2004 70.2278 73.2482 70.2278C76.6408 70.2278 79.5086 71.5688 80.5775 72.1434L83.9839 65.7053C82.3376 64.7309 78.3731 62.8569 73.0622 62.8569C67.2043 62.8569 63.2288 65.0307 62.0211 65.7831Z" fill="#CF102D"></path></svg></span><b>Application support</b></div>
@@ -2972,10 +2976,13 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .page-note{ color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .rule-top{ border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .h3{ color: var(--sonim-black); }
+.ab .wpdoc.wp-rr2 .page.v2{ display: flex; flex-direction: column; padding-bottom: 68pt; }
+.ab .wpdoc.wp-rr2 .page.v2 > .grow{ flex: 1 1 0; min-height: var(--s5); }
+.ab .wpdoc.wp-rr2 .page.v2 .sec-top{ padding-top: var(--s4); border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .cover-photo{ height: 372pt; }
 .ab .wpdoc.wp-rr2 .cover-title .display{ font-size: 48pt; line-height: 46pt; letter-spacing: -0.035em; }
 .ab .wpdoc.wp-rr2 .cover-title .sub{ margin-top: 8pt; font-size: var(--h1-size); line-height: var(--h1-lead); letter-spacing: var(--h1-track); font-weight: 700; color: var(--sonim-red); max-width: 470pt; }
-.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; margin-top: 22pt; padding-top: 16pt; }
+.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; }
 .ab .wpdoc.wp-rr2 .reasons4 > div + div{ border-left: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .reasons4 > div{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6pt; }
 .ab .wpdoc.wp-rr2 .reasons4 .ico{ width: 38pt; height: 38pt; }
@@ -2983,7 +2990,7 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .reasons-h{ margin-top: 20pt; font-size: 9.375pt; line-height: 12pt; color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .bigq{ position: relative; padding-left: 14pt; font-size: var(--quote-size); line-height: var(--quote-lead); font-weight: 700; letter-spacing: -0.01em; }
 .ab .wpdoc.wp-rr2 .bigq::before{ content: ""; position: absolute; left: 0; top: 2pt; bottom: 2pt; width: 3pt; background: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: 16pt; }
+.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: var(--s4); }
 .ab .wpdoc.wp-rr2 .diagram .flow3{ display: grid; grid-template-columns: 1fr 22pt 1fr 22pt 1fr; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .node{ background: var(--white); padding: 11pt 10pt 10pt; text-align: center; min-height: 96pt; }
 .ab .wpdoc.wp-rr2 .diagram .node .ico{ width: 46pt; height: 46pt; display: block; margin: -6pt auto 0; }
@@ -2997,21 +3004,21 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .diagram .adds > div{ display: grid; grid-template-columns: 24pt 1fr; column-gap: 5pt; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .adds .ico{ width: 24pt; height: 24pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .bus-photo{ height: 236pt; }
-.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; margin-top: 16pt; padding-top: 14pt; }
+.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; }
 .ab .wpdoc.wp-rr2 .cases .stat .n{ font-size: 37.5pt; line-height: 37.5pt; }
 .ab .wpdoc.wp-rr2 .cases .h2{ margin: 6pt 0 8pt; }
 .ab .wpdoc.wp-rr2 .cases .tag{ font-size: 9.375pt; line-height: 12pt; color: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 168pt; column-gap: 22pt; margin-top: 12pt; align-items: start; }
-.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 196pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
+.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 180pt; column-gap: 24pt; margin-top: 14pt; align-items: start; }
+.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 212pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
 .ab .wpdoc.wp-rr2 .device-tile img{ height: 100%; width: auto; }
 .ab .wpdoc.wp-rr2 .device-tile + .cap{ margin-top: 5pt; font-size: 9pt; line-height: 11.5pt; color: var(--ink-lead); }
-.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 14pt; padding-top: 12pt; }
+.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .features > div{ display: grid; grid-template-columns: 36pt 1fr; column-gap: 8pt; align-items: start; font-size: 9.375pt; line-height: 12.5pt; }
 .ab .wpdoc.wp-rr2 .features .ico{ width: 36pt; height: 36pt; margin-top: -5pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .features b{ display: block; }
 .ab .wpdoc.wp-rr2 .carriers{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 10pt; }
 .ab .wpdoc.wp-rr2 .carriers div{ padding-top: 7pt; border-top: 2pt solid var(--sonim-red); font-size: var(--h3-size); line-height: var(--h3-lead); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 22pt; margin-top: 14pt; }
+.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .apps > div{ padding: 10pt 0 11pt; border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .apps .h3{ display: flex; align-items: center; gap: 7pt; margin-bottom: 3pt; }
 .ab .wpdoc.wp-rr2 .apps .h3 .ico{ width: 26pt; height: 26pt; margin: -5pt -2pt -5pt 0; color: var(--sonim-red); }
@@ -3035,17 +3042,19 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .trio img{ height: 112pt; width: auto; display: block; margin: 0 auto; }
 .ab .wpdoc.wp-rr2 .trio figcaption{ margin-top: 6pt; font-size: 9pt; line-height: 11pt; font-weight: 700; }
 .ab .wpdoc.wp-rr2 .cta{ margin-top: 12pt; padding-top: 10pt; border-top: .75pt solid rgba(0,0,0,.2); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page frame-b">
+.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page v2 frame-b">
   <div class="notch-anchor">
     <div class="label">Introduction</div>
     <h1 class="h1" style="margin-top: 4pt; max-width: 500pt;">Moving beyond <span class="em">a simple verbal exchange.</span></h1>
   </div>
-  <div class="cols-2" style="margin-top: 12pt;">
+  <div class="cols-2" style="margin-top: 14pt;">
     <p>Historically, radio systems, such as land mobile radio (LMR), have been a cornerstone of mobile critical communications, particularly in industries like public safety and transportation as well as construction, hospitality, retail, and more. The simplicity and reliability of instant push-to-talk (PTT) communications with radios (both LMRs and walkie-talkies) are considered essential for critical communications, especially when involved in a dangerous or high-pressure situation where dependable ease of use is a top priority.</p>
     <p>However, with the tremendous advances in cellular communications and low-cost devices with multi-faceted capabilities, moving beyond a simple verbal exchange can be just as important during emergency and/or business-critical situations.</p>
   </div>
 
-  <div class="label" style="margin-top: 20pt; padding-top: 12pt; border-top: .75pt solid var(--rule);">Interoperability</div>
+  <div class="grow"></div>
+  <div class="sec-top">
+  <div class="label">Interoperability</div>
   <div class="bigq" style="margin-top: 8pt; max-width: 470pt;">The XP Series with PTToC can work alongside existing LMR systems, allowing organizations to modernize communications <span class="em">without requiring an all-or-nothing transition away from radio.</span></div>
 
   <div class="diagram">
@@ -3065,9 +3074,10 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
     </div>
   </div>
 
-  <div class="cols-2" style="margin-top: 14pt;">
+  <div class="cols-2" style="margin-top: var(--s4);">
     <p>Through supported PTToC solutions with LMR interoperability, users on Sonim XP Series phones can communicate with teams operating on traditional two-way radios while gaining the benefits of broadband connectivity and expanded capabilities such as messaging, location services, image sharing, and other data-enabled workflows. This gives organizations a practical way to extend the value of their existing LMR infrastructure while introducing more advanced communications where and when they need them.</p>
     <p>Utilizing Sonim’s powerful XP5plus 5G handset as a PTToC solution enables users to communicate and connect with other Wi-Fi and Bluetooth-enabled devices, such as body cameras and wireless headsets, and share captured information over PTToC in real time. By making this information available across both broadband and LMR-connected users, organizations can improve coordination, share a common operating picture, and make more informed decisions during routine operations and emergency response scenarios.</p>
+  </div>
   </div>
   <div class="page-note">© 2026. Sonim, a NEXA company. All rights reserved. / 02</div>
   <div class="page-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="180 222.18 1434.16 620.84" fill="currentColor" role="img" aria-label="Sonim, a NEXA company"><g><path d="M218.662,616.657c20.106,22.284,53.278,39.635,82.721,39.635,32.616,0,52.259-18.995,52.259-34.099,0-17.86-13.736-27.289-34.33-31.249l-32.152-6.162c-73.942-13.9-94.628-38.476-94.628-77.022,0-45.821,37.527-88.281,103.291-88.281,36.507,0,68.684,11.211,104.565,37.457l-32.175,40.746c-27.659-24.021-52.191-30.137-70.676-30.137-24.462,0-48.507,12.254-48.507,34.075,0,16.192,12.625,24.486,34.376,28.494l57.148,11.165c46.7,8.872,69.587,31.829,69.587,72.019,0,39.681-31.527,91.061-111.491,91.061-44.616,0-82.675-16.192-118.649-47.535l38.662-40.167Z"/><path d="M499.672,561.918c0-48.646,34.956-87.702,83.184-87.702s83.045,39.056,83.045,87.702-34.955,87.702-83.045,87.702-83.184-39.149-83.184-87.702M441.483,561.918c0,71.532,51.959,142.44,141.374,142.44s141.305-70.908,141.305-142.44-51.935-142.44-141.305-142.44-141.374,70.953-141.374,142.44"/><rect x="1049.174" y="426.729" width="58.144" height="270.332"/><path d="M1161.338,527.912c0-68.753,45.774-108.433,98.775-108.433,40.77,0,70.421,19.575,81.03,48.067h1.066c10.61-28.492,40.215-48.067,80.892-48.067,53.094,0,98.96,39.681,98.96,108.433v169.15h-58.097v-168.662c0-32.384-20.71-50.87-44.708-50.87-27.937,0-48.6,16.84-48.6,58.676v160.856h-58.05v-160.856c0-41.836-20.617-58.676-48.6-58.676-24.044,0-44.569,18.486-44.569,50.87v168.662h-58.097v-169.15Z"/><path d="M1203.776,253.735c-16.169-9.267-61.85-31.551-125.229-31.551-75.425,0-120.41,29.373-125.182,32.686l16.122,30.438c5.004-3.173,46.283-28.03,109.199-28.03,53.603,0,94.327,19.644,108.689,27.521l16.401-31.064Z"/><path d="M1167.546,306.527c-10.841-7.019-40.075-22.262-89.045-22.262-53.418,0-81.771,17.257-89.509,22.748l16.633,31.341c5.05-3.705,29.28-19.527,72.876-19.527,39.149,0,63.611,13.714,72.227,19.459l16.817-31.759Z"/><path d="M1131.734,359.621c-8.015-4.749-27.335-13.876-53.233-13.876-28.539,0-47.905,10.586-53.789,14.27l16.772,31.99c2.224-1.182,18.207-10.332,37.944-10.332,16.54,0,30.485,6.51,35.72,9.335l16.586-31.387Z"/><path d="M1582.102,632.431c16.956,0,32.06,12.232,32.06,30.322s-15.103,30.276-32.06,30.276-32.106-12.208-32.106-30.276,15.15-30.322,32.106-30.322M1582.102,686.382c13.343,0,24.369-9.752,24.369-23.628s-11.026-23.675-24.369-23.675c-13.482,0-24.369,9.776-24.369,23.675s10.887,23.628,24.369,23.628M1569.594,646.817h13.621c8.756,0,13.482,2.803,13.482,9.636,0,6-4.031,8.408-8.988,8.849l9.637,14.408h-7.227l-8.942-14.2h-4.957v14.2h-6.625v-32.894ZM1576.218,660.855h6.209c4.216,0,7.598-.441,7.598-4.865,0-3.822-4.031-4.424-7.459-4.424h-6.347v9.289Z"/><path d="M877.489,418.759c-53.07.302-117.978,35.165-117.376,115.361v162.246h58.12v-161.691c.44-40.862,35.303-57.795,59.256-57.795s57.483,11.722,59.753,57.795v161.691h58.051v-162.246c-1.483-83.3-64.676-115.059-117.804-115.361"/></g><path d="M246.97,819.347h-9.363l-7.71-20.157h-32.934l-7.71,20.157h-9.252l28.308-72.697h10.464l28.198,72.697ZM200.157,790.929h26.546l-13.328-35.798-13.218,35.798ZM351.933,746.649v72.697h-10.905l-30.401-48.685-7.71-13.658h-.11l.441,11.015v51.329h-8.371v-72.697h10.905l30.291,48.465,7.82,13.989h.11l-.441-11.125v-51.329h8.371ZM375.766,819.347v-72.697h50.998v8.261h-42.186v23.461h32.824v8.261h-32.824v24.453h43.839v8.261h-52.65ZM496.785,819.347h-10.133l-19.716-29.96-19.826,29.96h-10.244l25.444-37.009-23.241-35.688h10.354l18.395,28.308,18.615-28.308h9.583l-23.571,35.247,24.343,37.45ZM567.945,819.347h-9.363l-7.71-20.157h-32.934l-7.71,20.157h-9.252l28.308-72.697h10.464l28.198,72.697ZM521.133,790.929h26.546l-13.328-35.798-13.218,35.798ZM674.451,800.732c-1.542,4.113-3.745,7.675-6.609,10.684-2.864,2.938-6.241,5.177-10.134,6.719-3.818,1.542-8.004,2.313-12.557,2.313-6.902,0-12.887-1.505-17.954-4.516-4.992-3.084-8.885-7.416-11.676-12.997-2.716-5.58-4.075-12.226-4.075-19.937s1.359-14.355,4.075-19.937c2.791-5.58,6.683-9.876,11.676-12.887,5.067-3.084,10.979-4.626,17.734-4.626,4.701,0,8.886.661,12.557,1.983,3.672,1.249,6.793,3.158,9.363,5.728,2.643,2.498,4.736,5.582,6.278,9.252l-8.702,4.075c-1.615-4.186-3.965-7.343-7.049-9.473-3.01-2.203-6.939-3.304-11.786-3.304-4.919,0-9.252,1.176-12.997,3.525-3.745,2.277-6.682,5.582-8.812,9.913-2.056,4.333-3.084,9.583-3.084,15.751,0,6.095.991,11.345,2.974,15.751,1.983,4.333,4.811,7.675,8.481,10.023,3.672,2.277,8.005,3.415,12.997,3.415,4.846,0,9.069-1.212,12.667-3.635,3.599-2.496,6.205-6.204,7.82-11.125l8.812,3.304ZM712.512,763.172c5.214,0,9.803,1.139,13.768,3.415,4.038,2.277,7.197,5.582,9.473,9.913,2.276,4.26,3.415,9.363,3.415,15.31s-1.139,11.089-3.415,15.421c-2.276,4.26-5.434,7.527-9.473,9.803-3.965,2.277-8.554,3.415-13.768,3.415-5.14,0-9.73-1.137-13.768-3.415-4.038-2.276-7.197-5.543-9.473-9.803-2.276-4.332-3.415-9.473-3.415-15.421s1.139-11.051,3.415-15.31c2.276-4.332,5.434-7.636,9.473-9.913,4.038-2.276,8.629-3.415,13.768-3.415ZM712.512,770.772c-3.745,0-6.939.845-9.583,2.533-2.644,1.689-4.699,4.113-6.168,7.27-1.395,3.084-2.093,6.829-2.093,11.235,0,4.333.698,8.078,2.093,11.235,1.469,3.158,3.525,5.582,6.168,7.27,2.643,1.689,5.838,2.533,9.583,2.533s6.939-.844,9.583-2.533c2.644-1.688,4.663-4.111,6.058-7.27,1.469-3.157,2.203-6.902,2.203-11.235,0-4.406-.734-8.151-2.203-11.235-1.395-3.157-3.415-5.58-6.058-7.27-2.644-1.688-5.838-2.533-9.583-2.533ZM755.758,819.347v-55.074h7.71l.551,8.591c1.983-3.377,4.552-5.838,7.71-7.38,3.23-1.542,6.535-2.313,9.913-2.313,3.891,0,7.563.881,11.015,2.644,3.45,1.762,6.094,4.48,7.931,8.151,1.175-2.496,2.827-4.516,4.957-6.058,2.129-1.615,4.442-2.789,6.939-3.525,2.569-.807,4.992-1.212,7.27-1.212,3.525,0,6.865.735,10.023,2.203,3.23,1.469,5.874,3.745,7.931,6.829,2.056,3.084,3.084,7.049,3.084,11.896v35.247h-8.812v-34.366c0-4.992-1.249-8.591-3.745-10.794-2.498-2.203-5.582-3.304-9.252-3.304-2.864,0-5.544.698-8.041,2.093-2.498,1.396-4.516,3.452-6.058,6.168-1.469,2.718-2.203,6.058-2.203,10.023v30.18h-8.812v-34.366c0-4.992-1.249-8.591-3.745-10.794-2.498-2.203-5.582-3.304-9.252-3.304-2.423,0-4.921.661-7.49,1.983-2.498,1.249-4.59,3.269-6.278,6.058-1.689,2.791-2.533,6.463-2.533,11.015v29.409h-8.812ZM860.742,842.477v-78.205h7.71l.771,13.438-1.212-1.542c.954-2.569,2.386-4.809,4.296-6.719,1.908-1.983,4.221-3.525,6.939-4.626,2.716-1.101,5.653-1.652,8.812-1.652,4.479,0,8.591,1.139,12.336,3.415,3.818,2.277,6.865,5.545,9.142,9.803,2.276,4.26,3.415,9.4,3.415,15.421,0,5.948-1.176,11.089-3.525,15.421-2.277,4.26-5.324,7.527-9.142,9.803-3.819,2.277-8.005,3.415-12.557,3.415s-8.556-1.101-12.006-3.304c-3.379-2.276-5.802-5.14-7.27-8.591l1.101-1.652v35.578h-8.812ZM886.846,812.738c5.433,0,9.656-1.908,12.667-5.728,3.084-3.818,4.626-8.885,4.626-15.2s-1.506-11.381-4.516-15.2c-2.938-3.818-7.087-5.728-12.447-5.728-3.525,0-6.609.881-9.252,2.644-2.644,1.689-4.701,4.113-6.168,7.27-1.469,3.084-2.203,6.756-2.203,11.015,0,4.186.697,7.858,2.093,11.015,1.468,3.158,3.487,5.617,6.058,7.38,2.644,1.689,5.691,2.533,9.142,2.533ZM961.961,783.769c0-4.111-1.101-7.27-3.304-9.473-2.203-2.276-5.324-3.415-9.363-3.415-3.818,0-7.049.845-9.693,2.533-2.644,1.616-4.589,4.26-5.838,7.931l-7.16-4.406c1.469-4.111,4.186-7.416,8.151-9.913,3.965-2.569,8.885-3.855,14.76-3.855,3.965,0,7.563.698,10.794,2.093,3.231,1.322,5.765,3.379,7.6,6.168,1.91,2.718,2.864,6.243,2.864,10.574v26.656c0,2.643,1.395,3.965,4.186,3.965,1.395,0,2.754-.183,4.075-.551l-.441,6.939c-1.469.735-3.377,1.101-5.728,1.101-2.13,0-4.038-.403-5.728-1.212-1.689-.807-3.011-2.018-3.965-3.635-.954-1.688-1.432-3.781-1.432-6.278v-1.101l2.203.33c-.881,2.864-2.386,5.214-4.516,7.049-2.13,1.762-4.516,3.084-7.16,3.965-2.644.808-5.25,1.212-7.82,1.212-3.231,0-6.241-.551-9.032-1.652-2.791-1.101-5.03-2.754-6.719-4.957-1.615-2.276-2.423-5.067-2.423-8.371,0-4.111,1.359-7.49,4.075-10.134,2.791-2.717,6.646-4.552,11.566-5.507l21.809-4.296v7.27l-17.734,3.635c-3.598.735-6.278,1.762-8.041,3.084-1.762,1.322-2.644,3.158-2.644,5.507,0,2.277.881,4.15,2.644,5.617,1.835,1.396,4.406,2.093,7.71,2.093,2.13,0,4.148-.256,6.058-.771,1.983-.587,3.745-1.432,5.287-2.533,1.542-1.174,2.754-2.606,3.635-4.296.881-1.762,1.322-3.818,1.322-6.168v-15.2ZM992.189,819.347v-55.074h7.71l.771,12.336-1.432-1.212c1.17-2.937,2.754-5.287,4.736-7.049,1.983-1.835,4.254-3.157,6.829-3.965,2.643-.807,5.356-1.212,8.151-1.212,3.965,0,7.559.771,10.794,2.313,3.236,1.469,5.796,3.745,7.71,6.829,1.983,3.084,2.974,7.014,2.974,11.786v35.247h-8.812v-32.163c0-6.094-1.322-10.317-3.965-12.667-2.575-2.423-5.769-3.635-9.583-3.635-2.644,0-5.287.625-7.931,1.872-2.644,1.249-4.846,3.269-6.609,6.058-1.694,2.791-2.533,6.536-2.533,11.235v29.299h-8.812ZM1104.153,764.273l-25.885,64.326c-1.404,3.599-2.946,6.426-4.626,8.481-1.625,2.13-3.456,3.635-5.507,4.516-1.983.956-4.296,1.432-6.939,1.432-2.506,0-4.819-.366-6.939-1.101-2.065-.661-3.897-1.578-5.507-2.754l2.423-7.71c1.459,1.322,3.001,2.277,4.626,2.864,1.68.661,3.332.991,4.957.991,1.9,0,3.704-.587,5.397-1.762,1.68-1.174,3.222-3.561,4.626-7.16l2.864-7.16-5.507-13.108-17.513-41.856h10.023l13.768,35.908,3.415,9.803,3.965-10.905,12.887-34.806h9.473Z"/></svg>
@@ -3254,10 +3264,13 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .page-note{ color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .rule-top{ border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .h3{ color: var(--sonim-black); }
+.ab .wpdoc.wp-rr2 .page.v2{ display: flex; flex-direction: column; padding-bottom: 68pt; }
+.ab .wpdoc.wp-rr2 .page.v2 > .grow{ flex: 1 1 0; min-height: var(--s5); }
+.ab .wpdoc.wp-rr2 .page.v2 .sec-top{ padding-top: var(--s4); border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .cover-photo{ height: 372pt; }
 .ab .wpdoc.wp-rr2 .cover-title .display{ font-size: 48pt; line-height: 46pt; letter-spacing: -0.035em; }
 .ab .wpdoc.wp-rr2 .cover-title .sub{ margin-top: 8pt; font-size: var(--h1-size); line-height: var(--h1-lead); letter-spacing: var(--h1-track); font-weight: 700; color: var(--sonim-red); max-width: 470pt; }
-.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; margin-top: 22pt; padding-top: 16pt; }
+.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; }
 .ab .wpdoc.wp-rr2 .reasons4 > div + div{ border-left: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .reasons4 > div{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6pt; }
 .ab .wpdoc.wp-rr2 .reasons4 .ico{ width: 38pt; height: 38pt; }
@@ -3265,7 +3278,7 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .reasons-h{ margin-top: 20pt; font-size: 9.375pt; line-height: 12pt; color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .bigq{ position: relative; padding-left: 14pt; font-size: var(--quote-size); line-height: var(--quote-lead); font-weight: 700; letter-spacing: -0.01em; }
 .ab .wpdoc.wp-rr2 .bigq::before{ content: ""; position: absolute; left: 0; top: 2pt; bottom: 2pt; width: 3pt; background: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: 16pt; }
+.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: var(--s4); }
 .ab .wpdoc.wp-rr2 .diagram .flow3{ display: grid; grid-template-columns: 1fr 22pt 1fr 22pt 1fr; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .node{ background: var(--white); padding: 11pt 10pt 10pt; text-align: center; min-height: 96pt; }
 .ab .wpdoc.wp-rr2 .diagram .node .ico{ width: 46pt; height: 46pt; display: block; margin: -6pt auto 0; }
@@ -3279,21 +3292,21 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .diagram .adds > div{ display: grid; grid-template-columns: 24pt 1fr; column-gap: 5pt; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .adds .ico{ width: 24pt; height: 24pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .bus-photo{ height: 236pt; }
-.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; margin-top: 16pt; padding-top: 14pt; }
+.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; }
 .ab .wpdoc.wp-rr2 .cases .stat .n{ font-size: 37.5pt; line-height: 37.5pt; }
 .ab .wpdoc.wp-rr2 .cases .h2{ margin: 6pt 0 8pt; }
 .ab .wpdoc.wp-rr2 .cases .tag{ font-size: 9.375pt; line-height: 12pt; color: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 168pt; column-gap: 22pt; margin-top: 12pt; align-items: start; }
-.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 196pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
+.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 180pt; column-gap: 24pt; margin-top: 14pt; align-items: start; }
+.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 212pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
 .ab .wpdoc.wp-rr2 .device-tile img{ height: 100%; width: auto; }
 .ab .wpdoc.wp-rr2 .device-tile + .cap{ margin-top: 5pt; font-size: 9pt; line-height: 11.5pt; color: var(--ink-lead); }
-.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 14pt; padding-top: 12pt; }
+.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .features > div{ display: grid; grid-template-columns: 36pt 1fr; column-gap: 8pt; align-items: start; font-size: 9.375pt; line-height: 12.5pt; }
 .ab .wpdoc.wp-rr2 .features .ico{ width: 36pt; height: 36pt; margin-top: -5pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .features b{ display: block; }
 .ab .wpdoc.wp-rr2 .carriers{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 10pt; }
 .ab .wpdoc.wp-rr2 .carriers div{ padding-top: 7pt; border-top: 2pt solid var(--sonim-red); font-size: var(--h3-size); line-height: var(--h3-lead); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 22pt; margin-top: 14pt; }
+.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .apps > div{ padding: 10pt 0 11pt; border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .apps .h3{ display: flex; align-items: center; gap: 7pt; margin-bottom: 3pt; }
 .ab .wpdoc.wp-rr2 .apps .h3 .ico{ width: 26pt; height: 26pt; margin: -5pt -2pt -5pt 0; color: var(--sonim-red); }
@@ -3317,15 +3330,16 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .trio img{ height: 112pt; width: auto; display: block; margin: 0 auto; }
 .ab .wpdoc.wp-rr2 .trio figcaption{ margin-top: 6pt; font-size: 9pt; line-height: 11pt; font-weight: 700; }
 .ab .wpdoc.wp-rr2 .cta{ margin-top: 12pt; padding-top: 10pt; border-top: .75pt solid rgba(0,0,0,.2); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page frame-b notch-in-image">
+.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page v2 frame-b notch-in-image">
   <div class="photo bus-photo bleed-top"><img data-img="wp_school_buses" alt="Yellow school buses parked in a row" style="object-position: 50% 62%"></div>
   <div class="img-notch" style="top: 37pt"></div>
   <div class="notch-anchor" style="margin-top: 22pt;">
     <div class="label">When the cost of LMR adds up</div>
     <h1 class="h1" style="margin-top: 4pt;">Those costs can <span class="em">add up quickly.</span></h1>
   </div>
-  <p class="lead" style="margin-top: 10pt; max-width: 520pt;">Traditional LMR systems can require significant investment in radios, repeaters, towers, and ongoing maintenance. As organizations grow, those costs can add up quickly, whether they are investing in infrastructure or paying recurring costs to rent LMR devices.</p>
-  <div class="cases rule-top">
+  <p class="lead" style="margin-top: 14pt; max-width: 520pt;">Traditional LMR systems can require significant investment in radios, repeaters, towers, and ongoing maintenance. As organizations grow, those costs can add up quickly, whether they are investing in infrastructure or paying recurring costs to rent LMR devices.</p>
+  <div class="grow"></div>
+  <div class="cases sec-top">
     <article>
       <div class="tag">Case study 01 · School bus fleet, Midwest</div>
       <div class="stat" style="margin-top: 6pt;"><div class="n">$130,000+</div></div>
@@ -3528,10 +3542,13 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .page-note{ color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .rule-top{ border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .h3{ color: var(--sonim-black); }
+.ab .wpdoc.wp-rr2 .page.v2{ display: flex; flex-direction: column; padding-bottom: 68pt; }
+.ab .wpdoc.wp-rr2 .page.v2 > .grow{ flex: 1 1 0; min-height: var(--s5); }
+.ab .wpdoc.wp-rr2 .page.v2 .sec-top{ padding-top: var(--s4); border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .cover-photo{ height: 372pt; }
 .ab .wpdoc.wp-rr2 .cover-title .display{ font-size: 48pt; line-height: 46pt; letter-spacing: -0.035em; }
 .ab .wpdoc.wp-rr2 .cover-title .sub{ margin-top: 8pt; font-size: var(--h1-size); line-height: var(--h1-lead); letter-spacing: var(--h1-track); font-weight: 700; color: var(--sonim-red); max-width: 470pt; }
-.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; margin-top: 22pt; padding-top: 16pt; }
+.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; }
 .ab .wpdoc.wp-rr2 .reasons4 > div + div{ border-left: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .reasons4 > div{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6pt; }
 .ab .wpdoc.wp-rr2 .reasons4 .ico{ width: 38pt; height: 38pt; }
@@ -3539,7 +3556,7 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .reasons-h{ margin-top: 20pt; font-size: 9.375pt; line-height: 12pt; color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .bigq{ position: relative; padding-left: 14pt; font-size: var(--quote-size); line-height: var(--quote-lead); font-weight: 700; letter-spacing: -0.01em; }
 .ab .wpdoc.wp-rr2 .bigq::before{ content: ""; position: absolute; left: 0; top: 2pt; bottom: 2pt; width: 3pt; background: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: 16pt; }
+.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: var(--s4); }
 .ab .wpdoc.wp-rr2 .diagram .flow3{ display: grid; grid-template-columns: 1fr 22pt 1fr 22pt 1fr; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .node{ background: var(--white); padding: 11pt 10pt 10pt; text-align: center; min-height: 96pt; }
 .ab .wpdoc.wp-rr2 .diagram .node .ico{ width: 46pt; height: 46pt; display: block; margin: -6pt auto 0; }
@@ -3553,21 +3570,21 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .diagram .adds > div{ display: grid; grid-template-columns: 24pt 1fr; column-gap: 5pt; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .adds .ico{ width: 24pt; height: 24pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .bus-photo{ height: 236pt; }
-.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; margin-top: 16pt; padding-top: 14pt; }
+.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; }
 .ab .wpdoc.wp-rr2 .cases .stat .n{ font-size: 37.5pt; line-height: 37.5pt; }
 .ab .wpdoc.wp-rr2 .cases .h2{ margin: 6pt 0 8pt; }
 .ab .wpdoc.wp-rr2 .cases .tag{ font-size: 9.375pt; line-height: 12pt; color: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 168pt; column-gap: 22pt; margin-top: 12pt; align-items: start; }
-.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 196pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
+.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 180pt; column-gap: 24pt; margin-top: 14pt; align-items: start; }
+.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 212pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
 .ab .wpdoc.wp-rr2 .device-tile img{ height: 100%; width: auto; }
 .ab .wpdoc.wp-rr2 .device-tile + .cap{ margin-top: 5pt; font-size: 9pt; line-height: 11.5pt; color: var(--ink-lead); }
-.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 14pt; padding-top: 12pt; }
+.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .features > div{ display: grid; grid-template-columns: 36pt 1fr; column-gap: 8pt; align-items: start; font-size: 9.375pt; line-height: 12.5pt; }
 .ab .wpdoc.wp-rr2 .features .ico{ width: 36pt; height: 36pt; margin-top: -5pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .features b{ display: block; }
 .ab .wpdoc.wp-rr2 .carriers{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 10pt; }
 .ab .wpdoc.wp-rr2 .carriers div{ padding-top: 7pt; border-top: 2pt solid var(--sonim-red); font-size: var(--h3-size); line-height: var(--h3-lead); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 22pt; margin-top: 14pt; }
+.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .apps > div{ padding: 10pt 0 11pt; border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .apps .h3{ display: flex; align-items: center; gap: 7pt; margin-bottom: 3pt; }
 .ab .wpdoc.wp-rr2 .apps .h3 .ico{ width: 26pt; height: 26pt; margin: -5pt -2pt -5pt 0; color: var(--sonim-red); }
@@ -3591,7 +3608,7 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .trio img{ height: 112pt; width: auto; display: block; margin: 0 auto; }
 .ab .wpdoc.wp-rr2 .trio figcaption{ margin-top: 6pt; font-size: 9pt; line-height: 11pt; font-weight: 700; }
 .ab .wpdoc.wp-rr2 .cta{ margin-top: 12pt; padding-top: 10pt; border-top: .75pt solid rgba(0,0,0,.2); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page frame-b">
+.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page v2 frame-b">
   <div class="notch-anchor">
     <div class="label">Ultra rugged capabilities</div>
     <h1 class="h1" style="margin-top: 4pt; max-width: 500pt;">Clean away <span class="em">without worry.</span></h1>
@@ -3604,13 +3621,15 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
     </div>
     <div><div class="device-tile"><img data-img="wp_xp5plus_5g" alt="Sonim XP5plus 5G"></div><div class="cap">Sonim XP5plus 5G</div></div>
   </div>
-  <div class="features rule-top">
+  <div class="grow"></div>
+  <div class="features sec-top">
     <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 105" fill="none"><path d="M52.9984 85.1165L52.7403 85.0637C52.4127 84.9999 44.5864 83.3841 36.6964 76.2936C32.0795 72.1431 28.401 66.971 25.7691 60.916C22.4987 53.398 20.8413 44.5001 20.8413 34.4696V33.1426H22.1683C31.3188 33.1426 38.9618 29.8944 43.7647 27.1709C48.9368 24.2364 52.0406 21.2325 52.0712 21.202L53.0095 20.2803L53.9396 21.2159C53.9701 21.2464 56.9657 24.2225 62.0934 27.1376C66.8491 29.8444 74.4837 33.0704 83.8313 33.0704H85.1583V34.3974C85.1583 44.4446 83.5009 53.3563 80.2305 60.8855C77.5959 66.9488 73.9202 72.1292 69.3033 76.2853C61.4132 83.3869 53.587 84.9999 53.2594 85.0637L53.0012 85.1165H52.9984ZM22.507 34.8083C22.5431 44.4724 24.1534 53.0315 27.2961 60.2525C29.8335 66.0882 33.3705 71.0687 37.8097 75.0554C45.0751 81.5851 52.1906 83.2453 52.9984 83.4174C53.8091 83.2453 60.9218 81.5851 68.1872 75.0471C72.6264 71.0521 76.1634 66.0659 78.7008 60.222C81.8435 52.9899 83.4537 44.4169 83.4898 34.7361C73.934 34.6584 66.1439 31.3602 61.2688 28.5868C56.738 26.0076 53.8174 23.3952 52.9957 22.6206C52.1517 23.3952 49.1311 26.0437 44.5865 28.6229C39.6697 31.413 31.8713 34.7306 22.507 34.8083Z" fill="#000000"></path><path d="M67.2686 42.4404L47.5713 62.1378L38.6568 54.3588L37.1965 55.089L37.0938 55.2083L47.649 64.4171L68.84 43.2261L67.2686 42.4404Z" fill="#CF102D"></path><path d="M53.8318 0.438721H52.166V13.7535H53.8318V0.438721Z" fill="#CF102D"></path><path d="M53.8318 91.2466H52.166V104.561H53.8318V91.2466Z" fill="#CF102D"></path><path d="M89.2255 15.0987L79.8105 24.5137L80.9884 25.6915L90.4034 16.2765L89.2255 15.0987Z" fill="#CF102D"></path><path d="M25.0112 79.3084L15.5962 88.7234L16.774 89.9012L26.1891 80.4862L25.0112 79.3084Z" fill="#CF102D"></path><path d="M105.061 51.6658H91.7466V53.3315H105.061V51.6658Z" fill="#CF102D"></path><path d="M14.2533 51.6658H0.938477V53.3315H14.2533V51.6658Z" fill="#CF102D"></path><path d="M80.9874 79.3065L79.8096 80.4844L89.2246 89.8994L90.4024 88.7215L80.9874 79.3065Z" fill="#CF102D"></path><path d="M16.775 15.0978L15.5972 16.2756L25.0122 25.6906L26.19 24.5128L16.775 15.0978Z" fill="#CF102D"></path></svg></span><span><b>Military rated</b>Tested with industry-leading Rugged Performance Standards in mind.</span></div>
     <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 83 108" fill="none"><path d="M70.2637 6.13379C69.2753 6.13379 68.4702 6.9389 68.4702 7.92724C68.4702 8.91558 69.2753 9.72069 70.2637 9.72069C71.252 9.72069 72.0571 8.91558 72.0571 7.92724C72.0571 6.9389 71.252 6.13379 70.2637 6.13379ZM70.2637 8.88781C69.7334 8.88781 69.3031 8.4575 69.3031 7.92724C69.3031 7.39698 69.7334 6.96666 70.2637 6.96666C70.7939 6.96666 71.2242 7.39698 71.2242 7.92724C71.2242 8.4575 70.7939 8.88781 70.2637 8.88781Z" fill="#CF102D"></path><path d="M80.5996 6.13379C79.6113 6.13379 78.8062 6.9389 78.8062 7.92724C78.8062 8.91558 79.6113 9.72069 80.5996 9.72069C81.5879 9.72069 82.393 8.91558 82.393 7.92724C82.393 6.9389 81.5879 6.13379 80.5996 6.13379ZM80.5996 8.88781C80.0693 8.88781 79.639 8.4575 79.639 7.92724C79.639 7.39698 80.0693 6.96666 80.5996 6.96666C81.1299 6.96666 81.5602 7.39698 81.5602 7.92724C81.5602 8.4575 81.1299 8.88781 80.5996 8.88781Z" fill="#CF102D"></path><path d="M75.0356 3.01343C74.0473 3.01343 73.2422 3.81854 73.2422 4.80688C73.2422 5.79522 74.0473 6.60032 75.0356 6.60032C76.024 6.60032 76.8291 5.79522 76.8291 4.80688C76.8291 3.81854 76.024 3.01343 75.0356 3.01343ZM75.0356 5.77023C74.5054 5.77023 74.0751 5.33991 74.0751 4.80965C74.0751 4.27939 74.5054 3.84908 75.0356 3.84908C75.5659 3.84908 75.9962 4.27939 75.9962 4.80965C75.9962 5.33991 75.5659 5.77023 75.0356 5.77023Z" fill="#CF102D"></path><path d="M75.0356 9.25439C74.0473 9.25439 73.2422 10.0595 73.2422 11.0478C73.2422 12.0362 74.0473 12.8413 75.0356 12.8413C76.024 12.8413 76.8291 12.0362 76.8291 11.0478C76.8291 10.0595 76.024 9.25439 75.0356 9.25439ZM75.0356 12.0084C74.5054 12.0084 74.0751 11.5781 74.0751 11.0478C74.0751 10.5176 74.5054 10.0873 75.0356 10.0873C75.5659 10.0873 75.9962 10.5176 75.9962 11.0478C75.9962 11.5781 75.5659 12.0084 75.0356 12.0084Z" fill="#CF102D"></path><path d="M80.5659 4.10154C81.5543 4.10154 82.3594 3.29644 82.3594 2.3081C82.3594 1.31976 81.5543 0.514648 80.5659 0.514648C79.5776 0.514648 78.7725 1.31976 78.7725 2.3081C78.7725 3.29644 79.5776 4.10154 80.5659 4.10154ZM80.5659 1.34752C81.0962 1.34752 81.5265 1.77784 81.5265 2.3081C81.5265 2.83836 81.0962 3.26867 80.5659 3.26867C80.0357 3.26867 79.6053 2.83836 79.6053 2.3081C79.6053 1.77784 80.0357 1.34752 80.5659 1.34752Z" fill="#CF102D"></path><path d="M80.5659 11.7559C79.5776 11.7559 78.7725 12.561 78.7725 13.5493C78.7725 14.5376 79.5776 15.3428 80.5659 15.3428C81.5543 15.3428 82.3594 14.5376 82.3594 13.5493C82.3594 12.561 81.5543 11.7559 80.5659 11.7559ZM80.5659 14.5099C80.0357 14.5099 79.6053 14.0796 79.6053 13.5493C79.6053 13.019 80.0357 12.5887 80.5659 12.5887C81.0962 12.5887 81.5265 13.019 81.5265 13.5493C81.5265 14.0796 81.0962 14.5099 80.5659 14.5099Z" fill="#CF102D"></path><path d="M52.6871 13.9657H64.7165V1.83081H22.2734L11.0991 7.34441V13.9657H16.8042C17.948 14.3683 21.6654 16.5921 21.6654 28.516C21.6654 35.2928 17.2207 41.5171 12.515 48.1051C7.00968 55.8119 0.771484 64.546 0.771484 75.7286C0.771484 96.1617 10.0858 106.781 10.4828 107.225L10.7298 107.5H11.1019C12.1846 107.503 29.239 107.539 41.2434 107.539C47.5538 107.539 52.4705 107.53 52.9397 107.5L53.3478 107.475L53.5783 107.136C59.5888 98.2328 61.9653 90.4538 61.0547 82.6553C60.244 75.7092 56.9292 69.6431 53.4172 63.2189C48.7643 54.7042 43.9531 45.898 43.9531 33.6715V13.9657H45.9436C45.9353 17.2 46.9236 27.2028 59.1668 29.3239L59.45 27.6831C48.2673 25.7481 47.5399 16.7725 47.5927 13.9657H52.6843H52.6871ZM54.3528 3.49655H63.0508V12.3H54.3528V3.49655ZM12.7676 8.38272L22.6649 3.49933H52.6899V12.3028H17.0541C16.7848 12.2334 16.6099 12.2223 16.571 12.2195L16.5655 12.3028H12.7704V8.38272H12.7676ZM52.4372 105.848C48.917 105.898 24.7859 105.865 11.4933 105.837C10.8492 105.04 8.95305 102.528 7.07909 98.4132C4.9636 93.7631 2.44 86.0535 2.44 75.7314C2.44 72.561 2.95916 69.6126 3.83089 66.828L5.46055 67.6109L8.93084 65.9452L12.4011 67.6109L15.8687 65.9452L19.3389 67.6109L22.8092 65.9452L26.2795 67.6109L29.711 65.9646L33.1396 67.6109L33.184 67.5915L33.2285 67.6109V67.5693L36.6127 65.9452L40.083 67.6109L43.5505 65.9452L47.0208 67.6109L50.4911 65.9452L53.8864 67.5748C59.7804 78.6964 63.5616 89.1573 52.4456 105.851L52.4372 105.848ZM51.9569 64.0185C52.1735 64.4155 52.39 64.8097 52.6038 65.2012L50.4855 64.0962L47.0152 65.762L43.5449 64.0962L40.0774 65.762L36.6071 64.0962L33.1813 65.7425L29.7526 64.099L29.711 64.1184L29.6693 64.099V64.1406L26.2795 65.7675L22.8092 64.1018L19.3389 65.7675L15.8687 64.1018L12.4011 65.7675L8.93084 64.1018L5.46055 65.7675L4.37226 65.2456C6.54605 59.3461 10.2468 54.1573 13.8725 49.0823C17.4233 44.1101 20.8298 39.3405 22.4095 34.2822V34.6931H42.3012C42.5649 46.8364 47.5483 55.9563 51.9569 64.0268V64.0185ZM23.3006 29.4988H42.2873V33.0218H22.7593C23.048 31.8669 23.2312 30.6953 23.3006 29.4988ZM42.2873 27.833H23.3256C23.2257 19.7459 21.3823 15.848 19.6443 13.9685H42.2873V27.833Z" fill="#000000"></path><path d="M20.0581 70.1289C18.0786 70.1289 16.4712 71.7391 16.4712 73.7158C16.4712 75.6925 18.0814 77.3027 20.0581 77.3027C22.0348 77.3027 23.645 75.6925 23.645 73.7158C23.645 71.7391 22.0348 70.1289 20.0581 70.1289ZM20.0581 75.6397C18.9976 75.6397 18.1369 74.7763 18.1369 73.7186C18.1369 72.6608 19.0003 71.7974 20.0581 71.7974C21.1158 71.7974 21.9792 72.6608 21.9792 73.7186C21.9792 74.7763 21.1158 75.6397 20.0581 75.6397Z" fill="#000000"></path><path d="M32.7202 52.7634C30.7407 52.7634 29.1333 54.3736 29.1333 56.3503C29.1333 58.327 30.7435 59.9372 32.7202 59.9372C34.6969 59.9372 36.3071 58.327 36.3071 56.3503C36.3071 54.3736 34.6969 52.7634 32.7202 52.7634ZM32.7202 58.2743C31.6597 58.2743 30.799 57.4108 30.799 56.3531C30.799 55.2954 31.6625 54.4319 32.7202 54.4319C33.7779 54.4319 34.6414 55.2954 34.6414 56.3531C34.6414 57.4108 33.7779 58.2743 32.7202 58.2743Z" fill="#000000"></path><path d="M47.687 75.0178C45.7075 75.0178 44.1001 76.628 44.1001 78.6047C44.1001 80.5814 45.7103 82.1916 47.687 82.1916C49.6637 82.1916 51.2739 80.5814 51.2739 78.6047C51.2739 76.628 49.6637 75.0178 47.687 75.0178ZM47.687 80.5287C46.6265 80.5287 45.7658 79.6652 45.7658 78.6075C45.7658 77.5497 46.6292 76.6863 47.687 76.6863C48.7447 76.6863 49.6081 77.5497 49.6081 78.6075C49.6081 79.6652 48.7447 80.5287 47.687 80.5287Z" fill="#000000"></path><path d="M36.3461 83.4243C32.9702 83.4243 30.2217 86.1728 30.2217 89.5487C30.2217 92.9246 32.9702 95.6731 36.3461 95.6731C39.722 95.6731 42.4704 92.9246 42.4704 89.5487C42.4704 86.1728 39.7247 83.4243 36.3461 83.4243ZM36.3461 94.0046C33.8891 94.0046 31.8874 92.0057 31.8874 89.5459C31.8874 87.0862 33.8863 85.0873 36.3461 85.0873C38.8058 85.0873 40.8047 87.0862 40.8047 89.5459C40.8047 92.0057 38.8058 94.0046 36.3461 94.0046Z" fill="#000000"></path></svg></span><span><b>Aggressively cleaned</b>From simple soap and water to bleach and isopropyl alcohol.</span></div>
     <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 470.12" fill="none"><path fill="#FFFFFF" d="M393,103.81v-5.56l-4.98-2.49L200.52,2.01l-4.02-2.01-4.02,2.01L4.98,95.76l-4.98,2.49v273.62l4.98,2.49,187.5,93.75,4.02,2.01,4.02-2.01,187.5-93.75,4.98-2.49V103.81ZM9,366.31l187.5,93.75h0L9,366.31Z"></path><path fill="#CF102D" d="M189.57,87.49c.14.46.33.9.56,1.31.68,1.25,1.71,2.28,2.95,2.95,1.04.56,2.23.89,3.5.89s2.46-.32,3.5-.89c1.25-.68,2.28-1.71,2.95-2.95.23-.42.41-.86.56-1.31.07-.23.13-.46.18-.7.1-.48.15-.97.15-1.48,0-3.29-2.17-6.08-5.15-7-.69-.21-1.42-.33-2.18-.33h0c-.76,0-1.49.12-2.18.33-2.99.93-5.15,3.71-5.15,7,0,.51.05,1,.15,1.48.05.24.11.47.18.7ZM196.58,377.97c-4.05,0-7.33,3.28-7.33,7.33s3.28,7.33,7.33,7.33,7.33-3.28,7.33-7.33-3.28-7.33-7.33-7.33Z"></path><path fill="#CF102D" d="M43.58,345.98l6-2.07V127.13l-6-2.92v221.78ZM349.58,348.12V125.13l-6,2.07v218l6,2.92ZM47.09,119.24l6.9,3.36L196.58,54.77l142.31,67.71,8.1-2.79L196.58,48.12,47.09,119.24ZM384.08,104.06L199.58,11.81v20.12l166.5,83.25v240.25s-166.5,83.25-166.5,83.25v20.12l184.5-92.25V104.06ZM337.58,348.95l-140.92,70.46-141.98-70.91-7.94,2.74,149.92,74.88,147.72-73.86-6.8-3.31ZM27.08,115.18L193.58,31.93V11.81L9.08,104.06v262.5l184.5,92.25v-20.12L27.08,355.43V115.18Z"></path><g><polygon fill="#000000" points="164.39 170.92 157.09 208.59 149.47 170.92 134.97 170.92 149.89 222.56 149.89 245.64 163.96 245.64 163.96 223.52 178.89 170.92 164.39 170.92"></polygon><path fill="#000000" d="M129.6,258.01l-7.59,39.12h7.2l1.05-6.37h6.65l.94,6.37h7.32l-7.32-39.12h-8.26ZM131.15,284.72l2.61-16.79,2.38,16.79h-4.99Z"></path><path fill="#000000" d="M235.73,233.47h12.7l1.8,12.17h13.97l-13.97-74.72h-15.77l-14.5,74.72h13.76l2.01-12.17ZM242.4,189.86l4.55,32.07h-9.52l4.97-32.07Z"></path><path fill="#000000" d="M109.79,205.78c7.32-1.22,10.53-3.33,10.53-11.42v-8.32c0-7.98-5.1-15.19-17.96-15.19-9.65,0-18.41,3.88-18.41,13.97v9.09h12.2v-7.65c0-4.1,2.77-5.32,5.66-5.32,5.66,0,5.66,3.88,5.66,6.32v5.54c0,6.54-2.11,9.09-9.76,9.09h-2v8.65h2.66c7.87,0,9.54,2.55,9.54,9.09v11.09c0,3.55-1.55,5.99-5.54,5.99-5.32,0-6.32-2.77-6.32-6.43v-7.87h-12.75v8.98c0,9.87,8.54,15.19,18.85,15.19,13.64,0,18.63-7.87,18.63-16.86v-11.42c0-10.65-3.55-11.09-10.98-12.53Z"></path><polygon fill="#000000" points="110.53 287.5 106.43 258.01 99.62 258.01 95.4 287.5 91.47 258.01 83.99 258.01 91.14 297.14 98.84 297.14 103.05 270.43 106.82 297.14 114.41 297.14 121.95 258.01 114.64 258.01 110.53 287.5"></polygon><path fill="#000000" d="M308.26,235.69v-15.24c0-4.02-1.16-11.11-10.16-13.02,8.04-1.48,9.63-5.29,9.63-12.7v-10.27c0-9.31-4.13-13.55-13.44-13.55h-27.52v74.72h13.76v-32.91h6.88c5.93,0,6.88,2.65,6.88,8.25v17.46c0,3.81,1.06,5.19,2.01,7.2h15.13c-3.07-1.59-3.17-8.15-3.17-9.95ZM294.08,195.15c0,5.08-1.59,6.88-6.35,6.88h-7.2v-20.43h7.41c4.13,0,6.14,1.16,6.14,6.14v7.41Z"></path><polygon fill="#000000" points="298.14 277.74 294.15 258.01 286.56 258.01 294.37 285.06 294.37 297.14 301.74 297.14 301.74 285.56 309.55 258.01 301.96 258.01 298.14 277.74"></polygon><polygon fill="#000000" points="260.18 263.67 267.38 263.67 267.38 297.14 274.64 297.14 274.64 263.67 281.9 263.67 281.9 258.01 260.18 258.01 260.18 263.67"></polygon><path fill="#000000" d="M171.33,291.93v-7.98c0-2.11-.61-5.82-5.32-6.82,4.21-.78,5.04-2.77,5.04-6.65v-5.37c0-4.88-2.16-7.09-7.04-7.09h-14.41v39.12h7.2v-17.23h3.6c3.1,0,3.6,1.38,3.6,4.32v9.14c0,2,.55,2.72,1.05,3.77h7.92c-1.61-.83-1.66-4.27-1.66-5.21ZM163.91,270.7c0,2.66-.83,3.6-3.33,3.6h-3.77v-10.7h3.88c2.16,0,3.21.61,3.21,3.21v3.88Z"></path><path fill="#000000" d="M199.87,291.93v-7.98c0-2.11-.61-5.82-5.32-6.82,4.21-.78,5.04-2.77,5.04-6.65v-5.37c0-4.88-2.16-7.09-7.04-7.09h-14.41v39.12h7.2v-17.23h3.6c3.1,0,3.6,1.38,3.6,4.32v9.14c0,2,.55,2.72,1.05,3.77h7.92c-1.61-.83-1.66-4.27-1.66-5.21ZM192.45,270.7c0,2.66-.83,3.6-3.33,3.6h-3.77v-10.7h3.88c2.16,0,3.21.61,3.21,3.21v3.88Z"></path><path fill="#000000" d="M249.2,286.72l-7.04-28.71h-9.25v39.12h6.76c-.28-11.19-.61-29.31-.61-29.31l6.93,29.31h9.09v-39.12h-6.6c.11,4.99.72,28.71.72,28.71Z"></path><path fill="#000000" d="M212.9,258.01l-7.59,39.12h7.2l1.05-6.37h6.65l.94,6.37h7.32l-7.32-39.12h-8.26ZM214.45,284.72l2.61-16.79,2.38,16.79h-4.99Z"></path><polygon fill="#000000" points="195.05 211.13 215.22 211.13 215.22 199.81 195.05 199.81 195.05 182.24 216.49 182.24 216.49 170.92 181.29 170.92 181.29 245.64 217.55 245.64 217.55 234.1 195.05 234.1 195.05 211.13"></polygon></g></svg></span><span><b>3-year robust warranty</b>Clean away without worry that you’ll ruin your device or lose your warranty.</span></div>
   </div>
 
-  <div class="rc" style="margin-top: 20pt;">
+  <div class="grow"></div>
+  <div class="rc" style="padding: var(--s4) 22pt 20pt;">
     <div class="label">Public safety network interoperability</div>
     <h2 class="h2" style="margin-top: 4pt;">Stay connected across devices, networks, and agencies with the Sonim XP Pro.</h2>
     <p style="margin-top: 7pt;">Modern interoperability solutions available across AT&amp;T FirstNet, Verizon Frontline, and T-Mobile T-Priority help bring together LMR and broadband push-to-talk communications. These platforms can connect broadband PTT users with virtually any LMR system, allowing existing radio infrastructure and broadband devices to work together rather than requiring an all-or-nothing transition away from LMR. Additional capabilities, including secure messaging, location services, mutual aid coordination, and dispatch tools, help expand communications beyond voice alone.</p>
@@ -3801,10 +3820,13 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .page-note{ color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .rule-top{ border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .h3{ color: var(--sonim-black); }
+.ab .wpdoc.wp-rr2 .page.v2{ display: flex; flex-direction: column; padding-bottom: 68pt; }
+.ab .wpdoc.wp-rr2 .page.v2 > .grow{ flex: 1 1 0; min-height: var(--s5); }
+.ab .wpdoc.wp-rr2 .page.v2 .sec-top{ padding-top: var(--s4); border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .cover-photo{ height: 372pt; }
 .ab .wpdoc.wp-rr2 .cover-title .display{ font-size: 48pt; line-height: 46pt; letter-spacing: -0.035em; }
 .ab .wpdoc.wp-rr2 .cover-title .sub{ margin-top: 8pt; font-size: var(--h1-size); line-height: var(--h1-lead); letter-spacing: var(--h1-track); font-weight: 700; color: var(--sonim-red); max-width: 470pt; }
-.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; margin-top: 22pt; padding-top: 16pt; }
+.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; }
 .ab .wpdoc.wp-rr2 .reasons4 > div + div{ border-left: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .reasons4 > div{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6pt; }
 .ab .wpdoc.wp-rr2 .reasons4 .ico{ width: 38pt; height: 38pt; }
@@ -3812,7 +3834,7 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .reasons-h{ margin-top: 20pt; font-size: 9.375pt; line-height: 12pt; color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .bigq{ position: relative; padding-left: 14pt; font-size: var(--quote-size); line-height: var(--quote-lead); font-weight: 700; letter-spacing: -0.01em; }
 .ab .wpdoc.wp-rr2 .bigq::before{ content: ""; position: absolute; left: 0; top: 2pt; bottom: 2pt; width: 3pt; background: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: 16pt; }
+.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: var(--s4); }
 .ab .wpdoc.wp-rr2 .diagram .flow3{ display: grid; grid-template-columns: 1fr 22pt 1fr 22pt 1fr; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .node{ background: var(--white); padding: 11pt 10pt 10pt; text-align: center; min-height: 96pt; }
 .ab .wpdoc.wp-rr2 .diagram .node .ico{ width: 46pt; height: 46pt; display: block; margin: -6pt auto 0; }
@@ -3826,21 +3848,21 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .diagram .adds > div{ display: grid; grid-template-columns: 24pt 1fr; column-gap: 5pt; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .adds .ico{ width: 24pt; height: 24pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .bus-photo{ height: 236pt; }
-.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; margin-top: 16pt; padding-top: 14pt; }
+.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; }
 .ab .wpdoc.wp-rr2 .cases .stat .n{ font-size: 37.5pt; line-height: 37.5pt; }
 .ab .wpdoc.wp-rr2 .cases .h2{ margin: 6pt 0 8pt; }
 .ab .wpdoc.wp-rr2 .cases .tag{ font-size: 9.375pt; line-height: 12pt; color: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 168pt; column-gap: 22pt; margin-top: 12pt; align-items: start; }
-.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 196pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
+.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 180pt; column-gap: 24pt; margin-top: 14pt; align-items: start; }
+.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 212pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
 .ab .wpdoc.wp-rr2 .device-tile img{ height: 100%; width: auto; }
 .ab .wpdoc.wp-rr2 .device-tile + .cap{ margin-top: 5pt; font-size: 9pt; line-height: 11.5pt; color: var(--ink-lead); }
-.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 14pt; padding-top: 12pt; }
+.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .features > div{ display: grid; grid-template-columns: 36pt 1fr; column-gap: 8pt; align-items: start; font-size: 9.375pt; line-height: 12.5pt; }
 .ab .wpdoc.wp-rr2 .features .ico{ width: 36pt; height: 36pt; margin-top: -5pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .features b{ display: block; }
 .ab .wpdoc.wp-rr2 .carriers{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 10pt; }
 .ab .wpdoc.wp-rr2 .carriers div{ padding-top: 7pt; border-top: 2pt solid var(--sonim-red); font-size: var(--h3-size); line-height: var(--h3-lead); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 22pt; margin-top: 14pt; }
+.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .apps > div{ padding: 10pt 0 11pt; border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .apps .h3{ display: flex; align-items: center; gap: 7pt; margin-bottom: 3pt; }
 .ab .wpdoc.wp-rr2 .apps .h3 .ico{ width: 26pt; height: 26pt; margin: -5pt -2pt -5pt 0; color: var(--sonim-red); }
@@ -3864,12 +3886,13 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .trio img{ height: 112pt; width: auto; display: block; margin: 0 auto; }
 .ab .wpdoc.wp-rr2 .trio figcaption{ margin-top: 6pt; font-size: 9pt; line-height: 11pt; font-weight: 700; }
 .ab .wpdoc.wp-rr2 .cta{ margin-top: 12pt; padding-top: 10pt; border-top: .75pt solid rgba(0,0,0,.2); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page frame-b">
+.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page v2 frame-b">
   <div class="notch-anchor">
     <div class="label">Application support</div>
     <h1 class="h1" style="margin-top: 4pt; max-width: 520pt;">Applications that enhance <span class="em">the PTT experience.</span></h1>
   </div>
-  <p class="lead" style="margin-top: 10pt; max-width: 520pt;">Sonim partners with an assortment of innovative push-to-talk applications that enhance the PTT experience on our handsets. The following applications provide solutions that make utilizing PTToC an easy and productive experience.</p>
+  <p class="lead" style="margin-top: 14pt; max-width: 520pt;">Sonim partners with an assortment of innovative push-to-talk applications that enhance the PTT experience on our handsets. The following applications provide solutions that make utilizing PTToC an easy and productive experience.</p>
+  <div class="grow"></div>
   <div class="apps">
     <div><div class="h3"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125 125" fill="none"><g transform="translate(12.5 12.5) scale(4.16667)" stroke="#000000" stroke-width="0.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M5 11h14v10h-14z"/><path d="M12 14.5v3" stroke="#CF102D"/></g></svg></span>ESChat</div><p>The Enterprise Secure Chat (ESChat) product suite includes encrypted push-to-talk, secure group messaging, and location tracking and mapping. ESChat also supports a Radio over Internet Protocol (RoIP) interface that allows it to be interfaced with first responder dispatch and Land Mobile Radio (LMR) networks, providing a seamless and secure communication environment.</p></div>
     <div><div class="h3"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450.25 450.25" fill="none"><path fill="#000000" d="M425.02,259.77c0-16.12-10.69-29.79-25.36-34.3,6.45-3.66,10.82-10.57,10.82-18.5,0-11.73-9.54-21.27-21.27-21.27s-21.27,9.54-21.27,21.27c0,7.9,4.34,14.79,10.74,18.46-6.33,1.91-12.02,5.56-16.48,10.65-6.51-5.32-14.27-9.15-22.77-11,11.75-4.59,20.1-16.03,20.1-29.38,0-17.39-14.15-31.54-31.54-31.54s-31.54,14.15-31.54,31.54c0,13.32,8.3,24.72,19.99,29.34-12.47,2.64-23.6,9.58-31.6,19.94,1.7,1.08,3.36,2.19,5,3.36,9.24-11.77,23.03-18.52,38.04-18.52,25.67,0,46.73,20.09,48.28,45.37h-59.8c1.36,1.95,2.63,3.96,3.86,6h62.03v-3c0-5.36-.79-10.53-2.24-15.43h45.01v-3ZM302.46,195.69c0-14.08,11.46-25.54,25.54-25.54s25.54,11.46,25.54,25.54-11.46,25.54-25.54,25.54-25.54-11.46-25.54-25.54ZM373.96,206.96c0-8.42,6.85-15.27,15.27-15.27s15.27,6.85,15.27,15.27-6.85,15.27-15.27,15.27-15.27-6.85-15.27-15.27ZM377.85,256.77c-2.69-6.24-6.51-11.87-11.2-16.65,5.68-6.52,13.75-10.23,22.5-10.23,15.46,0,28.22,11.81,29.73,26.88h-41.03Z"></path><path fill="#000000" d="M67.99,281.2h63.71c1.19-1.97,2.42-3.9,3.72-5.79v-.21h-61.33c1.56-25.28,22.62-45.37,48.28-45.37,15.33,0,29.41,7.03,38.64,19.28,1.45-1.06,2.92-2.09,4.42-3.08l.5-.37c-8.04-10.74-19.39-17.92-32.13-20.62,11.69-4.62,19.99-16.03,19.99-29.34,0-17.39-14.15-31.54-31.54-31.54s-31.54,14.15-31.54,31.54c0,13.35,8.35,24.79,20.1,29.38-8.5,1.85-16.26,5.68-22.77,11-4.47-5.09-10.15-8.75-16.48-10.65,6.41-3.67,10.74-10.56,10.74-18.46,0-11.73-9.54-21.27-21.27-21.27s-21.27,9.54-21.27,21.27c0,7.93,4.37,14.85,10.82,18.5-14.66,4.51-25.36,18.18-25.36,34.3v3h45.01c-1.45,4.89-2.24,10.07-2.24,15.43v3ZM96.71,195.69c0-14.08,11.46-25.54,25.54-25.54s25.54,11.46,25.54,25.54-11.46,25.54-25.54,25.54-25.54-11.46-25.54-25.54ZM45.76,206.96c0-8.42,6.85-15.27,15.27-15.27s15.27,6.85,15.27,15.27-6.85,15.27-15.27,15.27-15.27-6.85-15.27-15.27ZM31.37,256.77c1.51-15.07,14.27-26.88,29.73-26.88,8.74,0,16.82,3.71,22.5,10.23-4.69,4.78-8.51,10.41-11.2,16.65H31.37Z"></path><path fill="#CF102D" d="M247.91,230.03c25.31-9.04,43.48-33.25,43.48-61.63,0-36.08-29.35-65.43-65.43-65.43s-65.43,29.35-65.43,65.43c0,28.38,18.17,52.59,43.48,61.64-50.19,10.2-88.08,54.67-88.08,107.83v3h220.06v-3c0-53.16-37.89-97.63-88.08-107.83ZM166.53,168.39c0-32.77,26.66-59.43,59.43-59.43s59.43,26.66,59.43,59.43-26.66,59.43-59.43,59.43-59.43-26.66-59.43-59.43ZM121.97,334.86c1.6-55.98,47.63-101.03,103.99-101.03s102.39,45.05,103.99,101.03H121.97Z"></path></svg></span>Zello</div><p>Zello provides the leading push-to-talk solution for increasing communication and collaboration in businesses with mobile workforces. With instant voice communication, text messages, photo sharing, location tracking, emergency alerts, and more, mobile workforces use Zello to save time and money at the push of a button.</p></div>
@@ -4065,10 +4088,13 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .page-note{ color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .rule-top{ border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .h3{ color: var(--sonim-black); }
+.ab .wpdoc.wp-rr2 .page.v2{ display: flex; flex-direction: column; padding-bottom: 68pt; }
+.ab .wpdoc.wp-rr2 .page.v2 > .grow{ flex: 1 1 0; min-height: var(--s5); }
+.ab .wpdoc.wp-rr2 .page.v2 .sec-top{ padding-top: var(--s4); border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .cover-photo{ height: 372pt; }
 .ab .wpdoc.wp-rr2 .cover-title .display{ font-size: 48pt; line-height: 46pt; letter-spacing: -0.035em; }
 .ab .wpdoc.wp-rr2 .cover-title .sub{ margin-top: 8pt; font-size: var(--h1-size); line-height: var(--h1-lead); letter-spacing: var(--h1-track); font-weight: 700; color: var(--sonim-red); max-width: 470pt; }
-.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; margin-top: 22pt; padding-top: 16pt; }
+.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; }
 .ab .wpdoc.wp-rr2 .reasons4 > div + div{ border-left: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .reasons4 > div{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6pt; }
 .ab .wpdoc.wp-rr2 .reasons4 .ico{ width: 38pt; height: 38pt; }
@@ -4076,7 +4102,7 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .reasons-h{ margin-top: 20pt; font-size: 9.375pt; line-height: 12pt; color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .bigq{ position: relative; padding-left: 14pt; font-size: var(--quote-size); line-height: var(--quote-lead); font-weight: 700; letter-spacing: -0.01em; }
 .ab .wpdoc.wp-rr2 .bigq::before{ content: ""; position: absolute; left: 0; top: 2pt; bottom: 2pt; width: 3pt; background: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: 16pt; }
+.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: var(--s4); }
 .ab .wpdoc.wp-rr2 .diagram .flow3{ display: grid; grid-template-columns: 1fr 22pt 1fr 22pt 1fr; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .node{ background: var(--white); padding: 11pt 10pt 10pt; text-align: center; min-height: 96pt; }
 .ab .wpdoc.wp-rr2 .diagram .node .ico{ width: 46pt; height: 46pt; display: block; margin: -6pt auto 0; }
@@ -4090,21 +4116,21 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .diagram .adds > div{ display: grid; grid-template-columns: 24pt 1fr; column-gap: 5pt; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .adds .ico{ width: 24pt; height: 24pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .bus-photo{ height: 236pt; }
-.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; margin-top: 16pt; padding-top: 14pt; }
+.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; }
 .ab .wpdoc.wp-rr2 .cases .stat .n{ font-size: 37.5pt; line-height: 37.5pt; }
 .ab .wpdoc.wp-rr2 .cases .h2{ margin: 6pt 0 8pt; }
 .ab .wpdoc.wp-rr2 .cases .tag{ font-size: 9.375pt; line-height: 12pt; color: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 168pt; column-gap: 22pt; margin-top: 12pt; align-items: start; }
-.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 196pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
+.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 180pt; column-gap: 24pt; margin-top: 14pt; align-items: start; }
+.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 212pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
 .ab .wpdoc.wp-rr2 .device-tile img{ height: 100%; width: auto; }
 .ab .wpdoc.wp-rr2 .device-tile + .cap{ margin-top: 5pt; font-size: 9pt; line-height: 11.5pt; color: var(--ink-lead); }
-.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 14pt; padding-top: 12pt; }
+.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .features > div{ display: grid; grid-template-columns: 36pt 1fr; column-gap: 8pt; align-items: start; font-size: 9.375pt; line-height: 12.5pt; }
 .ab .wpdoc.wp-rr2 .features .ico{ width: 36pt; height: 36pt; margin-top: -5pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .features b{ display: block; }
 .ab .wpdoc.wp-rr2 .carriers{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 10pt; }
 .ab .wpdoc.wp-rr2 .carriers div{ padding-top: 7pt; border-top: 2pt solid var(--sonim-red); font-size: var(--h3-size); line-height: var(--h3-lead); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 22pt; margin-top: 14pt; }
+.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .apps > div{ padding: 10pt 0 11pt; border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .apps .h3{ display: flex; align-items: center; gap: 7pt; margin-bottom: 3pt; }
 .ab .wpdoc.wp-rr2 .apps .h3 .ico{ width: 26pt; height: 26pt; margin: -5pt -2pt -5pt 0; color: var(--sonim-red); }
@@ -4128,13 +4154,14 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .trio img{ height: 112pt; width: auto; display: block; margin: 0 auto; }
 .ab .wpdoc.wp-rr2 .trio figcaption{ margin-top: 6pt; font-size: 9pt; line-height: 11pt; font-weight: 700; }
 .ab .wpdoc.wp-rr2 .cta{ margin-top: 12pt; padding-top: 10pt; border-top: .75pt solid rgba(0,0,0,.2); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page frame-b">
+.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page v2 frame-b">
   <div class="notch-anchor">
     <div class="label">Accessory support</div>
     <h1 class="h1" style="margin-top: 4pt; max-width: 520pt;">A seamless experience <span class="em">with Sonim’s PTT enabled devices.</span></h1>
   </div>
-  <p class="lead" style="margin-top: 10pt; max-width: 520pt;">Sonim’s accessory partners provide top of the line products that work together with Sonim’s PTT enabled devices to provide a seamless experience.</p>
-  <div style="margin-top: 14pt;">
+  <p class="lead" style="margin-top: 14pt; max-width: 520pt;">Sonim’s accessory partners provide top of the line products that work together with Sonim’s PTT enabled devices to provide a seamless experience.</p>
+  <div class="grow"></div>
+  <div>
     <div class="acc-row">
       <div class="tile"><img data-img="wp_acc_rsm" alt="Remote speaker microphone"></div>
       <div><h2 class="h2">Stone Mountain</h2><p>Sonim compatible accessories include cutting edge technology like that provided by Stone Mountain’s Epic RSM Series with ProClear™ Digital Signal Processing (DSP) noise cancellation. The Epic RSM Series is compatible with the Sonim XP Pro and XP5plus 5G rugged phones and, when combined with a PTT-over-cellular service, provides DSP noise cancellation for clear audio even in the noisiest environments.</p></div>
@@ -4338,10 +4365,13 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .page-note{ color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .rule-top{ border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .h3{ color: var(--sonim-black); }
+.ab .wpdoc.wp-rr2 .page.v2{ display: flex; flex-direction: column; padding-bottom: 68pt; }
+.ab .wpdoc.wp-rr2 .page.v2 > .grow{ flex: 1 1 0; min-height: var(--s5); }
+.ab .wpdoc.wp-rr2 .page.v2 .sec-top{ padding-top: var(--s4); border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .cover-photo{ height: 372pt; }
 .ab .wpdoc.wp-rr2 .cover-title .display{ font-size: 48pt; line-height: 46pt; letter-spacing: -0.035em; }
 .ab .wpdoc.wp-rr2 .cover-title .sub{ margin-top: 8pt; font-size: var(--h1-size); line-height: var(--h1-lead); letter-spacing: var(--h1-track); font-weight: 700; color: var(--sonim-red); max-width: 470pt; }
-.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; margin-top: 22pt; padding-top: 16pt; }
+.ab .wpdoc.wp-rr2 .reasons4{ display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0; }
 .ab .wpdoc.wp-rr2 .reasons4 > div + div{ border-left: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .reasons4 > div{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6pt; }
 .ab .wpdoc.wp-rr2 .reasons4 .ico{ width: 38pt; height: 38pt; }
@@ -4349,7 +4379,7 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .reasons-h{ margin-top: 20pt; font-size: 9.375pt; line-height: 12pt; color: var(--ink-lead); }
 .ab .wpdoc.wp-rr2 .bigq{ position: relative; padding-left: 14pt; font-size: var(--quote-size); line-height: var(--quote-lead); font-weight: 700; letter-spacing: -0.01em; }
 .ab .wpdoc.wp-rr2 .bigq::before{ content: ""; position: absolute; left: 0; top: 2pt; bottom: 2pt; width: 3pt; background: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: 16pt; }
+.ab .wpdoc.wp-rr2 .diagram{ background: var(--sonim-gray); padding: 16pt 16pt 14pt; margin-top: var(--s4); }
 .ab .wpdoc.wp-rr2 .diagram .flow3{ display: grid; grid-template-columns: 1fr 22pt 1fr 22pt 1fr; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .node{ background: var(--white); padding: 11pt 10pt 10pt; text-align: center; min-height: 96pt; }
 .ab .wpdoc.wp-rr2 .diagram .node .ico{ width: 46pt; height: 46pt; display: block; margin: -6pt auto 0; }
@@ -4363,21 +4393,21 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .diagram .adds > div{ display: grid; grid-template-columns: 24pt 1fr; column-gap: 5pt; align-items: center; }
 .ab .wpdoc.wp-rr2 .diagram .adds .ico{ width: 24pt; height: 24pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .bus-photo{ height: 236pt; }
-.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; margin-top: 16pt; padding-top: 14pt; }
+.ab .wpdoc.wp-rr2 .cases{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; }
 .ab .wpdoc.wp-rr2 .cases .stat .n{ font-size: 37.5pt; line-height: 37.5pt; }
 .ab .wpdoc.wp-rr2 .cases .h2{ margin: 6pt 0 8pt; }
 .ab .wpdoc.wp-rr2 .cases .tag{ font-size: 9.375pt; line-height: 12pt; color: var(--sonim-red); }
-.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 168pt; column-gap: 22pt; margin-top: 12pt; align-items: start; }
-.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 196pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
+.ab .wpdoc.wp-rr2 .rugged-grid{ display: grid; grid-template-columns: 1fr 180pt; column-gap: 24pt; margin-top: 14pt; align-items: start; }
+.ab .wpdoc.wp-rr2 .device-tile{ background: var(--sonim-gray); height: 212pt; display: flex; align-items: center; justify-content: center; padding: 14pt; }
 .ab .wpdoc.wp-rr2 .device-tile img{ height: 100%; width: auto; }
 .ab .wpdoc.wp-rr2 .device-tile + .cap{ margin-top: 5pt; font-size: 9pt; line-height: 11.5pt; color: var(--ink-lead); }
-.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 14pt; padding-top: 12pt; }
+.ab .wpdoc.wp-rr2 .features{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .features > div{ display: grid; grid-template-columns: 36pt 1fr; column-gap: 8pt; align-items: start; font-size: 9.375pt; line-height: 12.5pt; }
 .ab .wpdoc.wp-rr2 .features .ico{ width: 36pt; height: 36pt; margin-top: -5pt; color: var(--sonim-red); }
 .ab .wpdoc.wp-rr2 .features b{ display: block; }
 .ab .wpdoc.wp-rr2 .carriers{ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); margin-top: 10pt; }
 .ab .wpdoc.wp-rr2 .carriers div{ padding-top: 7pt; border-top: 2pt solid var(--sonim-red); font-size: var(--h3-size); line-height: var(--h3-lead); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 22pt; margin-top: 14pt; }
+.ab .wpdoc.wp-rr2 .apps{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 24pt; }
 .ab .wpdoc.wp-rr2 .apps > div{ padding: 10pt 0 11pt; border-top: .75pt solid var(--rule); }
 .ab .wpdoc.wp-rr2 .apps .h3{ display: flex; align-items: center; gap: 7pt; margin-bottom: 3pt; }
 .ab .wpdoc.wp-rr2 .apps .h3 .ico{ width: 26pt; height: 26pt; margin: -5pt -2pt -5pt 0; color: var(--sonim-red); }
@@ -4401,7 +4431,7 @@ body.figma .lib-section{margin-bottom:160px;border-top:0;padding-top:0;padding-b
 .ab .wpdoc.wp-rr2 .trio img{ height: 112pt; width: auto; display: block; margin: 0 auto; }
 .ab .wpdoc.wp-rr2 .trio figcaption{ margin-top: 6pt; font-size: 9pt; line-height: 11pt; font-weight: 700; }
 .ab .wpdoc.wp-rr2 .cta{ margin-top: 12pt; padding-top: 10pt; border-top: .75pt solid rgba(0,0,0,.2); font-weight: 700; }
-.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page frame-b notch-in-image">
+.ab .wpdoc.wp-rr2 .page-note.src{ left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 360pt; }.ab .wpdoc.wp-rr2 .page{margin:0;position:absolute;left:0;top:0}</style><div class="wpdoc wp-rr2 abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px"><section class="page v2 frame-b notch-in-image">
   <div class="photo close-photo bleed-top"><img data-img="wp_worker_roof" alt="Worker in a safety harness on a metal roof" style="object-position: 50% 55%"></div>
   <div class="img-notch" style="top: 84pt"></div>
   <div class="band">
