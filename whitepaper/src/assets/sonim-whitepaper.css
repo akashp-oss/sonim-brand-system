@@ -214,3 +214,12 @@ sup.ref { font-size: 6.5pt; line-height: 0; color: var(--sonim-red); font-weight
 p b, p strong, li b, li strong, td b, figcaption b, .callouts b, .needs b, .usecases b { font-weight: 400; color: var(--sonim-red); }
 /* On Sonim Red or black the run-in keeps the text colour (red on red would vanish) */
 .story b, .on-red b, .on-dark b, .rc.red b, .rc.black b, .xnotch b, .compare .r b, .compare .hd b, [style*="background:var(--sonim-red)"] b, [style*="background: var(--sonim-red)"] b { color: inherit; }
+
+/* Notch in image (brand rule, Dec 2026): when a photo touches the page's left edge and is at least
+   notch height + 2 margins tall (162 + 2 x 45 = 252pt), the page's notch moves into the photo: left edge, white,
+   centred vertically on the photo. One notch per page, so the headline's notch is hidden on that page.
+   Shorter or inset photos keep the notch beside the label. Usage: <section class="page notch-in-image"> plus
+   <div class="img-notch" style="top: <photo top + (photo height - 162pt) / 2>"></div> after the photo. */
+.img-notch { position: absolute; left: 0; width: var(--x); height: var(--notch-h); background: var(--white); z-index: 1;
+  clip-path: polygon(0 0, 100% var(--notch-slope), 100% calc(100% - var(--notch-slope)), 0 100%); }
+.page.notch-in-image .notch-anchor::before, .page.notch-in-image .blk-head::before { display: none; }

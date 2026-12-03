@@ -23,6 +23,25 @@ The values below were measured from those files (Illustrator PDF geometry). They
 | Footnotes (EMS V7 frame) | Bottom-left at x 60: 9 px on 12 px leading, #515151, number in red. The last baseline sits at y 1028.7. |
 | Inova V3 frame (alternative, class `.frame-b`) | No running header. Logo bottom-left, about 80 px wide. "© 2026. Sonim, a NEXA company. All rights reserved. / 01" at 9 px, right-aligned to x 756, baseline y 1026.5. Legal line on the last page: 8 px on 10. |
 
+### Notch in image (rule, Dec 2026; all coded templates)
+
+When a photo **touches the page's left edge** and is **at least notch height + 2 margins tall**, the page's notch moves into the photo.
+
+| Format | Notch | Margin | Photo needs |
+|---|---|---|---|
+| 1080 post / story | 288 px | 80 px | ≥ 448 px |
+| White paper page | 162 pt (216 px) | 45 pt (60 px) | ≥ 252 pt (336 px) |
+
+- **Position:** on the photo's left edge, **white**, **centred vertically on the photo**.
+- **One notch per page:** the label/headline loses its notch on that page.
+- **Shorter photos and inset photos** (not on the left edge) keep the notch beside the label, as before.
+- **Horizontal notches** on a panel or photo edge are unchanged.
+- **Client-approved finals** (EMS V7, Inova V3, the Figma posts) stay exactly as approved.
+- **Where it's implemented:**
+  - `library/src/gen.py` → `notch_in_image()`, applied to every coded artboard automatically;
+  - white papers: `.page.notch-in-image` + `.img-notch` in `sonim-whitepaper.css`;
+  - case studies: `paginate.js` applies it to the closing photo.
+
 ## 2. Type scale (Akzidenz-Grotesk Pro only)
 
 | Role | px (size / leading) | pt | Weight · tracking | Colour |

@@ -143,8 +143,34 @@ def icon_item(key, title, detail, size, tsize, dsize, gap, color=BLACK, w=None):
         text('Title', title, 'h3', color, tsize) + (text('Detail', detail, 'body', color, dsize) if detail else '') + '</div>'
     return f'<div class="row" data-name="{esc(title)}" style="gap:{gap}px;align-items:flex-start;{("width:"+px(w)) if w else ""}">{inner}</div>'
 
+# Format margins (same as build.py MARGINS): used by the notch-in-image rule
+FMT_MARGIN = {'web': 12, 'blog': 96, 'doc': 60, 'slide': 120, 'post': 80, 'story': 80, 'land': 64, 'poster': 96, 'rollup': 56, 'other': 64}
+_NOTCH = re.compile(r'<div class="abs graphic" data-name="Notch" style="left:0px;top:(-?[\d.]+)px;width:([\d.]+)px;height:([\d.]+)px">(.*?)</div>', re.S)
+_PHOTO = re.compile(r'<img class="abs photo"[^>]*style="left:0px;top:(-?[\d.]+)px;width:([\d.]+)px;height:([\d.]+)px[^"]*">')
+
+def notch_in_image(inner, fmt):
+    """Brand rule (client, Dec 2026): when a photo touches the page's left edge and is tall enough for the notch plus a
+    margin above and below it (18X + 2M), the page's notch moves into that photo: on its left edge, white, centred
+    vertically. One notch per page, so it leaves the label. Shorter or inset photos: the notch stays beside the text."""
+    n = _NOTCH.search(inner)
+    if not n: return inner
+    X, NH, M = float(n.group(2)), float(n.group(3)), FMT_MARGIN.get(fmt, 64)
+    best = None
+    for p in _PHOTO.finditer(inner):
+        top, h = float(p.group(1)), float(p.group(3))
+        if h >= NH + 2 * M and (best is None or h > best[1]): best = (top, h, p)
+    if not best: return inner
+    top, h, p = best
+    t = round(top + (h - NH) / 2)
+    svg = re.sub(r'fill="[^"]*"', 'fill="#FFFFFF"', n.group(4))
+    notch = f'<div class="abs graphic" data-name="Notch (in image)" style="left:0px;top:{t}px;width:{n.group(2)}px;height:{n.group(3)}px">{svg}</div>'
+    inner = inner[:n.start()] + inner[n.end():]                          # the text loses its notch
+    p = _PHOTO.search(inner, max(0, p.start() - (n.end() - n.start()) - 1)) if p.start() > n.start() else _PHOTO.search(inner, p.start())
+    return inner[:p.end()] + notch + inner[p.end():]                     # drawn right above the photo
+
 def artboard(aid, name, w, h, bg, inner, use, fmt, client=False):
     """client=True: a client-approved final reproduced as designed; the audit checks it for legibility only."""
+    if not client: inner = notch_in_image(inner, fmt)
     return (f'<figure class="frame" id="{aid}" data-fmt="{fmt}"{" data-client=" + chr(34) + "1" + chr(34) if client else ""}>'
             f'<figcaption class="frame-meta"><b>{esc(name)}</b><span>{w} × {h} px{"" if use.replace(" ", "") == f"{w}×{h}" else " · " + esc(use)}</span></figcaption>'
             f'<div class="ab-wrap" style="width:{w}px;height:{h}px"><div class="ab" data-name="{esc(name)} · {w}×{h}" style="width:{w}px;height:{h}px;background:{bg}">'

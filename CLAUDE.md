@@ -16,6 +16,7 @@ Measured rules: **`docs/whitepaper-design-rules.md`** (page frame, type scale, c
   - Run-ins are bold black, not red.
 - **No red blocks** in white papers or case studies, except the quote band (EMS V7 p3) and the red column of a comparison table. Close on a full-bleed photo or a gray band, not a red band.
 - **Keep the client's content and layout.** When asked for spacing changes, change spacing only: never the design system, font sizes or page count.
+- **Notch in image:** a photo on the page's left edge that is at least notch + 2 margins tall gets the page's notch: white, centred on the photo's left edge. The text loses its notch (one per page). Shorter or inset photos keep the notch by the label. This is automatic for library templates (`gen.py notch_in_image`); white papers use `.notch-in-image` / `.img-notch`. Client finals are untouched.
 - **Make things editable**, never a flat image:
   - live text;
   - auto layout stacks for text that belongs together;

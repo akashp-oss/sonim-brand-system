@@ -118,6 +118,9 @@ const icons = JSON.parse(fs.readFileSync(path.join(BRAND, 'icons/all.json'), 'ut
       if (792 - top >= 200) {
         lastPg.appendChild(el(`<div class="closing-photo" style="top:${top.toFixed(1)}pt"><img src="${cp}" alt="${art.dataset.closingAlt || ''}" style="object-position:${art.dataset.closingPosition || '50% 50%'}"></div>`));
         lastPg.querySelectorAll('.page-logo, .page-note').forEach(e => { e.classList.add('on-dark'); lastPg.appendChild(e); });
+        // notch in image: the photo runs from top to the page bottom; tall enough (162 + 2 x 45pt) -> the page's notch moves into it
+        const h = 792 - top;
+        if (h >= 162 + 2 * 45) { lastPg.classList.add('notch-in-image'); lastPg.insertBefore(el(`<div class="img-notch" style="top:${(top + (h - 162) / 2).toFixed(1)}pt"></div>`), lastPg.querySelector('.closing-photo').nextSibling); }
       }
     }
     S.remove();
