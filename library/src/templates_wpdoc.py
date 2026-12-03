@@ -77,11 +77,11 @@ EMS, _style = pages('Sonim_EMS_Whitepaper.html', 'ems', 'EMS white paper', [
 EMS = [(s, h.replace('<div class="wpdoc wp-ems abs"', _style + '<div class="wpdoc wp-ems abs"', 1) if i else h) for i, (s, h) in enumerate(EMS)]
 
 RR, _style = pages('Sonim_Radio_Replacement_Whitepaper.html', 'rr', 'Radio replacement white paper', [
-    ('opening', 'Introduction', 'US Letter · blog text · hero photo (notch in image), title, lead, introduction'),
-    ('shift', 'The shift', 'Interior · comparison table, stats and use cases'),
-    ('cost', 'When the cost of LMR adds up', 'Interior · blog text · two customer stories, ultra rugged callout'),
-    ('stack', 'Solution stack', 'Interior · devices, networks, applications, accessories'),
-    ('story', 'Why the Sonim XP Series?', 'Full-bleed closing photo with the closing message (blog text)')])
+    ('opening', 'Introduction', 'Designer V1 · hero photo, title, the radio communication challenge'),
+    ('shift', 'The shift', 'Designer V1 · comparison table, stats and use cases'),
+    ('proof', 'Customer spotlight', 'Designer V1 layout · the two customer stories in the blog text, rugged band'),
+    ('stack', 'Solution stack', 'Designer V1 · devices, networks, applications, accessories'),
+    ('story', 'Why the Sonim XP Series?', 'Designer V1 · full-bleed closing photo')])
 RR = [(s, h.replace('<div class="wpdoc wp-rr abs"', _style + '<div class="wpdoc wp-rr abs"', 1) if i else h) for i, (s, h) in enumerate(RR)]
 
 # Long-form case study (whitepaper/src/case-studies/*.html → scripts/paginate.js → Sonim_CaseStudy_*.html): page count varies

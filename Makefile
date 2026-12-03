@@ -30,6 +30,9 @@ finals:           ## re-import the approved Illustrator finals (reference/) as e
 	node whitepaper/scripts/fit_text.js whitepaper/src/Sonim_EMS_Whitepaper.html
 	python3.13 whitepaper/scripts/pdf2html.py "reference/Inova and FirstNet Whitepaper V3/Inova and FirstNet White Paper V3.pdf" whitepaper/src/Sonim_Inova_Whitepaper.html inova "Enhancing healthcare resilience — Sonim white paper"
 	node whitepaper/scripts/fit_text.js whitepaper/src/Sonim_Inova_Whitepaper.html
+	python3.13 whitepaper/scripts/pdf2html.py "reference/Radio Replacement Whitepaper V1/Radio_Replacement_Whitepaper_V1.pdf" whitepaper/src/Sonim_Radio_Replacement_Whitepaper.html rr "Radio replacement — Sonim white paper"
+	node whitepaper/scripts/fit_text.js whitepaper/src/Sonim_Radio_Replacement_Whitepaper.html
+	python3.13 whitepaper/scripts/rr_page3.py whitepaper/src/Sonim_Radio_Replacement_Whitepaper.html
 
 editor:           ## whitepaper/dist/Sonim_EMS_Whitepaper_EDITOR.html
 	python3 whitepaper/scripts/build_editor.py
