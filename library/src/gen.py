@@ -148,17 +148,19 @@ FMT_MARGIN = {'web': 12, 'blog': 96, 'doc': 60, 'slide': 120, 'post': 80, 'story
 _NOTCH = re.compile(r'<div class="abs graphic" data-name="Notch" style="left:0px;top:(-?[\d.]+)px;width:([\d.]+)px;height:([\d.]+)px">(.*?)</div>', re.S)
 _PHOTO = re.compile(r'<img class="abs photo"[^>]*style="left:0px;top:(-?[\d.]+)px;width:([\d.]+)px;height:([\d.]+)px[^"]*">')
 
-def notch_in_image(inner, fmt):
-    """Brand rule (client, Dec 2026): when a photo touches the page's left edge and is tall enough for the notch plus a
-    margin above and below it (18X + 2M), the page's notch moves into that photo: on its left edge, white, centred
-    vertically. One notch per page, so it leaves the label. Shorter or inset photos: the notch stays beside the text."""
+def notch_in_image(inner, fmt, H=None):
+    """Brand rule (client, Dec 2026): one notch per page. When a photo touches the page's left edge and is tall enough
+    for the notch plus half a margin above and below it (18X + M), the notch moves into that photo: on its left edge,
+    white, centred vertically, and leaves the label. A full-page photo (text set on the photo) keeps the notch beside
+    the text. Shorter or inset photos: the notch stays beside the text."""
     n = _NOTCH.search(inner)
     if not n: return inner
     X, NH, M = float(n.group(2)), float(n.group(3)), FMT_MARGIN.get(fmt, 64)
     best = None
     for p in _PHOTO.finditer(inner):
         top, h = float(p.group(1)), float(p.group(3))
-        if h >= NH + 2 * M and (best is None or h > best[1]): best = (top, h, p)
+        if H and h >= H * .9: continue                                      # full-page photo: notch stays by the text
+        if h >= NH + M and (best is None or h > best[1]): best = (top, h, p)
     if not best: return inner
     top, h, p = best
     t = round(top + (h - NH) / 2)
@@ -170,7 +172,7 @@ def notch_in_image(inner, fmt):
 
 def artboard(aid, name, w, h, bg, inner, use, fmt, client=False):
     """client=True: a client-approved final reproduced as designed; the audit checks it for legibility only."""
-    if not client: inner = notch_in_image(inner, fmt)
+    if not client: inner = notch_in_image(inner, fmt, h)
     return (f'<figure class="frame" id="{aid}" data-fmt="{fmt}"{" data-client=" + chr(34) + "1" + chr(34) if client else ""}>'
             f'<figcaption class="frame-meta"><b>{esc(name)}</b><span>{w} × {h} px{"" if use.replace(" ", "") == f"{w}×{h}" else " · " + esc(use)}</span></figcaption>'
             f'<div class="ab-wrap" style="width:{w}px;height:{h}px"><div class="ab" data-name="{esc(name)} · {w}×{h}" style="width:{w}px;height:{h}px;background:{bg}">'
