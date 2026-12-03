@@ -249,7 +249,7 @@ RULES = f"""
     <div class="sample">Headline in black, <em>key phrase in red.</em></div>
     <dl class="kv"><dt>Font</dt><dd>Akzidenz-Grotesk Pro, Bold and Regular, for everything</dd><dt>Case</dt><dd>Sentence case, flush left, ends with a period.</dd></dl></div>
   <div class="rule"><h4>Layout</h4>
-    <dl class="kv"><dt>Margin</dt><dd>M ≈ 7.4% of the short side</dd><dt>Notch</dt><dd>X × 18X, X = M ÷ 5, ends angled 26.5°. Left edge, top aligned to the label.</dd><dt>Container</dt><dd>Official sizes only, 3.75 × 5 to 6.25 × 8 in. Always taller than wide.</dd></dl></div>
+    <dl class="kv"><dt>Margin</dt><dd>M ≈ 7.4% of the short side</dd><dt>Notch</dt><dd>X × 18X, X = M ÷ 5, ends angled 26.5°. Left edge, top aligned to the label. When a photo on the left edge is at least 18X + 2M tall, the notch moves into it: white, centred on the photo (one per page).</dd><dt>Container</dt><dd>Official sizes only, 3.75 × 5 to 6.25 × 8 in. Always taller than wide.</dd></dl></div>
   <div class="rule"><h4>Logo</h4>
     <dl class="kv"><dt>Lockup</dt><dd>Sonim, a NEXA company. Wordmark alone below 100 px wide.</dd><dt>Colour</dt><dd>Single colour only</dd><dt>Place</dt><dd>Bottom-left, on the margin</dd><dt>Min</dt><dd>50 px / 0.5 in</dd></dl></div>
   <div class="rule"><h4>Icons</h4><p>Official Sonim line icons: black line, one red detail. The rugged-standard icons carry the red check-shield badge. See Brand assets.</p></div>
