@@ -28,6 +28,11 @@ Measured rules: **`docs/whitepaper-design-rules.md`** (page frame, type scale, c
   - vectors for shapes.
 
   Figma posters: `library/src/templates_figma.py` (layer data in `library/src/figma/`). Illustrator finals: `whitepaper/scripts/pdf2html.py` + `fit_text.js`.
+
+  Library exports (hover tools on every template):
+  - **Copy for Figma** (`library/src/figma_export.js` + the plugin in `figma-plugin/`): one text layer per paragraph, auto layout, separate photos. Figma's own SVG paste splits text per line and drops bold, so plain **Copy SVG** is only the quick flat option.
+  - **Word** (white papers and case studies; `library/src/word_export.js`): the whole paper's text, headings and photos as an editable .docx. It carries the content, not the layout.
+- **Content from a source (blog, docx, brief): use its words.** Shorten by cutting, never by rewriting. Don't add facts, comparison tables, stats or use cases the source doesn't have, even if an older template had them. Older templates are layout inspiration only. Headings are the source's headings, or phrases lifted from the section they open.
 - **Library organization:** sections by format (Social posts, Carousels, Landscape posts, Stories…), not by product. There is a search box and a device filter (XP3plus 5G, XP5plus 5G, XP Pro, XP Pro Thermal, MegaConnect).
 - **Brand basics:**
   - Akzidenz-Grotesk Pro only;

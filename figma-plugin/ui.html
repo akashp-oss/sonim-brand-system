@@ -1,0 +1,32 @@
+<style>
+  body { font: 12px/1.45 Inter, system-ui, sans-serif; margin: 0; padding: 16px; color: #000; }
+  h1 { font-size: 13px; margin: 0 0 6px; }
+  .drop { margin-top: 10px; border: 1.5px dashed #b8c3c7; background: #E5ECEE; padding: 22px 12px; text-align: center; border-radius: 4px; }
+  .drop.busy { opacity: .6; }
+  #msg { margin-top: 10px; min-height: 18px; }
+  .err { color: #CF102D; }
+</style>
+<h1>Paste from the Sonim brand library</h1>
+<div>In the library, hover a template and press <b>Copy for Figma</b>. Then click here and press <b>Ctrl/Cmd + V</b>.</div>
+<div class="drop" id="drop" tabindex="0">Click here, then paste</div>
+<div id="msg"></div>
+<script>
+  const msg = document.getElementById('msg'), drop = document.getElementById('drop');
+  drop.focus();
+  const say = (t, err) => { msg.textContent = t; msg.className = err ? 'err' : ''; };
+  function bytes(dataUrl) {
+    const b = atob(dataUrl.slice(dataUrl.indexOf(',') + 1)), u = new Uint8Array(b.length);
+    for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u;
+  }
+  document.addEventListener('paste', e => {
+    const text = e.clipboardData.getData('text/plain'); e.preventDefault();
+    let data; try { data = JSON.parse(text); } catch (_) { data = null; }
+    if (!data || !data.sonimFigma) return say('That is not a library copy. Press “Copy for Figma” in the library first.', true);
+    // images travel as data URLs in the JSON; decode them here and send bytes, keyed by a short id
+    const images = {}; let n = 0;
+    (function walk(k) { if (k.t === 'image' && k.src) { const id = 'img' + (n++); images[id] = Array.from(bytes(k.src)); k.src = id; } (k.kids || []).forEach(walk); })(data.root);
+    drop.classList.add('busy'); say('Building…');
+    parent.postMessage({ pluginMessage: { type: 'build', json: JSON.stringify(data), images } }, '*');
+  });
+  onmessage = e => { const m = e.data.pluginMessage; if (!m) return; drop.classList.remove('busy'); say(m.text, m.type === 'error'); };
+</script>

@@ -95,7 +95,7 @@ button{font-family:var(--ui)}
 .topbar .brand svg{height:22px;width:auto;display:block;flex:none}
 .topbar .brand b{font-size:14px;letter-spacing:-.01em;white-space:nowrap}
 .topbar .brand span{font-size:12px;border-left:1px solid #333;padding-left:14px;white-space:nowrap}
-.btn{font:700 13px/1 var(--ui);color:#fff;background:transparent;border:1px solid #444;border-radius:0;height:38px;padding:0 16px;transition:background .15s,border-color .15s,color .15s;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;text-decoration:none;font:700 13px/1 var(--ui);color:#fff;background:transparent;border:1px solid #444;border-radius:0;height:38px;padding:0 16px;transition:background .15s,border-color .15s,color .15s;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:#fff}.btn.on{background:#fff;color:#000;border-color:#fff}.btn.red{background:var(--red);border-color:var(--red);color:#fff}
 .btn.red:hover,.btn.red.on{background:#fff;border-color:#fff;color:#000}
 .seg{display:flex}.seg .btn+.btn{margin-left:-1px}
@@ -205,7 +205,7 @@ body.editing .ab img{cursor:copy}
   .seg,.sep{display:none}
 }
 @media (max-width:640px){
-  .topbar .brand b,#btn-guides,#btn-save{display:none}
+  .topbar .brand b,#btn-guides,#btn-save,#btn-plugin{display:none}
   .canvas{padding:24px 16px 80px}.sec-head{margin-left:-16px;gap:8px}.sec-head h2{font-size:30px}
   .frame-tools{opacity:1;transform:none}
 }
@@ -237,7 +237,8 @@ LOGO_UI = f'<svg viewBox="0 0 152 52" fill="#000" aria-label="Sonim">{LOGO_PATHS
 _MARK = ''.join(re.findall(r'<rect x="92[^>]*/>|<path d="M(?:108\.505|104\.667|100\.871)[^>]*/>', LOGO_PATHS))
 FAVICON = ('data:image/svg+xml,' + __import__('urllib.parse').parse.quote(
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="63 -7 64 64"><rect x="63" y="-7" width="64" height="64" fill="#CF102D"/><g fill="#fff">{_MARK}</g></svg>'))
-JS = (open(HERE / 'export.js').read() + '\n' + open(HERE / 'app.js').read()).replace('__MARGINS__', json.dumps(MARGINS))
+DOCX_JS = open(HERE.parent.parent / 'node_modules/docx/dist/index.iife.js').read().replace('</script', '<\\/script')  # Word export (word_export.js)
+JS = (open(HERE / 'export.js').read() + '\n' + open(HERE / 'figma_export.js').read() + '\n' + open(HERE / 'word_export.js').read() + '\n' + open(HERE / 'app.js').read()).replace('__MARGINS__', json.dumps(MARGINS))
 
 CHIPS = ''.join(f'<button class="chip" data-hex="{h}" title="Copy {h}"><s style="background:{h}"></s><span><b>{n}</b>{h}</span></button>'
                 for n, h in [('Sonim Red', '#CF102D'), ('Black', '#000000'), ('Gray', '#E5ECEE'), ('White', '#FFFFFF')])
@@ -280,6 +281,7 @@ page = f"""<!doctype html>
   <button class="btn" id="btn-guides" title="Show margins and story safe zones">Guides</button>
   <button class="btn" id="btn-edit" title="Edit text and replace images">Edit</button>
   <button class="btn" id="btn-save" title="Save a self-contained copy with your edits">Save file</button>
+  <a class="btn" id="btn-plugin" href="Sonim_Figma_Plugin.zip" download title="Figma plugin for “Copy for Figma”: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest and pick manifest.json">Figma plugin</a>
   <button class="btn red" id="btn-figma" title="True size, no labels: use this view for HTML to Figma import">Figma import view</button>
 </header>
 <nav class="sidebar" data-name="Sections">
@@ -305,9 +307,16 @@ page = f"""<!doctype html>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script id="img-data" type="application/json">{json.dumps(IMG)}</script>
+<script>{DOCX_JS}</script>
 <script>{JS}</script>
 </body>
 </html>"""
 out = HERE.parent / 'dist' / 'Sonim_Brand_Template_Library.html'
 open(out, 'w').write(page)
 print(round(len(page) / 1e6, 2), 'MB', total, 'templates')
+
+# Figma plugin for "Copy for Figma" (figma-plugin/), downloadable from the library's top bar
+import zipfile
+with zipfile.ZipFile(HERE.parent / 'dist' / 'Sonim_Figma_Plugin.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+    for name in ('manifest.json', 'code.js', 'ui.html', 'README.md'):
+        z.write(HERE.parent.parent / 'figma-plugin' / name, 'Sonim_Figma_Plugin/' + name)

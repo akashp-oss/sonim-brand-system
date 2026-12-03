@@ -88,10 +88,20 @@
     svg: async (ab,f)=>{ const done=prep(); try{ const svg=sonimExport.toSVG(ab);
       if(await copyText(svg)) return 'SVG copied. In Figma press Ctrl/Cmd + V.';
       download(new Blob([svg],{type:'image/svg+xml'}), 'Sonim_'+f.id+'.svg'); return 'Clipboard blocked by the browser, so the SVG was downloaded instead.'; } finally{ done(); } },
+    word: async (ab,f)=>{ const done=prep(); try{
+      const cls=[...$('.wpdoc',ab).classList].find(c=>/^wp-/.test(c));
+      const frames=$$('.frame').filter(x=>{ const w=$('.wpdoc',x); return w && w.classList.contains(cls); });
+      const title=($('.frame-meta b',f).textContent||'Sonim white paper').split(' · ')[0];
+      const blob=await sonimWord.toWord(frames.map(x=>$('.wpdoc .page',x)||$('.wpdoc',x)), title);
+      download(blob, 'Sonim_'+title.replace(/[^A-Za-z0-9]+/g,'_').replace(/_$/,'')+'.docx'); return 'Word file downloaded: '+frames.length+' pages of text, headings and photos.'; } finally{ done(); } },
+    figma: async (ab,f)=>{ const done=prep(); try{ const json=sonimFigma.toFigma(ab);
+      if(await copyText(json)) return 'Copied. In Figma run the Sonim plugin and press Ctrl/Cmd + V in its window.';
+      download(new Blob([json],{type:'application/json'}), 'Sonim_'+f.id+'.figma.json'); return 'Clipboard blocked, so the file was downloaded. Open it and paste its text into the plugin.'; } finally{ done(); } },
   };
   $$('.frame').forEach(f=>{
     const tools=document.createElement('div'); tools.className='frame-tools';
-    tools.innerHTML='<button class="tool" data-act="svg" title="Copy as SVG, then paste into Figma with Ctrl/Cmd + V">Copy SVG</button>';
+    tools.innerHTML='<button class="tool" data-act="figma" title="Editable layers: one text box per paragraph, auto layout, separate photos. Paste with the Sonim Figma plugin.">Copy for Figma</button><button class="tool" data-act="svg" title="Flat SVG: paste straight into Figma (one text layer per line)">Copy SVG</button>';
+    if($('.wpdoc',f)) tools.insertAdjacentHTML('beforeend','<button class="tool" data-act="word" title="Download the whole document as an editable Word file (text, headings, photos)">Word</button>');
     $('.ab-wrap',f).appendChild(tools);
     tools.addEventListener('click',async e=>{ const b=e.target.closest('[data-act]'); if(!b) return; e.stopPropagation();
       b.disabled=true; try{ toast(await ACTIONS[b.dataset.act]($('.ab',f),f)); b.classList.add('done'); setTimeout(()=>b.classList.remove('done'),1400); }
