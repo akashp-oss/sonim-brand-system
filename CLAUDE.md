@@ -1,0 +1,47 @@
+# Sonim brand system: working memory
+
+## Source of truth
+
+**Client-approved finals** in `reference/` override anything coded here:
+
+- White papers: `reference/Ambulance EMS White Paper V7 01/` and `reference/Inova and FirstNet Whitepaper V3/` (Illustrator .ai and PDF).
+- Social: `reference/figma-final/` (masters of the Figma posts).
+
+Measured rules: **`docs/whitepaper-design-rules.md`** (page frame, type scale, components). Read it before building any white paper, case study or other long-form print piece.
+
+## Rules learned from client feedback
+
+- **Spacing and type:** follow the approved finals exactly.
+  - Body 12.5/18 px, lead 16/22 px in #515151, H1 36/36, display 56/56, labels 12.5 px red with no tracking.
+  - Run-ins are bold black, not red.
+- **No red blocks** in white papers or case studies, except the quote band (EMS V7 p3) and the red column of a comparison table. Close on a full-bleed photo or a gray band, not a red band.
+- **Keep the client's content and layout.** When asked for spacing changes, change spacing only: never the design system, font sizes or page count.
+- **Make things editable**, never a flat image:
+  - live text;
+  - auto layout stacks for text that belongs together;
+  - separate photo layers;
+  - vectors for shapes.
+
+  Figma posters: `library/src/templates_figma.py` (layer data in `library/src/figma/`). Illustrator finals: `whitepaper/scripts/pdf2html.py` + `fit_text.js`.
+- **Library organization:** sections by format (Social posts, Carousels, Landscape posts, Stories…), not by product. There is a search box and a device filter (XP3plus 5G, XP5plus 5G, XP Pro, XP Pro Thermal, MegaConnect).
+- **Brand basics:**
+  - Akzidenz-Grotesk Pro only;
+  - colours #CF102D, #000000, #E5ECEE, #FFFFFF (plus #515151 for lead and notes);
+  - sentence case;
+  - carrier names as text, no third-party logos unless supplied;
+  - no URLs on social artwork.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `python3.13 library/src/build.py` | Builds the brand template library: `library/dist/Sonim_Brand_Template_Library.html` |
+| `node library/src/audit.js` / `node whitepaper/scripts/audit.js` | Layout audits; must report 0 findings |
+| `make whitepaper` | Renders the PDFs into `whitepaper/dist/` |
+| `make finals` | Re-imports the approved Illustrator finals |
+| `node whitepaper/scripts/paginate.js whitepaper/src/case-studies/<name>.html` | Flows a long-form case study onto pages |
+
+Environment notes:
+
+- Use `python3.13`, not `python3`. pymupdf lives in the user site, so don't run it with `-I`.
+- Playwright 1.63 is preinstalled; don't reinstall browsers.

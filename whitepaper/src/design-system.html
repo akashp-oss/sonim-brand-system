@@ -13,7 +13,7 @@
   .sheet > .side .h1 { font-size: 24pt; line-height: 24pt; }
   .sheet > .side p { margin-top: 12pt; font-size: 9pt; line-height: 13pt; }
   .sheet .crumb { position: absolute; top: 22pt; right: 45pt; font-size: 9pt; font-weight: 400; display: flex; gap: 12pt; }
-  .sheet .page-logo { bottom: 22pt; }
+  .sheet .page-logo { left: 45pt; right: auto; bottom: 22pt; }
   .main { position: relative; }
   .sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10pt; }
   .sw .chip { height: 150pt; padding: 12pt; display: flex; flex-direction: column; justify-content: flex-end; font-size: 9pt; line-height: 11.5pt; }
@@ -120,14 +120,14 @@
   <div class="main">
     <table class="spec">
       <tr><th style="width:84pt">Style · token</th><th>Specimen</th><th style="width:62pt">Size / leading</th><th style="width:56pt">Weight · track</th><th style="width:108pt">Use</th></tr>
-      <tr><td><b>Display</b><br>.display</td><td class="spec-live"><span class="display" style="font-size:38pt;line-height:36pt">Connected <span class="em">care.</span></span></td><td>46 / 43 pt<br><span style="color:var(--ink-soft)">(shown at 38)</span></td><td>Bold · −30</td><td>Opening-page title. One per document.</td></tr>
+      <tr><td><b>Display</b><br>.display</td><td class="spec-live"><span class="display" style="font-size:38pt;line-height:36pt">Connected <span class="em">care.</span></span></td><td>42 / 42 pt<br><span style="color:var(--ink-soft)">(shown at 38)</span></td><td>Bold · −30</td><td>Opening-page title. One per document.</td></tr>
       <tr><td><b>H1</b><br>.h1</td><td class="spec-live"><span class="h1">Page headline <span class="em">in red.</span></span></td><td>27 / 27 pt</td><td>Bold · −25</td><td>One per page, with the notch.</td></tr>
-      <tr><td><b>H2</b><br>.h2</td><td class="spec-live"><span class="h2">Section heading</span></td><td>15 / 17 pt</td><td>Bold · −15</td><td>Sections, callout and case-study titles.</td></tr>
-      <tr><td><b>H3</b><br>.h3</td><td class="spec-live"><span class="h3">Sub-heading</span></td><td>12 / 15 pt</td><td>Bold · 0</td><td>Challenge / Solution labels (red in case studies).</td></tr>
-      <tr><td><b>Label</b><br>.label</td><td class="spec-live"><span class="label">Customer spotlight</span></td><td>9 / 11.5 pt</td><td>Regular · +30 · Red</td><td>Eyebrow above H1 / H2.</td></tr>
-      <tr><td><b>Lead</b><br>.lead</td><td class="spec-live"><span class="lead">Lead paragraph that frames the page.</span></td><td>12.5 / 16.5 pt</td><td>Regular</td><td>First paragraph under H1. Max 3 lines.</td></tr>
-      <tr><td><b>Body</b><br>p</td><td class="spec-live"><span class="body">Body copy for running text, 60–75 characters per line in a 7-column measure.</span></td><td>9.25 / 13.5 pt</td><td>Regular · run-ins in red</td><td>All running text.</td></tr>
-      <tr><td><b>Stat</b><br>.stat .n</td><td class="spec-live"><span class="stat"><span class="n">18,200+</span></span></td><td>34 / 32 pt</td><td>Bold · −30 · Red</td><td>Max 3 per row, always sourced.</td></tr>
+      <tr><td><b>H2</b><br>.h2</td><td class="spec-live"><span class="h2">Section heading</span></td><td>15 / 18 pt</td><td>Bold · −15</td><td>Sections, callout and case-study titles.</td></tr>
+      <tr><td><b>H3</b><br>.h3</td><td class="spec-live"><span class="h3">Sub-heading</span></td><td>12 / 15 pt</td><td>Bold · 0</td><td>Challenge / Solution sub-heads, black (approved V7).</td></tr>
+      <tr><td><b>Label</b><br>.label</td><td class="spec-live"><span class="label">Customer spotlight</span></td><td>9.375 / 11.5 pt</td><td>Regular · 0 · Red</td><td>Eyebrow above H1 / H2.</td></tr>
+      <tr><td><b>Lead</b><br>.lead</td><td class="spec-live"><span class="lead">Lead paragraph that frames the page.</span></td><td>12 / 16.5 pt</td><td>Regular</td><td>First paragraph under H1, #515151. Max 3 lines.</td></tr>
+      <tr><td><b>Body</b><br>p</td><td class="spec-live"><span class="body">Body copy for running text, 60–75 characters per line in a 7-column measure.</span></td><td>9.375 / 13.5 pt</td><td>Regular · run-ins bold black</td><td>All running text.</td></tr>
+      <tr><td><b>Stat</b><br>.stat .n</td><td class="spec-live"><span class="stat"><span class="n">18,200+</span></span></td><td>37.5 / 37.5 pt</td><td>Bold · −30 · Red</td><td>Max 3 per row, always sourced.</td></tr>
       <tr><td><b>Quote</b><br>.quote</td><td class="spec-live"><span class="quote">“Customer voice in bold.”</span></td><td>15 / 18 pt</td><td>Bold · −10</td><td>White on red band.</td></tr>
       <tr><td><b>Small</b><br>.small</td><td class="spec-live"><span class="small">Captions, metadata, chips, sources.</span></td><td>9 / 12 pt</td><td>Regular</td><td>Minimum size 9 pt (12 px). Never bold below 12 pt.</td></tr>
     </table>

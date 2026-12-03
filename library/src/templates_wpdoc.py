@@ -60,7 +60,7 @@ def pages(src_name, id_prefix, title, uses):
             EXTRA_IMG[key] = f'data:image/{"png" if alpha else "jpeg"};base64,' + base64.b64encode(buf.getvalue()).decode()
         return f'data-img="{key}"'
     out = []
-    for n, sec in enumerate(re.findall(r'<section class="page[^"]*">.*?</section>', html, flags=re.S)):
+    for n, sec in enumerate(re.findall(r'<section class="page[^"]*"[^>]*>.*?</section>', html, flags=re.S)):
         sec = re.sub(r'src="(assets/img/[^"]+)"', img, sec)
         aid, name, use = uses[n] if n < len(uses) else (f'p{n + 1}', f'Page {n + 1}', 'Interior page')
         inner = f'{style if n == 0 else ""}<div class="wpdoc wp-{id_prefix} abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px">{sec}</div>'
@@ -68,10 +68,11 @@ def pages(src_name, id_prefix, title, uses):
     return out, style
 
 EMS, _style = pages('Sonim_EMS_Whitepaper.html', 'ems', 'EMS white paper', [
-    ('opening', 'Opening page', 'US Letter · photo strip, title, challenge and needs callout'),
-    ('argument', 'Argument page', 'Interior · comparison table, stats and use cases'),
-    ('proof', 'Proof page', 'Interior · two case studies and a quote band'),
-    ('solution', 'Solution page', 'Interior · solution stack and a red closing band')])
+    ('opening', 'Opening page', 'Approved final V7 · hero photo, title, challenge and needs callout'),
+    ('argument', 'The shift', 'Approved final V7 · comparison table, stats and use cases'),
+    ('proof', 'Customer spotlight', 'Approved final V7 · two case studies and a quote band'),
+    ('solution', 'Solution stack', 'Approved final V7 · devices, connectivity, accessories, management'),
+    ('story', 'The real story', 'Approved final V7 · full-bleed closing photo')])
 # the scoped stylesheet must be present wherever any EMS page renders on its own (e.g. Figma view of one set)
 EMS = [(s, h.replace('<div class="wpdoc wp-ems abs"', _style + '<div class="wpdoc wp-ems abs"', 1) if i else h) for i, (s, h) in enumerate(EMS)]
 
@@ -91,3 +92,14 @@ CS, _style = pages('Sonim_CaseStudy_Disney_Marathon.html', 'cs', 'Case study · 
     ('p4', 'Page 4', 'Results block: stats, outcome cards, customer quote'),
     ('p5', 'Closing page', 'Results end, About Sonim, closing photo')])
 CS = [(s, h.replace('<div class="wpdoc wp-cs abs"', _style + '<div class="wpdoc wp-cs abs"', 1) if i else h) for i, (s, h) in enumerate(CS)]
+
+# Inova + FirstNet white paper: the approved final V3 (reference/Inova and FirstNet Whitepaper V3), replaces the
+# coded version (templates_healthcare.py) that preceded it
+INOVA, _style = pages('Sonim_Inova_Whitepaper.html', 'inova', 'Inova white paper', [
+    ('opening', 'Opening page', 'Approved final V3 · hero photo, title, introduction, pull quote, callout'),
+    ('strategy', 'A shift in strategy', 'Approved final V3 · solution products, system in practice, three benefits'),
+    ('application', 'Real world application', 'Approved final V3 · continuity of care, callout, photo with pull quote'),
+    ('integration', 'From implementation to integration', 'Approved final V3 · hero photo, measurable impact in three columns'),
+    ('conclusion', 'Conclusion', 'Approved final V3 · hero photo, product on a gray band, pull quote'),
+    ('about', 'About us', 'Approved final V3 · about Sonim, partners, closing photo band')])
+INOVA = [(s, h.replace('<div class="wpdoc wp-inova abs"', _style + '<div class="wpdoc wp-inova abs"', 1) if i else h) for i, (s, h) in enumerate(INOVA)]

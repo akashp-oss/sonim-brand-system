@@ -17,6 +17,7 @@
   /* Functional (not a brand color): hairlines + secondary small print only */
   --rule:        rgba(0,0,0,.18);
   --ink-soft:    rgba(0,0,0,.68);
+  --ink-lead:    #515151;        /* approved finals: lead text, running head, footnotes */
 
   /* Type family: Akzidenz-Grotesk Pro only (client-supplied, embedded) */
   --font:        "Akzidenz-Grotesk Pro", sans-serif;   /* brand typeface, embedded (no fallback font) */
@@ -24,15 +25,15 @@
   --font-cond:   "Akzidenz-Grotesk Pro", sans-serif;
 
   /* Type scale — size / leading / tracking (headlines: tight kerning + leading, p.32) */
-  --display-size: 46pt;  --display-lead: 43pt;  --display-track: -0.03em;
+  --display-size: 42pt;  --display-lead: 42pt;  --display-track: -0.03em;   /* approved finals (Dec 2026): 56/56 px */
   --h1-size:      27pt;  --h1-lead:      27pt;  --h1-track:      -0.025em;
-  --h2-size:      15pt;  --h2-lead:      17pt;  --h2-track:      -0.015em;
+  --h2-size:      15pt;  --h2-lead:      18pt;  --h2-track:      -0.015em;  /* 20/24 px */
   --h3-size:      12pt;  --h3-lead:      15pt;
-  --lead-size:    12.5pt;--lead-lead:    16.5pt;
-  --body-size:    9.25pt;--body-lead:    13.5pt;
+  --lead-size:    12pt;  --lead-lead:    16.5pt;                              /* 16/22 px, #515151 */
+  --body-size:    9.375pt;--body-lead:   13.5pt;                              /* 12.5/18 px */
   --small-size:   9pt;   --small-lead:   12pt;
-  --label-size:   9pt;   --label-lead:   11.5pt;
-  --stat-size:    34pt;  --stat-lead:    32pt;
+  --label-size:   9.375pt;--label-lead:  11.5pt;                              /* 12.5 px, red, no tracking */
+  --stat-size:    37.5pt;--stat-lead:    37.5pt;                              /* 50/50 px */
   --quote-size:   15pt;  --quote-lead:   18pt;
 
   /* Page + grid (US Letter 612 x 792 pt) */
@@ -66,15 +67,20 @@ body { font-family: var(--font-body); color: var(--sonim-black); background: #9a
 @media print { body { background: none; } .page { margin: 0; } }
 
 /* Running header (brand-book style: title left of a "/ 02" folio, top-right) */
-.run-head { position: absolute; top: 22pt; right: var(--m-x); display: flex; gap: 14pt; align-items: baseline;
-  font-size: 9pt; line-height: 11pt; font-weight: 400; }
+.run-head { position: absolute; top: 19pt; right: var(--m-x); display: flex; gap: 4pt; align-items: baseline;
+  font-size: 9.375pt; line-height: 11pt; font-weight: 400; color: var(--ink-lead); }
 .run-head .folio { font-weight: 400; }
 .run-head.on-dark { color: var(--white); }
-/* Logo: bottom-left along the margin (p.22). Min 0.5" wide in print. */
-.page-logo { position: absolute; left: var(--m-x); bottom: 22pt; width: 72pt;   /* NEXA lockup: 72pt keeps the NEXA line legible in print */ color: var(--sonim-black); line-height: 0; }
+/* Logo: bottom-right on the margin (approved EMS V7; the Inova V3 frame puts it bottom-left: .frame-b). 72pt wide. */
+.page-logo { position: absolute; right: var(--m-x); bottom: 19.5pt; width: 72pt; color: var(--sonim-black); line-height: 0; }
 .page-logo.on-dark { color: var(--white); }
 .page-logo svg { width: 100%; height: auto; }
-.page-note { position: absolute; right: var(--m-x); bottom: 24pt; font-size: 9pt; line-height: 11pt; color: var(--ink-soft); text-align: right; }
+.page-note { position: absolute; left: var(--m-x); bottom: 19.5pt; max-width: 380pt; font-size: 6.75pt; line-height: 9pt; color: var(--ink-lead); text-align: left; }   /* 9/12 px */
+.page-note i { font-style: normal; color: var(--sonim-red); }    /* footnote numbers in red */
+/* Alternative approved frame (Inova V3): no running head, logo bottom-left, "© 2026 Sonim … / 01" bottom-right */
+.frame-b .run-head { display: none; }
+.frame-b .page-logo { left: var(--m-x); right: auto; width: 60pt; }
+.frame-b .page-note { left: auto; right: var(--m-x); text-align: right; }
 
 /* ---------- 3. TYPOGRAPHY ---------- */
 /* Sentence case only. Never ALL CAPS or Title Case (p.32). Flush left. */
@@ -82,11 +88,11 @@ body { font-family: var(--font-body); color: var(--sonim-black); background: #9a
 .h1 { font-size: var(--h1-size); line-height: var(--h1-lead); letter-spacing: var(--h1-track); font-weight: 700; }
 .h2 { font-size: var(--h2-size); line-height: var(--h2-lead); letter-spacing: var(--h2-track); font-weight: 700; }
 .h3 { font-size: var(--h3-size); line-height: var(--h3-lead); font-weight: 700; }
-.lead { font-size: var(--lead-size); line-height: var(--lead-lead); }
+.lead { font-size: var(--lead-size); line-height: var(--lead-lead); color: var(--ink-lead); }
 .body, p { font-size: var(--body-size); line-height: var(--body-lead); }
 p + p { margin-top: var(--s2); }
 .small { font-size: var(--small-size); line-height: var(--small-lead); }
-.label { font-size: var(--label-size); line-height: var(--label-lead); font-weight: 400; letter-spacing: .03em; color: var(--sonim-red); }
+.label { font-size: var(--label-size); line-height: var(--label-lead); font-weight: 400; color: var(--sonim-red); }
 .em, .red { color: var(--sonim-red); }
 b, strong { font-weight: 700; }
 .on-red, .on-black { color: var(--white); }
@@ -202,7 +208,8 @@ sup.ref { font-size: 6.5pt; line-height: 0; color: var(--sonim-red); font-weight
 /* Akzidenz-Grotesk Pro everywhere */
 .display, .h1, .h2, .h3, .label, .run-head, .stat .n, .quote, .compare .hd, .layer .num { font-family: var(--font); }
 
-/* Type floor (client rule): nothing under 9pt (12px); text under 12pt (16px) is never bold.
+/* Type floor (approved finals): footnotes 6.75pt (9px) and legal lines 6pt (8px) at least, everything else 9pt (12px);
+   text under 12pt (16px) is bold only for run-ins and list leads at body size.
    Run-in emphasis in small text is carried by Sonim Red instead of weight. */
 p b, p strong, li b, li strong, td b, figcaption b, .callouts b, .needs b, .usecases b { font-weight: 400; color: var(--sonim-red); }
 /* On Sonim Red or black the run-in keeps the text colour (red on red would vanish) */

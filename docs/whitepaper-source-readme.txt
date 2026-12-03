@@ -4,7 +4,9 @@ SONIM WHITE PAPER SYSTEM  v1.0
 Open in a browser (Chrome/Edge):
   design-system.html       Design system spec (10 pages, landscape)
   whitepaper-template.html Blank masters T1-T5 (US Letter)
-  Sonim_EMS_Whitepaper.html  Filled EMS white paper (4 pages), built from the template
+  Sonim_EMS_Whitepaper.html  EMS white paper: the approved final V7 (5 pages), imported with scripts/pdf2html.py
+  Sonim_Inova_Whitepaper.html Inova white paper: the approved final V3 (6 pages), imported the same way
+  Rules measured from the approved finals: docs/whitepaper-design-rules.md
 
 Icons and the logo are already inlined; to rebuild the PDF:
   node render.js Sonim_EMS_Whitepaper.html out.pdf

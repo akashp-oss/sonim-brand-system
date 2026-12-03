@@ -28,7 +28,9 @@ const icons = JSON.parse(fs.readFileSync(path.join(BRAND, 'icons/all.json'), 'ut
         const nm = e => `${e.tagName.toLowerCase()}${e.className ? '.' + String(e.className).split(' ')[0] : ''} "${e.textContent.trim().slice(0, 30)}"`;
         for (const e of els) {
           const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize), fw = parseInt(cs.fontWeight);
-          if (fs < 11.9 && !e.matches('sup.ref')) issues.push(   // footnote reference markers are superscripts by design
+          // approved finals (EMS V7, Inova V3): footnotes 9px, legal line 8px; everything else at least 12px
+          const floor = e.closest('[data-name="Note"], .page-note') ? 7.9 : 11.9;
+          if (fs < floor && !e.matches('sup.ref')) issues.push(   // footnote reference markers are superscripts by design
             `font ${(fs * 0.75).toFixed(1)}pt (${fs.toFixed(1)}px) < 12px: ${nm(e)}`);
           // client-approved V7 (Dec 2026) sets run-ins and labels in bold at body size: bold is fine down to body size (12px)
           if (fs < 11.9 && fw >= 600) issues.push(`bold at ${fs.toFixed(1)}px: ${nm(e)}`);

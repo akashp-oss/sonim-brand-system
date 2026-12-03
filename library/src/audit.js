@@ -32,7 +32,7 @@ const MARG = { web: 12, blog: 96, doc: 60, slide: 120, post: 80, story: 80, land
       for (const t of txs) {
         const cs = getComputedStyle(t), fs = parseFloat(cs.fontSize), fw = parseInt(cs.fontWeight);
         const r = R(t, ab), ls = lines(t, ab);
-        if (fs < 12) issues.push(`font ${fs}px < 12: ${name(t)}`);
+        if (fs < (t.closest('.wpdoc') && t.closest('[data-name="Note"], .page-note') ? 7.9 : 12)) issues.push(`font ${fs}px < 12: ${name(t)}`);   // white paper notes: approved 8-9px
         // bold under 16 px; inline emphasis spans inherit, so check the element and its spans
         // white papers follow the client-approved V7 rule: bold is fine down to body size (12px)
         if (fs < (t.closest('.wpdoc') ? 11.9 : 16) && fw >= 600) issues.push(`bold at ${fs}px: ${name(t)}`);
