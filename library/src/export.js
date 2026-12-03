@@ -52,7 +52,8 @@
     const rg = document.createRange();
     while ((n = walker.nextNode())) {
       const p = n.parentElement, cs = getComputedStyle(p), fs = parseFloat(cs.fontSize);
-      const style = { fill: hex(cs.color), weight: cs.fontWeight, size: fs, ls: cs.letterSpacing === 'normal' ? 0 : parseFloat(cs.letterSpacing) };
+      const style = { fill: hex(cs.color), weight: cs.fontWeight, family: cs.fontFamily, size: fs, ls: cs.letterSpacing === 'normal' ? 0 : parseFloat(cs.letterSpacing) };
+      const key = JSON.stringify(style);
       for (let i = 0; i < n.data.length; i++) {
         rg.setStart(n, i); rg.setEnd(n, i + 1);
         const b = rg.getClientRects()[0]; if (!b || b.width === 0) continue;
@@ -60,8 +61,8 @@
         const ch = n.data[i].replace(/\s/, ' ');
         const last = runs[runs.length - 1];
         const baseline = r.y + r.h * 0.8;   // ascent share of the content box
-        if (last && last.style === style && Math.abs(last.baseline - baseline) < fs * 0.3) last.text += ch;
-        else runs.push({ style, x: r.x, baseline, text: ch });
+        if (last && last.key === key && Math.abs(last.baseline - baseline) < fs * 0.3) last.text += ch;
+        else runs.push({ style, key, x: r.x, baseline, text: ch });
       }
     }
     return runs.map(r => ({ ...r, text: r.text.replace(/\s+$/, '') })).filter(r => r.text);
@@ -89,9 +90,10 @@
         }
         let out = '';
         const bg = hex(cs.backgroundColor);
-        if (bg) out += `<rect id="${el.classList.contains('shape') ? id(el) : 'Fill'}" x="${N(r.x)}" y="${N(r.y)}" width="${N(r.w)}" height="${N(r.h)}" fill="${bg}"/>`;
+        const rx = parseFloat(cs.borderTopLeftRadius) || 0;
+        if (bg) out += `<rect id="${el.classList.contains('shape') ? id(el) : 'Fill'}" x="${N(r.x)}" y="${N(r.y)}" width="${N(r.w)}" height="${N(r.h)}"${rx ? ` rx="${N(rx)}"` : ''} fill="${bg}"/>`;
         if (el.classList.contains('tx')) {
-          const spans = textRuns(el, rel).map(t => `<tspan x="${N(t.x)}" y="${N(t.baseline)}" fill="${t.style.fill}" font-size="${N(t.style.size)}" font-weight="${t.style.weight >= 600 ? 700 : 400}"${t.style.ls ? ` letter-spacing="${N(t.style.ls)}"` : ''}>${esc(t.text)}</tspan>`).join('');
+          const spans = textRuns(el, rel).map(t => `<tspan x="${N(t.x)}" y="${N(t.baseline)}" fill="${t.style.fill}" font-size="${N(t.style.size)}" font-weight="${t.style.weight >= 600 ? Math.max(700, +t.style.weight) : 400}" font-family="${esc(t.style.family)}"${t.style.ls ? ` letter-spacing="${N(t.style.ls)}"` : ''}>${esc(t.text)}</tspan>`).join('');
           return out + `<text id="${id(el)}" font-family="${esc(getComputedStyle(el).fontFamily)}" xml:space="preserve">${spans}</text>`;
         }
         const kids = [...el.children].map(node).join('');

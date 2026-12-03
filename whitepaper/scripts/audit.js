@@ -8,7 +8,7 @@ const icons = JSON.parse(fs.readFileSync(path.join(BRAND, 'icons/all.json'), 'ut
   const files = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(SRC).filter(f => f.endsWith('.html') && !f.includes('.built')).map(f => path.join(SRC, f));
   const b = await chromium.launch(); let total = 0;
   for (const src of files) {
-    const html = fs.readFileSync(src, 'utf8').replaceAll('{{LOGO}}', logo).replace(/\{\{icon:([a-z-]+)\}\}/g, (m, n) => icons[n] || m);
+    const html = fs.readFileSync(src, 'utf8').replaceAll('{{LOGO}}', logo).replace(/\{\{icon:([a-z0-9-]+)\}\}/g, (m, n) => icons[n] || m);
     const tmp = src.replace('.html', '.audit.html'); fs.writeFileSync(tmp, html);
     const p = await b.newPage({ viewport: { width: 1400, height: 1400 } });
     await p.goto('file://' + path.resolve(tmp), { waitUntil: 'networkidle' }); await p.emulateMedia({ media: 'print' });
@@ -30,7 +30,8 @@ const icons = JSON.parse(fs.readFileSync(path.join(BRAND, 'icons/all.json'), 'ut
           const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize), fw = parseInt(cs.fontWeight);
           if (fs < 11.9 && !e.matches('sup.ref')) issues.push(   // footnote reference markers are superscripts by design
             `font ${(fs * 0.75).toFixed(1)}pt (${fs.toFixed(1)}px) < 12px: ${nm(e)}`);
-          if (fs < 16 && fw >= 600) issues.push(`bold at ${fs.toFixed(1)}px: ${nm(e)}`);
+          // client-approved V7 (Dec 2026) sets run-ins and labels in bold at body size: bold is fine down to body size (12px)
+          if (fs < 11.9 && fw >= 600) issues.push(`bold at ${fs.toFixed(1)}px: ${nm(e)}`);
           const ls = lines(e);
           if (ls.some(q => q.l < P.left - 1 || q.r > P.right + 1 || q.t < P.top - 1 || q.b > P.bottom + 1)) issues.push(`outside page: ${nm(e)}`);
           for (let c = e.parentElement; c && c !== pg; c = c.parentElement) {   // clipped by an overflow:hidden parent

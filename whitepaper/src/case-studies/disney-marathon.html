@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How real-time visibility helped coordinate a 30,000-participant marathon — Sonim case study</title>
+<!--
+  SONIM LONG-FORM CASE STUDY · content file
+  Copy this file to start a new case study. Change only the content; the layout comes from
+  assets/sonim-casestudy.css and scripts/paginate.js, which flows the blocks onto US Letter pages:
+      node whitepaper/scripts/paginate.js whitepaper/src/case-studies/<name>.html
+  It writes whitepaper/src/Sonim_CaseStudy_<Name>.html (the pages) and reports the page count;
+  then `make whitepaper` / render.js makes the PDF and the library shows the pages.
+
+  STRUCTURE (top to bottom)
+  1  <header class="cs-p1">  page 1 only: hero photo, co-brand (Sonim + customer logo), label, title, lead
+  2  <aside class="glance">  page 1 right column: Overview, Key highlights (3), Solution (devices + partners). Keep it short:
+                          paginate.js warns when it runs past the page
+  3  <main class="cs-flow">  the repeatable blocks, in order. Each is <section class="blk"> with
+         data-name   block name shown in red with its number: Challenge, Solution, Why Sonim, Results
+         data-title  block headline; wrap the key phrase in <span class="em"> (red)
+     Inside a block, use any of these, in any order and as many times as needed:
+         <p class="lead">       first sentence or two, the block summary (gray, larger)
+         <p>                    body text (long paragraphs split across pages automatically)
+         <div class="sub">      a red-free sub-head inside the block (the one-pager's sub-points)
+         <ul class="points">    bullet list; <b>Run-in:</b> then text
+         <div class="cards">    2 x 2 cards (add class "four" for 4 across): icon, <b>name</b>, text
+         <div class="reasons">  3-across reason grid with icons (Why Sonim)
+         <div class="why-row">  product shot + reasons side by side
+         <div class="stats">    3 numbers with captions
+         <figure class="fig">   one photo (or class "fig pair" for two) with optional caption
+         <blockquote class="cs-quote">  customer quote: <q>…</q><div class="by">Name, title</div>
+         <div class="rc about"> closing: About Sonim and the call to action (last block)
+     Icons: {{icon:name}} from brand/icons/all.json.  Footnotes: <sup class="ref">1</sup> + the sources line.
+     Force a page break: <hr class="page-break">.
+  4  <footer class="cs-notes">  sources / photo credits, printed bottom-left on every page
+  Optional on <article>: data-closing-photo (+ data-closing-alt, data-closing-position) fills the space left on the
+  last page with a full-bleed photo when 200pt or more are free.
+-->
+</head>
+<body>
+<article class="casestudy" data-run="Case study" data-closing-photo="../assets/img/C04_runners_joy_pexels-34605161.jpg" data-closing-alt="Runners celebrating during a marathon" data-closing-position="50% 30%">
+
+<header class="cs-p1">
+  <div class="photo cs-hero bleed-top"><img src="../assets/img/C01_marathon_start_pexels-2654902.jpg" alt="Runners at the start of a marathon" style="object-position: 50% 35%"></div>
+  <div class="cs-cobrand"><span class="lockup">{{LOGO}}</span><span class="div"></span><span class="cust slot">Customer logo</span></div>
+  <div class="notch-anchor cs-title">
+    <div class="label">Case study · Event operations</div>
+    <h1 class="display" style="margin-top: 6pt;">How real-time visibility helped coordinate a <span class="em">30,000-participant marathon.</span></h1>
+    <p class="lead">FLORIAN by 3AM Innovations on Sonim XP Pro series devices gave command staff a live view of every responder on the course.</p>
+  </div>
+</header>
+
+<aside class="glance">
+  <h3>Overview</h3>
+  <p>An annual marathon in the Southeast United States: more than 30,000 runners and miles of course across a resort property.</p>
+  <h3>Key highlights</h3>
+  <div class="hl">
+    <div><div class="n">30,000+</div><div class="t">Runners on the course</div></div>
+    <div><div class="n">2 min</div><div class="t">Saved on a critical medical dispatch</div></div>
+    <div><div class="n">Zero-touch</div><div class="t">Provisioning for hundreds of devices</div></div>
+  </div>
+  <h3>Solution</h3>
+  <ul><li>Sonim XP Pro series</li><li>FLORIAN by 3AM Innovations</li></ul>
+</aside>
+
+<main class="cs-flow">
+
+<section class="blk" data-name="Challenge" data-title="Miles of course, <span class='em'>no live view of responders.</span>">
+  <p class="lead">More than 30,000 runners, miles of course and one command post that could not see where its responders were.</p>
+  <p>A major marathon event in the Southeast United States attracting more than 30,000 runners annually required extensive coordination among race officials, public safety personnel, and field responders. The racecourse spread across miles, ranging from asphalt resort roads slick with high humidity and morning condensation to interlocking concrete pedestrian pathways, sprawling entertainment property plazas, and exposed outdoor public spaces.</p>
+  <p>Command staff needed to track race progress, respond quickly to medical incidents, and determine when portions of the property infrastructure and roadways could safely reopen to the public. Supporting an event of this scale required coordination spread across the massive, sprawling property footprint. In an environment where every second matters, a medical emergency like a heat stroke or a security breach requires immediate action. Without live tracking, finding the closest responder becomes a high-stakes guessing game.</p>
+  <p>Historically, field staff relied entirely on traditional, expensive two-way radio check-ins to report the positions of lead runners and their own locations. Because standard radios lack native GPS tracking capabilities, location information was entirely invisible to command staff unless a field responder actively keyed their mic to give a verbal update. This analog process created a chaotic and limited operational environment:</p>
+  <div class="cards">
+    <div><span class="ico">{{icon:gps}}</span><b>Blind spots</b>Staff remained blind to responder movements between scheduled check-ins, rendering live tracking impossible.</div>
+    <div><span class="ico">{{icon:data}}</span><b>Manual bottlenecks</b>Command staff wrote verbal updates on handwritten notes, mapping the complex property layout with physical pins and manual math.</div>
+    <div><span class="ico">{{icon:dispatch}}</span><b>Inefficient dispatch</b>Dispatchers sent help based on a responder’s last known spoken location rather than where they actually were at that exact second.</div>
+    <div><span class="ico">{{icon:signal}}</span><b>Radio congestion</b>Constant routine location check-ins clogged critical radio channels, blocking the airwaves for urgent emergency and incident transmissions.</div>
+  </div>
+  <p>Radios also fell short on durability and capability. Standard radios are expensive single-purpose devices with no GPS or smartphone functionality, while consumer phones are too fragile for hours of use in heat, humidity, rain, and on hard concrete. The event needed a single ultra-rugged smartphone that delivered built-in Push-to-Talk (PTT), was trusted as an Android Enterprise Recommended (AER) solution, and was supported by a robust ecosystem of accessories.</p>
+</section>
+
+<section class="blk" data-name="Solution" data-title="Live location and push-to-talk <span class='em'>on one rugged device.</span>">
+  <p class="lead">FLORIAN by 3AM Innovations, integrated onto Sonim XP Pro series ultra-rugged devices, gave command staff precise, real-time visibility into the exact location of all event personnel.</p>
+  <figure class="fig pair">
+    <div class="photo"><img src="../assets/img/C02_bike_patrol_pexels-36289751.jpg" alt="Responder on a bicycle at a public event" style="object-position: 60% 50%"></div>
+    <div class="photo"><img src="../assets/img/C03_control_room_pexels-30481728.jpg" alt="Operator at a command-center console" style="object-position: 40% 50%"></div>
+  </figure>
+  <div class="sub">Location intelligence beyond GPS</div>
+  <p>FLORIAN delivers an advanced tier of location intelligence that goes far beyond standard commercial GPS tracking. While basic GPS provides sporadic, delayed breadcrumb points, FLORIAN streams low-latency, continuous location telemetry into a single operational dashboard. It maps elevation, directional velocity, and precise tracking points tailored for high-consequence environments, entirely replacing handwritten logbooks and manual estimation.</p>
+  <p>This real-time awareness allows dispatchers to instantly identify the closest available field asset, track resources dynamically, and maintain a high-level operational view of the event. By automating location tracking, FLORIAN dramatically reduces communications overhead. It cuts idle labor, avoids costly asset loss, and preserves vital radio frequencies for critical safety issues.</p>
+  <div class="sub">A rugged platform for the whole course</div>
+  <p>Sonim’s rugged mobility platform provided the foundation required for an operation on this scale. Rather than fragile consumer phones, field staff on foot and bicycles were equipped with Sonim XP Pro series devices. These devices are fully waterproof, drop-proof, dust-proof, and shock-resistant, built to handle intense humidity, sudden downpours, and long shifts on hard concrete.</p>
+  <div class="sub">Deployed at scale, connected instantly</div>
+  <p>The team achieved instant mass deployment by pushing configuration profiles to hundreds of devices at once, using Sonim’s secure, zero-touch provisioning and Android Enterprise Recommended (AER) standards. To coordinate large-scale teams instantly, field responders used Mission-Critical Push-to-Talk (PTT) with the XP Pro series’ dedicated PTT button for seamless group communications across dedicated channels. The platform integrates with accessory ecosystems from partners like Klein Electronics, OTTO, and Turtleback, allowing teams to deploy amplified remote speaker mics, noise-canceling headsets, and quick-release holsters that lock directly into Sonim’s proprietary connectors.</p>
+</section>
+
+<section class="blk" data-name="Why Sonim" data-title="Why the <span class='em'>Sonim XP Pro.</span>">
+  <p class="lead">The Sonim XP Pro series was a key part of the solution, and not only because it works seamlessly with FLORIAN.</p>
+  <div class="why-row">
+    <div class="shot"><img src="../assets/img/R06_XPPro.png" alt="Sonim XP Pro"></div>
+    <div class="reasons" style="grid-template-columns: repeat(2, 1fr);">
+      <div><span class="ico">{{icon:rugged}}</span><span><b>Ultra-rugged durability</b>Replaces both costly radios and fragile consumer phones outdoors.</span></div>
+      <div><span class="ico">{{icon:ptt}}</span><span><b>PTT and interoperability</b>Built-in PTT keeps teams connected on one device.</span></div>
+      <div><span class="ico">{{icon:platform}}</span><span><b>Android Enterprise Recommended</b>A trusted, validated platform for enterprise and public safety.</span></div>
+      <div><span class="ico">{{icon:cloud}}</span><span><b>Zero-touch management</b>Simple configuration and management at scale.</span></div>
+      <div><span class="ico">{{icon:devices}}</span><span><b>Accessory ecosystem</b>A broad partner range extends the device for every field role.</span></div>
+      <div><span class="ico">{{icon:lock}}</span><span><b>Security and reliability</b>A Qualcomm-powered chipset gives a secure, dependable foundation.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" data-name="Results" data-title="Live data, faster dispatch, <span class='em'>roads reopened hours sooner.</span>">
+  <p class="lead">The deployment transformed how command staff managed complex race-day operations.</p>
+  <p>Transitioning away from expensive, standalone radio systems to a unified rugged smartphone solution lowered total equipment costs while adding immense capability. Command staff could now make dispatch decisions based on live, verified data rather than outdated verbal reports. The system provided an exact view of runner progression, letting commanders confidently predict course clearance timelines and reopen public roads and guest pathways hours faster.</p>
+  <div class="stats">
+    <div><div class="n">2 min</div><div class="t">Saved by sending the closest bike responder</div></div>
+    <div><div class="n">Hours</div><div class="t">Faster reopening of roads and guest pathways</div></div>
+    <div><div class="n">30,000+</div><div class="t">Runners covered by one live operating picture</div></div>
+  </div>
+  <div class="sub">Key outcomes</div>
+  <div class="cards">
+    <div><span class="ico">{{icon:ambulance}}</span><b>Response times reduced</b>Immediate situational data cut critical emergency response times, ensuring rapid deployment of paramedics and security staff.</div>
+    <div><span class="ico">{{icon:consistent}}</span><b>Zero manual error</b>Eliminated reliance on manual tracking, physical maps, and estimated math.</div>
+    <div><span class="ico">{{icon:voice}}</span><b>Optimized radio channels</b>Preserved airwaves exclusively for critical incident handling by eliminating routine location check-ins.</div>
+    <div><span class="ico">{{icon:command}}</span><b>Unified fleet management</b>Full operational transparency across the entire multi-mile resort footprint.</div>
+  </div>
+  <p>During one critical medical incident, command staff used the FLORIAN dashboard to immediately isolate the nearest mobile unit, bypassing the need to broadcast an open radio call to locate the team. They dispatched the exact bike responder closest to the scene.</p>
+  <blockquote class="cs-quote"><q>You saved us at least two minutes by sending the correct bike.</q><div class="by">Race operations leader, following the event</div></blockquote>
+  <p>In a massive event involving tens of thousands of participants, two minutes can make all the difference in a critical situation where every minute counts. Following the success of this deployment, the organization has standardized this unified Sonim and 3AM solution across its entire annual portfolio of premier marathons and regional road races.</p>
+  <div class="rc about">
+    <div><div class="h2">About Sonim</div><p>Sonim is a leading provider of enterprise mobility solutions purpose-built for mission-critical environments. We specialize in rugged, reliable devices for healthcare, public safety and enterprise organizations, handling every aspect of our clients’ mobility needs from hardware to device management.</p></div>
+    <div class="cta"><b>Talk to Sonim</b>sonimtech.com</div>
+  </div>
+</section>
+
+</main>
+
+<footer class="cs-notes">© 2026 Sonim, a NEXA company. Photos: Pexels (placeholders, free license).</footer>
+</article>
+</body>
+</html>

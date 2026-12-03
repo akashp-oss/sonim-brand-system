@@ -15,6 +15,27 @@ IMG.update(templates_wpdoc.EXTRA_IMG)          # white paper source images
 
 MARGINS = {'web': 12, 'blog': 96, 'doc': 60, 'slide': 120, 'post': 80, 'story': 80, 'land': 64, 'poster': 96, 'rollup': 56, 'other': 64}
 
+# Search + device filter: every artboard carries the words to search (name, use note, copy, layer and image names)
+# and the Sonim devices it shows or names.
+DEVICES = [('XP3plus 5G', r'XP\s?3(?:\s?plus|\s?Plus|\s?5G)|XP35G|xp3plus'),
+           ('XP5plus 5G', r'XP\s?5(?:\s?plus|\s?Plus|\s?5G)?\b|\bxp5\b|xp5plus'),
+           ('XP Pro', r'XP\s?Pro(?!\s?Thermal)|xppro'),
+           ('XP Pro Thermal', r'XP\s?Pro\s?Thermal|flir_pal|msx_|thermal_capture'),
+           ('MegaConnect', r'MegaConnect|\bmega\b|megaconnect')]
+DEVICE_EXTRA = {aid: ['XP5plus 5G', 'XP Pro'] for aid in ('rr-car-6', 'rr-stat', 'rr-mf-5', 'rr-tagline', 'rr-list')}   # brief: XP5plus + XP Pro
+def tag(h):
+    aid = re.search(r'id="([^"]+)"', h).group(1)
+    words = ' '.join([re.sub(r'<svg.*?</svg>', ' ', re.sub(r'<style>.*?</style>', ' ', h, flags=re.S), flags=re.S)]
+                     + re.findall(r'(?:data-name|alt|data-img)="([^"]*)"', h))
+    text = H.unescape(re.sub(r'<[^>]+>', ' ', words))
+    hay = text + ' ' + ' '.join(re.findall(r'(?:data-name|alt|data-img)="([^"]*)"', h))
+    devs = [d for d, rx in DEVICES if re.search(rx, hay, flags=re.I)] + DEVICE_EXTRA.get(aid, [])
+    devs = list(dict.fromkeys(devs))
+    q = re.sub(r'\s+', ' ', (aid + ' ' + hay + ' ' + ' '.join(devs)).lower()).strip()
+    return h.replace('<figure class="frame"', f'<figure class="frame" data-devices="{esc("|".join(devs))}" data-q="{esc(q[:4000])}"', 1)
+T.F = [(s, tag(h)) for s, h in T.F]
+DEVICE_COUNTS = {d: sum(1 for _, h in T.F if re.search(r'data-devices="[^"]*' + re.escape(d) + r'(?:\||")', h)) for d, _ in DEVICES}
+
 sections_html, nav = [], []
 for sid, title, intro in T.SECTION_META:
     frames = [h for s, h in T.F if s == sid]
@@ -30,8 +51,32 @@ FONT_FACES = ''.join(
     f'@font-face{{font-family:"Akzidenz-Grotesk Pro";font-style:normal;font-weight:{w};font-display:block;'
     f'src:url(data:font/otf;base64,{base64.b64encode(open(HERE / "fonts" / f"AkzidenzGroteskPro-{n}.otf", "rb").read()).decode()}) format("opentype")}}'
     for w, n in ((400, 'Regular'), (700, 'Bold')))
+# Fonts the client's Figma posters use (templates_figma.py), embedded so those posters render as designed.
+# SIL Open Font License 1.1 (Fontsource builds, latin subset). Arial falls back to Liberation Sans / Helvetica.
+FONT_FACES += ''.join(
+    f'@font-face{{font-family:"{fam}";font-style:normal;font-weight:{w};font-display:block;'
+    f'src:url(data:font/woff2;base64,{base64.b64encode(open(HERE / "fonts" / f"{key}-latin-{w}-normal.woff2", "rb").read()).decode()}) format("woff2")}}'
+    for fam, key, ws in (('Inter', 'inter', (400, 700, 800)), ('Roboto', 'roboto', (400, 700, 800)), ('Alumni Sans', 'alumni-sans', (700,))) for w in ws)
 
 CSS = r"""
+
+/* ---------- search + device filter ---------- */
+.finder{position:sticky;top:var(--top);z-index:20;background:var(--bg);margin:-56px -56px 40px;padding:16px 56px;border-bottom:1px solid #E0E0E0;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;background:#fff;border:1px solid #CFCFCF;flex:1 1 280px;max-width:420px}
+.search:focus-within{border-color:#000}
+.search svg{width:16px;height:16px;flex:none}
+.search input{border:0;outline:0;font:400 14px/1 var(--ui);flex:1;min-width:0;background:transparent;color:#000}
+.devs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.devs-h{font-size:12px;font-weight:700;margin-right:4px}
+.dchip{font:700 12px/1 var(--ui);height:32px;padding:0 12px;border:1px solid #CFCFCF;background:#fff;color:#000;cursor:pointer;white-space:nowrap}
+.dchip em{font-style:normal;font-weight:400;margin-left:4px}
+.dchip:hover{border-color:#000}.dchip.on{background:#000;border-color:#000;color:#fff}
+.found{font-size:12px;margin-left:auto;white-space:nowrap}
+.empty{display:none;font-size:16px;padding:40px 0}
+body.no-results .empty{display:block}
+.frame.filtered,.lib-section.filtered,.nav-item.filtered{display:none}
+body.figma .finder,body.figma .empty{display:none}
+@media (max-width:900px){.finder{position:static;margin:-24px -16px 24px;padding:12px 16px}.found{margin-left:0}}
 :root{--red:#CF102D;--black:#000;--gray:#E5ECEE;--white:#fff;--line:#E5ECEE;--ui:"Akzidenz-Grotesk Pro",sans-serif;--head:"Akzidenz-Grotesk Pro",sans-serif;--body:"Akzidenz-Grotesk Pro",sans-serif;--top:64px;--side:288px;--bg:#F5F5F5}
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--top) + 16px)}
@@ -249,6 +294,13 @@ page = f"""<!doctype html>
   <button class="btn" id="btn-exit-figma">Exit <kbd>Esc</kbd></button>
 </div>
 <main class="canvas" data-name="Canvas">
+<div class="finder" data-name="Search and filter">
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    <input id="q" type="search" placeholder="Search templates: name, copy, campaign…" autocomplete="off" aria-label="Search templates"></label>
+  <div class="devs" role="group" aria-label="Filter by device"><span class="devs-h">Device</span><button class="dchip on" data-dev="">All</button>{''.join(f'<button class="dchip" data-dev="{esc(d)}">{esc(d)} <em>{n}</em></button>' for d, n in DEVICE_COUNTS.items() if n)}</div>
+  <div class="found" id="found" aria-live="polite"></div>
+</div>
+<div class="empty" id="empty">No templates match. Try another word or device.</div>
 {''.join(sections_html)}
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
