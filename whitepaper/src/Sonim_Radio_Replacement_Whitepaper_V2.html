@@ -27,11 +27,11 @@
   .cover-photo { height: 372pt; }
   .cover-title .display { font-size: 48pt; line-height: 46pt; letter-spacing: -0.035em; }
   .cover-title .sub { margin-top: 8pt; font-size: var(--h1-size); line-height: var(--h1-lead); letter-spacing: var(--h1-track); font-weight: 700; color: var(--sonim-red); max-width: 470pt; }
-  .reasons4 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter); margin-top: 22pt; padding-top: 12pt; }
-  .reasons4 > div { display: grid; grid-template-columns: 36pt 1fr; column-gap: 8pt; align-items: start; }
-  .reasons4 .ico { width: 36pt; height: 36pt; margin-top: -6pt; color: var(--sonim-red); }
-  .reasons4 b { display: block; font-size: var(--h3-size); line-height: var(--h3-lead); }
-  .reasons4 span.pg { font-size: 9pt; line-height: 12pt; color: var(--ink-lead); }
+  .reasons4 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter); margin-top: 22pt; padding-top: 14pt; }
+  .reasons4 > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6pt; }
+  .reasons4 .ico { width: 34pt; height: 34pt; margin-left: -4pt; }
+  .reasons4 b { display: block; font-size: var(--h3-size); line-height: var(--h3-lead); white-space: nowrap; }
+  
   .reasons-h { margin-top: 20pt; font-size: 9.375pt; line-height: 12pt; color: var(--ink-lead); }
 
   /* p2 interoperability diagram */
@@ -83,8 +83,8 @@
   .acc-row { display: grid; grid-template-columns: 132pt 1fr; column-gap: 20pt; padding: 10pt 0; border-top: .75pt solid var(--rule); align-items: start; }
   .acc-row .tile { background: var(--sonim-gray); height: 100pt; display: flex; align-items: center; justify-content: center; padding: 10pt; }
   .acc-row .tile img { height: 100%; width: auto; }
-  .acc-row .tile.text { flex-direction: column; justify-content: center; align-items: flex-start; padding: 12pt 14pt; }
-  .acc-row .tile.text .ico { width: 54pt; height: 54pt; margin: -8pt 0 0 -8pt; }
+  .acc-row .tile.text { flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 10pt 14pt; }
+  .acc-row .tile.text .ico { width: 54pt; height: 54pt; margin: -6pt 0 2pt; }
   .acc-row .tile.text span { font-size: 9pt; line-height: 11.5pt; color: var(--ink-lead); }
   .acc-row .h2 { margin-bottom: 5pt; }
   .acc-row.shop { align-items: center; padding-top: 10pt; }
@@ -116,10 +116,10 @@
     <p class="lead" style="margin-top: 12pt; max-width: 480pt;">Interoperability, price, application support, and accessory support are some of the key reasons why using the Sonim XP Series of rugged phones as a PTT over cellular (PTToC) solution is a great replacement or addition to your existing radio solution.</p>
   </div>
   <div class="reasons4 rule-top">
-    <div><span class="ico">{{icon:wireless-hub}}</span><span><b>Interoperability</b><span class="pg">Page 2 and 4</span></span></div>
-    <div><span class="ico">{{icon:cost-down}}</span><span><b>Price</b><span class="pg">Page 3</span></span></div>
-    <div><span class="ico">{{icon:software}}</span><span><b>Application support</b><span class="pg">Page 5</span></span></div>
-    <div><span class="ico">{{icon:ptt}}</span><span><b>Accessory support</b><span class="pg">Page 6</span></span></div>
+    <div><span class="ico">{{icon:wireless-hub}}</span><b>Interoperability</b></div>
+    <div><span class="ico">{{icon:cost-down}}</span><b>Price</b></div>
+    <div><span class="ico">{{icon:software}}</span><b>Application support</b></div>
+    <div><span class="ico">{{icon:ptt}}</span><b>Accessory support</b></div>
   </div>
   <div class="page-note">© 2026. Sonim, a NEXA company. All rights reserved. / 01</div>
   <div class="page-logo">{{LOGO}}</div>
