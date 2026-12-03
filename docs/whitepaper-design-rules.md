@@ -48,7 +48,7 @@ The values below were measured from those files (Illustrator PDF geometry). They
 
 - **Within a section:** about 19 px (14pt) between label/headline, lead and body.
 - **Between sections:** at least about 30 px (s5, 27pt), with a thin rule above the section where one is used.
-- **Fill the page:** content runs down to about 17pt above the logo (y ≈ 966 px). Spread any leftover space evenly between sections. Never leave it as a gap at the bottom of the page.
+- **Fill the page:** content runs down to about 17pt above the logo (y ≈ 966 px). Spread leftover space between sections, but never more than about 43pt per gap (V7 gaps run 22–43pt), and never between a lead and the block that belongs to it. On a page with a photo, the photo takes the spare height instead.
   - In code: `.page.v2` with `<div class="grow">` between sections (`Sonim_Radio_Replacement_Whitepaper_V2.html`).
 - **Inside containers:** centre icons and captions in tiles and icon rows.
 

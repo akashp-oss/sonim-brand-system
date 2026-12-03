@@ -26,11 +26,11 @@
   /* Spacing (measured in the approved EMS V7): ~19 px (14pt) between headline, lead and body; ~30 px (s5 27pt)
      minimum between sections; sections spread so every page fills down to the footer like the finals. */
   .page.v2 { display: flex; flex-direction: column; padding-bottom: 68pt; }   /* content ends ~17pt above the logo, as in V7 */
-  .page.v2 > .grow { flex: 1 1 0; min-height: var(--s5); }
+  .page.v2 > .grow { flex: 1 1 0; min-height: var(--s5); max-height: 43pt; }   /* V7 section gaps: 22-43pt */
   .page.v2 .sec-top { padding-top: var(--s4); border-top: .75pt solid var(--rule); }
 
   /* p1 cover */
-  .cover-photo { height: 372pt; }
+  .cover-photo { height: 404pt; }   /* takes the cover's spare height, so the text keeps its rhythm */
   .cover-title .display { font-size: 48pt; line-height: 46pt; letter-spacing: -0.035em; }
   .cover-title .sub { margin-top: 8pt; font-size: var(--h1-size); line-height: var(--h1-lead); letter-spacing: var(--h1-track); font-weight: 700; color: var(--sonim-red); max-width: 470pt; }
   .reasons4 { display: flex; justify-content: space-between; align-items: flex-start; }   /* each item hugs its icon and label; equal space between */
@@ -114,15 +114,14 @@
 <!-- ================= PAGE 1 · Cover ================= -->
 <section class="page v2 frame-b notch-in-image">
   <div class="photo cover-photo bleed-top"><img src="assets/img/rr2/firefighter_radio.jpg" alt="Firefighter using a two-way radio in front of a fire truck" style="object-position: 50% 30%"></div>
-  <div class="img-notch" style="top: 105pt"></div>
+  <div class="img-notch" style="top: 121pt"></div>
   <div class="notch-anchor cover-title" style="margin-top: 26pt;">
     <div class="label">White paper · Radio replacement</div>
     <h1 class="display" style="margin-top: 8pt;">Radio replacement</h1>
     <div class="sub">with the Sonim XP Series and <span style="white-space:nowrap">push-to-talk</span> over cellular.</div>
     <p class="lead" style="margin-top: 12pt; max-width: 480pt;">Interoperability, price, application support, and accessory support are some of the key reasons why using the Sonim XP Series of rugged phones as a PTT over cellular (PTToC) solution is a great replacement or addition to your existing radio solution.</p>
   </div>
-  <div class="grow"></div>
-  <div class="reasons4 sec-top">
+  <div class="reasons4 sec-top" style="margin-top: var(--s5);">
     <div><span class="ico">{{icon:wireless-hub}}</span><b>Interoperability</b></div>
     <div><span class="ico">{{icon:cost-down}}</span><b>Price</b></div>
     <div><span class="ico">{{icon:software}}</span><b>Application support</b></div>
@@ -183,8 +182,7 @@
     <h1 class="h1" style="margin-top: 4pt;">Those costs can <span class="em">add up quickly.</span></h1>
   </div>
   <p class="lead" style="margin-top: 14pt; max-width: 520pt;">Traditional LMR systems can require significant investment in radios, repeaters, towers, and ongoing maintenance. As organizations grow, those costs can add up quickly, whether they are investing in infrastructure or paying recurring costs to rent LMR devices.</p>
-  <div class="grow"></div>
-  <div class="cases sec-top">
+  <div class="cases sec-top" style="margin-top: var(--s5);">
     <article>
       <div class="tag">Case study 01 · School bus fleet, Midwest</div>
       <div class="stat" style="margin-top: 6pt;"><div class="n">$130,000+</div></div>
@@ -245,8 +243,7 @@
     <h1 class="h1" style="margin-top: 4pt; max-width: 520pt;">Applications that enhance <span class="em">the PTT experience.</span></h1>
   </div>
   <p class="lead" style="margin-top: 14pt; max-width: 520pt;">Sonim partners with an assortment of innovative push-to-talk applications that enhance the PTT experience on our handsets. The following applications provide solutions that make utilizing PTToC an easy and productive experience.</p>
-  <div class="grow"></div>
-  <div class="apps">
+  <div class="apps" style="margin-top: var(--s5);">
     <div><div class="h3"><span class="ico">{{icon:lock}}</span>ESChat</div><p>The Enterprise Secure Chat (ESChat) product suite includes encrypted push-to-talk, secure group messaging, and location tracking and mapping. ESChat also supports a Radio over Internet Protocol (RoIP) interface that allows it to be interfaced with first responder dispatch and Land Mobile Radio (LMR) networks, providing a seamless and secure communication environment.</p></div>
     <div><div class="h3"><span class="ico">{{icon:multiple-users}}</span>Zello</div><p>Zello provides the leading push-to-talk solution for increasing communication and collaboration in businesses with mobile workforces. With instant voice communication, text messages, photo sharing, location tracking, emergency alerts, and more, mobile workforces use Zello to save time and money at the push of a button.</p></div>
     <div><div class="h3"><span class="ico">{{icon:ptt}}</span>TASSTA</div><p>T.Flex is TASSTA’s application designed for smartphones or tablets but also desktop computers. With T.Flex you can use MCPTT according to the 3GPP standard in combination with Push to Video (PTV) and further features like emergency alarm and Lone Worker Protection (LWP) solutions, indoor localization plus GPS, or organizing users with a Task Manager.</p></div>
@@ -267,8 +264,7 @@
     <h1 class="h1" style="margin-top: 4pt; max-width: 520pt;">A seamless experience <span class="em">with Sonim’s PTT enabled devices.</span></h1>
   </div>
   <p class="lead" style="margin-top: 14pt; max-width: 520pt;">Sonim’s accessory partners provide top of the line products that work together with Sonim’s PTT enabled devices to provide a seamless experience.</p>
-  <div class="grow"></div>
-  <div>
+  <div style="margin-top: var(--s5);">
     <div class="acc-row">
       <div class="tile"><img src="assets/img/rr2/acc_rsm.png" alt="Remote speaker microphone"></div>
       <div><h2 class="h2">Stone Mountain</h2><p>Sonim compatible accessories include cutting edge technology like that provided by Stone Mountain’s Epic RSM Series with ProClear™ Digital Signal Processing (DSP) noise cancellation. The Epic RSM Series is compatible with the Sonim XP Pro and XP5plus 5G rugged phones and, when combined with a PTT-over-cellular service, provides DSP noise cancellation for clear audio even in the noisiest environments.</p></div>
