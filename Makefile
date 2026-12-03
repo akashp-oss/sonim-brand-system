@@ -1,7 +1,7 @@
 # Sonim brand system — build targets. Requires Python 3.10+, Node 18+, Playwright (Chromium).
 # Akzidenz-Grotesk Pro is embedded from library/src/fonts/ (no system fonts needed).
 
-.PHONY: all assets library whitepaper editor docx icons qa check
+.PHONY: all assets library whitepaper finals editor docx icons qa check
 
 all: assets library whitepaper editor check
 
@@ -17,12 +17,19 @@ library:          ## library/dist/Sonim_Brand_Template_Library.html
 
 whitepaper:       ## PDFs for the white paper, blank template and design system
 	node whitepaper/scripts/render.js whitepaper/src/Sonim_EMS_Whitepaper.html whitepaper/dist/Sonim_EMS_Whitepaper_Connected_Care_in_Motion.pdf
+	node whitepaper/scripts/render.js whitepaper/src/Sonim_Inova_Whitepaper.html whitepaper/dist/Sonim_Inova_Whitepaper_Healthcare_Resilience.pdf
 	node whitepaper/scripts/render.js whitepaper/src/Sonim_Radio_Replacement_Whitepaper.html whitepaper/dist/Sonim_Radio_Replacement_Whitepaper.pdf
 	node whitepaper/scripts/paginate.js whitepaper/src/case-studies/disney-marathon.html
 	node whitepaper/scripts/render.js whitepaper/src/Sonim_CaseStudy_Disney_Marathon.html whitepaper/dist/Sonim_CaseStudy_Disney_Marathon.pdf
 	node whitepaper/scripts/render.js whitepaper/src/whitepaper-template.html whitepaper/dist/Sonim_Whitepaper_Template_Blank.pdf
 	node whitepaper/scripts/render.js whitepaper/src/design-system.html whitepaper/dist/Sonim_Whitepaper_Design_System.pdf "" .sheet
 	rm -f whitepaper/src/*.built.html
+
+finals:           ## re-import the approved Illustrator finals (reference/) as editable page sources
+	python3.13 whitepaper/scripts/pdf2html.py "reference/Ambulance EMS White Paper V7 01/Ambulance EMS White Paper V7 01.pdf" whitepaper/src/Sonim_EMS_Whitepaper.html ems "Connected care in motion — Sonim white paper"
+	node whitepaper/scripts/fit_text.js whitepaper/src/Sonim_EMS_Whitepaper.html
+	python3.13 whitepaper/scripts/pdf2html.py "reference/Inova and FirstNet Whitepaper V3/Inova and FirstNet White Paper V3.pdf" whitepaper/src/Sonim_Inova_Whitepaper.html inova "Enhancing healthcare resilience — Sonim white paper"
+	node whitepaper/scripts/fit_text.js whitepaper/src/Sonim_Inova_Whitepaper.html
 
 editor:           ## whitepaper/dist/Sonim_EMS_Whitepaper_EDITOR.html
 	python3 whitepaper/scripts/build_editor.py

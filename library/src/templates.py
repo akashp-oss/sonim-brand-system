@@ -336,9 +336,9 @@ F.extend(TA.F)
 SECTION_META.extend(TA.SECTION_META_EXTRA)
 
 # healthcare white paper (client Word content: hospital "red phone" replacement)
-import templates_healthcare as TH
+# (the coded Inova paper, templates_healthcare.py, is replaced by the approved final V3: TW.INOVA)
 _last_wp = max(i for i, (s, _) in enumerate(F) if s == 'wp')
-F[_last_wp + 1:_last_wp + 1] = TH.F
+F[_last_wp + 1:_last_wp + 1] = TW.INOVA
 
 # XP Pro Thermal blog covers (client feedback round: varied layouts, use-case photos, feature icons)
 import templates_blog as TB
