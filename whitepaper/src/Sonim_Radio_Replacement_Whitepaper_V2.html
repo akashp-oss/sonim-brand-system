@@ -27,10 +27,10 @@
      minimum between sections; sections spread so every page fills down to the footer like the finals. */
   .page.v2 { display: flex; flex-direction: column; padding-bottom: 68pt; }   /* content ends ~17pt above the logo, as in V7 */
   .page.v2 > .grow { flex: 1 1 0; min-height: var(--s5); max-height: 43pt; }   /* V7 section gaps: 22-43pt */
-  /* Divider rules sit exactly midway between the blocks they separate: a fixed divider (.sep) is 22pt + rule + 22pt;
+  /* Divider rules sit exactly midway between the blocks they separate: a fixed divider (.rule-gap) is 22pt + rule + 22pt;
      a stretching one (.grow.rule-mid) keeps its rule centred however much it grows. */
-  .page.v2 .sep { height: 44pt; flex: none; }
-  .page.v2 .sep, .page.v2 .grow.rule-mid { background: linear-gradient(var(--rule), var(--rule)) no-repeat center / 100% .75pt; }
+  .page.v2 .rule-gap { height: 44pt; flex: none; }
+  .page.v2 .rule-gap, .page.v2 .grow.rule-mid { background: linear-gradient(var(--rule), var(--rule)) no-repeat center / 100% .75pt; }
   .page.v2 > .grow.rule-mid { min-height: 44pt; max-height: 64pt; }
 
   /* p1 cover */
@@ -122,7 +122,7 @@
     <h1 class="display" style="margin-top: 8pt;">Radio simplicity.<br><span class="em">Broadband capability.</span></h1>
     <p class="lead" style="margin-top: 12pt; max-width: 480pt;">Interoperability, price, application support, and accessory support are some of the key reasons why using the Sonim XP Series of rugged phones as a PTT over cellular (PTToC) solution is a great replacement or addition to your existing radio solution.</p>
   </div>
-  <div class="sep"></div>
+  <div class="rule-gap"></div>
   <div class="reasons4">
     <div><span class="ico">{{icon:wireless-hub}}</span><b>Interoperability</b></div>
     <div><span class="ico">{{icon:cost-down}}</span><b>Price</b></div>
@@ -184,7 +184,7 @@
     <h1 class="h1" style="margin-top: 4pt;">Those costs can <span class="em">add up quickly.</span></h1>
   </div>
   <p class="lead" style="margin-top: 14pt; max-width: 520pt;">Traditional LMR systems can require significant investment in radios, repeaters, towers, and ongoing maintenance. As organizations grow, those costs can add up quickly, whether they are investing in infrastructure or paying recurring costs to rent LMR devices.</p>
-  <div class="sep"></div>
+  <div class="rule-gap"></div>
   <div class="cases">
     <article>
       <div class="tag">Case study 01 · School bus fleet, Midwest</div>

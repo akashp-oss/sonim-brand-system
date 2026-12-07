@@ -34,4 +34,4 @@ inner = (fill('Review panel', GRAY, l=SPLIT, t=0, w=W - SPLIT, h=H) + fill('Blac
          + f'<svg data-name="Bubble tail" class="abs" width="22" height="14" viewBox="0 0 22 14" style="left:738px;top:510px"><path d="M0 0H22L4 14Z" fill="{WHITE}"/></svg>'
          + quote_mark(557, 52) + quote_mark(560, 208) + quote_mark(893, 374, close=True))
 ARTBOARD = artboard('xp5s-reddit', 'Reddit said it · user reviews', W, H, BLACK, inner,
-                    'Figma final is a flat image: rebuilt here as editable layers', 'land', client=True)
+                    'Rebuilt as editable layers', 'land', client=True)

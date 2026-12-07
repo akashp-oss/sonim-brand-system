@@ -140,7 +140,8 @@ button{font-family:var(--ui)}
 .sec-head p{font-size:14px;line-height:1.45;margin:0;max-width:680px}
 .frames{display:flex;flex-wrap:wrap;gap:64px 48px;align-items:flex-start}
 .frame{margin:0;min-width:0}
-.frame-meta{display:flex;flex-direction:column;gap:3px;margin-bottom:12px;font-size:12px;line-height:1.35}
+.frame-meta{display:flex;flex-direction:column;gap:3px;margin-bottom:12px;font-size:12px;line-height:1.35;width:0;min-width:100%}   /* the caption never widens its column: it takes the artboard's width */
+.frame-meta b,.frame-meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* full text on hover */
 .frame-meta b{font-size:13px}
 .ab-wrap{position:relative;z-index:0;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06)}
 /* hover tools (UI only, never exported) */
