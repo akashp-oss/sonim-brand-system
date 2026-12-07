@@ -5,6 +5,7 @@
 **Client-approved finals** in `reference/` override anything coded here:
 
 - White papers: `reference/Ambulance EMS White Paper V7 01/` and `reference/Inova and FirstNet Whitepaper V3/` (Illustrator .ai and PDF).
+- Radio replacement white paper: **V2 is the approved version** (`whitepaper/src/Sonim_Radio_Replacement_Whitepaper_V2.html`, the only radio paper in the library since 7 Dec 2026). It has the full blog text and uses V1's photos (`assets/img/rr2/`). The designer's V1 stays in `reference/Radio Replacement Whitepaper V1/` for reference only. When the client sends a layout back, start from it and change only what they flag.
 - Social: `reference/figma-final/` (masters of the Figma posts).
 
 Measured rules: **`docs/whitepaper-design-rules.md`** (page frame, type scale, components). Read it before building any white paper, case study or other long-form print piece.
@@ -16,7 +17,11 @@ Measured rules: **`docs/whitepaper-design-rules.md`** (page frame, type scale, c
   - Run-ins are bold black, not red.
 - **No red blocks** in white papers or case studies, except the quote band (EMS V7 p3) and the red column of a comparison table. Close on a full-bleed photo or a gray band, not a red band.
 - **Keep the client's content and layout.** When asked for spacing changes, change spacing only: never the design system, font sizes or page count.
-- **Notch in image:** a photo on the page's left edge that is at least notch + 2 margins tall gets the page's notch: white, centred on the photo's left edge. The text loses its notch (one per page). Shorter or inset photos keep the notch by the label. This is automatic for library templates (`gen.py notch_in_image`); white papers use `.notch-in-image` / `.img-notch`. Client finals are untouched.
+- **Notch:** one per page, always.
+  - **Tall photo on the page's left edge** (at least notch + one margin): the notch goes inside it, white, centred vertically, and the text loses its notch.
+  - **Full-page photo:** the notch stays beside the text.
+  - **Shorter or inset photos:** the notch stays by the label.
+  - **Where it's implemented:** automatic in library templates (`gen.py notch_in_image`); white papers use `.notch-in-image` / `.img-notch`; case studies are handled by `paginate.js` + `sonim-casestudy.css`.
 - **Make things editable**, never a flat image:
   - live text;
   - auto layout stacks for text that belongs together;
@@ -24,6 +29,12 @@ Measured rules: **`docs/whitepaper-design-rules.md`** (page frame, type scale, c
   - vectors for shapes.
 
   Figma posters: `library/src/templates_figma.py` (layer data in `library/src/figma/`). Illustrator finals: `whitepaper/scripts/pdf2html.py` + `fit_text.js`.
+
+  Library exports (hover tools on every template):
+  - **Copy for Figma** (`library/src/figma_export.js` + the plugin in `figma-plugin/`): one text layer per paragraph, auto layout, separate photos. Figma's own SVG paste splits text per line and drops bold, so plain **Copy SVG** is only the quick flat option.
+  - **Word** (white papers and case studies; `library/src/word_export.js`): the whole paper's text, headings and photos as an editable .docx. It carries the content, not the layout.
+  - **Illustrator** (`illustrator/Sonim_Join_Text_Lines.jsx`, top-bar download): open a library PDF in Illustrator and run the script. It joins each paragraph's lines (a browser PDF stores one text object per line) into one area-text box, and maps the PDF's unnamed Type 3 fonts back to Akzidenz-Grotesk Pro Regular and Bold.
+- **Content from a source (blog, docx, brief): use its words.** Shorten by cutting, never by rewriting. Don't add facts, comparison tables, stats or use cases the source doesn't have, even if an older template had them. Older templates are layout inspiration only. Headings are the source's headings, or phrases lifted from the section they open.
 - **Library organization:** sections by format (Social posts, Carousels, Landscape posts, Stories…), not by product. There is a search box and a device filter (XP3plus 5G, XP5plus 5G, XP Pro, XP Pro Thermal, MegaConnect).
 - **Brand basics:**
   - Akzidenz-Grotesk Pro only;
