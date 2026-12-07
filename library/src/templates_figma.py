@@ -197,7 +197,7 @@ FLAT = [   # single bitmaps in the Figma file itself (no layers to rebuild)
 ]
 def fmt(w, h):
     return 'story' if h > w * 1.6 else 'post' if abs(w - h) < 40 or h > w else 'land'
-def editable(sec, aid, name, w, h, use='Final from Figma, rebuilt as editable layers'):
+def editable(sec, aid, name, w, h, use='Figma final, editable'):
     bg, inner = poster(aid, w, h, aid in DARK)
     return (sec, artboard(aid, name, w, h, bg, inner, use, fmt(w, h), client=True))
 for sec, aid, name, w, h in EDITABLE:
@@ -207,4 +207,4 @@ for sec, aid, name, w, h in EDITABLE:
         F.append(('xp5s', templates_reddit.ARTBOARD))
 for sec, aid, name, w, h in FLAT:
     F.append((sec, artboard(aid, name, w, h, WHITE, photo('Figma final', 'figma_' + aid.replace('-', '_'), 0, 0, w, h),
-                            'Final from Figma · a single image in the Figma file', fmt(w, h))))
+                            'Figma final (image)', fmt(w, h))))

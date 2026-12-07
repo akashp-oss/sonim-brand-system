@@ -30,4 +30,4 @@ DARK = {'rr-car-4', 'rr-car-5', 'rr-mf-1', 'rr-mf-2', 'rr-mf-3', 'rr-mf-4'}
 F = []
 for aid, name in FIGMA:
     bg, inner = poster(aid, W, H, aid in DARK)
-    F.append(('radio', artboard(aid, name, W, H, bg, inner, 'Final from Figma, rebuilt as editable layers', 'post', client=True)))
+    F.append(('radio', artboard(aid, name, W, H, bg, inner, 'Figma final, editable', 'post', client=True)))

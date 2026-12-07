@@ -68,48 +68,48 @@ def pages(src_name, id_prefix, title, uses):
     return out, style
 
 EMS, _style = pages('Sonim_EMS_Whitepaper.html', 'ems', 'EMS white paper', [
-    ('opening', 'Opening page', 'Approved final V7 · hero photo, title, challenge and needs callout'),
-    ('argument', 'The shift', 'Approved final V7 · comparison table, stats and use cases'),
-    ('proof', 'Customer spotlight', 'Approved final V7 · two case studies and a quote band'),
-    ('solution', 'Solution stack', 'Approved final V7 · devices, connectivity, accessories, management'),
-    ('story', 'The real story', 'Approved final V7 · full-bleed closing photo')])
+    ('opening', 'Cover', 'Approved V7'),
+    ('argument', 'The shift', 'Approved V7'),
+    ('proof', 'Customers', 'Approved V7'),
+    ('solution', 'Solution stack', 'Approved V7'),
+    ('story', 'Closing', 'Approved V7')])
 # the scoped stylesheet must be present wherever any EMS page renders on its own (e.g. Figma view of one set)
 EMS = [(s, h.replace('<div class="wpdoc wp-ems abs"', _style + '<div class="wpdoc wp-ems abs"', 1) if i else h) for i, (s, h) in enumerate(EMS)]
 
-RR, _style = pages('Sonim_Radio_Replacement_Whitepaper.html', 'rr', 'Radio replacement white paper', [
-    ('opening', 'Introduction', 'Designer V1 · hero photo, title, the radio communication challenge'),
-    ('shift', 'The shift', 'Designer V1 · comparison table, stats and use cases'),
-    ('proof', 'Customer spotlight', 'Designer V1 layout · the two customer stories in the blog text, rugged band'),
-    ('stack', 'Solution stack', 'Designer V1 · devices, networks, applications, accessories'),
-    ('story', 'Why the Sonim XP Series?', 'Designer V1 · full-bleed closing photo')])
+RR, _style = pages('Sonim_Radio_Replacement_Whitepaper.html', 'rr', 'Radio white paper V1', [
+    ('opening', 'Cover', 'Designer V1'),
+    ('shift', 'The shift', 'Designer V1'),
+    ('proof', 'Customers', 'Designer V1'),
+    ('stack', 'Solution stack', 'Designer V1'),
+    ('story', 'Closing', 'Designer V1')])
 RR = [(s, h.replace('<div class="wpdoc wp-rr abs"', _style + '<div class="wpdoc wp-rr abs"', 1) if i else h) for i, (s, h) in enumerate(RR)]
 
-RR2, _style = pages('Sonim_Radio_Replacement_Whitepaper_V2.html', 'rr2', 'Radio replacement white paper', [
-    ('cover', 'Cover', 'US Letter · full blog text · V1 photo and title, the four key reasons'),
-    ('interop', 'Introduction and interoperability', 'Interior · introduction, pull statement, LMR interoperability diagram'),
-    ('cost', 'When the cost of LMR adds up', 'Interior · V1 photo, two customer stories with their numbers'),
-    ('rugged', 'Ultra rugged · public safety networks', 'Interior · rugged text and device tile, three features, public safety panel'),
-    ('apps', 'Application support', 'Interior · the seven PTT application partners'),
-    ('accessories', 'Accessory support', 'Interior · four accessory partners with V1 product images'),
-    ('closing', 'Why the Sonim XP Series?', 'V1 photo over a gray band with the XP Series devices')])
+RR2, _style = pages('Sonim_Radio_Replacement_Whitepaper_V2.html', 'rr2', 'Radio white paper', [
+    ('cover', 'Cover', 'Approved V2'),
+    ('interop', 'Interoperability', 'Approved V2'),
+    ('cost', 'Cost of LMR', 'Approved V2'),
+    ('rugged', 'Ultra rugged', 'Approved V2'),
+    ('apps', 'Applications', 'Approved V2'),
+    ('accessories', 'Accessories', 'Approved V2'),
+    ('closing', 'Closing', 'Approved V2')])
 RR2 = [(s, h.replace('<div class="wpdoc wp-rr2 abs"', _style + '<div class="wpdoc wp-rr2 abs"', 1) if i else h) for i, (s, h) in enumerate(RR2)]
 
 # Long-form case study (whitepaper/src/case-studies/*.html → scripts/paginate.js → Sonim_CaseStudy_*.html): page count varies
-CS, _style = pages('Sonim_CaseStudy_Disney_Marathon.html', 'cs', 'Case study · Marathon (FLORIAN + XP Pro)', [
-    ('opening', 'Opening page', 'US Letter · hero, co-brand with customer logo slot, title, at-a-glance sidebar, Challenge starts'),
-    ('p2', 'Page 2', 'Challenge continues (pain-point cards) · Solution block'),
-    ('p3', 'Page 3', 'Solution continues · Why Sonim block'),
-    ('p4', 'Page 4', 'Results block: stats, outcome cards, customer quote'),
-    ('p5', 'Closing page', 'Results end, About Sonim, closing photo')])
+CS, _style = pages('Sonim_CaseStudy_Disney_Marathon.html', 'cs', 'Case study · Marathon', [
+    ('opening', 'Cover', 'Long-form case study'),
+    ('p2', 'Page 2', 'Long-form case study'),
+    ('p3', 'Page 3', 'Long-form case study'),
+    ('p4', 'Page 4', 'Long-form case study'),
+    ('p5', 'Closing', 'Long-form case study')])
 CS = [(s, h.replace('<div class="wpdoc wp-cs abs"', _style + '<div class="wpdoc wp-cs abs"', 1) if i else h) for i, (s, h) in enumerate(CS)]
 
 # Inova + FirstNet white paper: the approved final V3 (reference/Inova and FirstNet Whitepaper V3), replaces the
 # coded version (templates_healthcare.py) that preceded it
 INOVA, _style = pages('Sonim_Inova_Whitepaper.html', 'inova', 'Inova white paper', [
-    ('opening', 'Opening page', 'Approved final V3 · hero photo, title, introduction, pull quote, callout'),
-    ('strategy', 'A shift in strategy', 'Approved final V3 · solution products, system in practice, three benefits'),
-    ('application', 'Real world application', 'Approved final V3 · continuity of care, callout, photo with pull quote'),
-    ('integration', 'From implementation to integration', 'Approved final V3 · hero photo, measurable impact in three columns'),
-    ('conclusion', 'Conclusion', 'Approved final V3 · hero photo, product on a gray band, pull quote'),
-    ('about', 'About us', 'Approved final V3 · about Sonim, partners, closing photo band')])
+    ('opening', 'Cover', 'Approved V3'),
+    ('strategy', 'Strategy', 'Approved V3'),
+    ('application', 'Application', 'Approved V3'),
+    ('integration', 'Integration', 'Approved V3'),
+    ('conclusion', 'Conclusion', 'Approved V3'),
+    ('about', 'About us', 'Approved V3')])
 INOVA = [(s, h.replace('<div class="wpdoc wp-inova abs"', _style + '<div class="wpdoc wp-inova abs"', 1) if i else h) for i, (s, h) in enumerate(INOVA)]

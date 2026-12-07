@@ -174,7 +174,7 @@ def artboard(aid, name, w, h, bg, inner, use, fmt, client=False):
     """client=True: a client-approved final reproduced as designed; the audit checks it for legibility only."""
     if not client: inner = notch_in_image(inner, fmt, h)
     return (f'<figure class="frame" id="{aid}" data-fmt="{fmt}"{" data-client=" + chr(34) + "1" + chr(34) if client else ""}>'
-            f'<figcaption class="frame-meta"><b>{esc(name)}</b><span>{w} × {h} px{"" if use.replace(" ", "") == f"{w}×{h}" else " · " + esc(use)}</span></figcaption>'
+            f'<figcaption class="frame-meta"><b title="{esc(name)}">{esc(name)}</b><span title="{w} × {h} px{"" if use.replace(" ", "") == f"{w}×{h}" else " · " + esc(use)}">{w} × {h} px{"" if use.replace(" ", "") == f"{w}×{h}" else " · " + esc(use)}</span></figcaption>'
             f'<div class="ab-wrap" style="width:{w}px;height:{h}px"><div class="ab" data-name="{esc(name)} · {w}×{h}" style="width:{w}px;height:{h}px;background:{bg}">'
             f'{inner}</div></div></figure>')
 
