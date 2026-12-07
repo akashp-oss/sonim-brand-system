@@ -5,7 +5,7 @@
 **Client-approved finals** in `reference/` override anything coded here:
 
 - White papers: `reference/Ambulance EMS White Paper V7 01/` and `reference/Inova and FirstNet Whitepaper V3/` (Illustrator .ai and PDF).
-- Radio replacement white paper: `reference/Radio Replacement Whitepaper V1/` (the designer's Illustrator PDF). Its layout and photos are kept. Only page 3's customer stories are set in the blog's words (`whitepaper/scripts/rr_page3.py`). When the client sends a layout back, start from it and change only what they flag.
+- Radio replacement white paper: **V2 is the approved version** (`whitepaper/src/Sonim_Radio_Replacement_Whitepaper_V2.html`, the only radio paper in the library since 7 Dec 2026). It has the full blog text and uses V1's photos (`assets/img/rr2/`). The designer's V1 stays in `reference/Radio Replacement Whitepaper V1/` for reference only. When the client sends a layout back, start from it and change only what they flag.
 - Social: `reference/figma-final/` (masters of the Figma posts).
 
 Measured rules: **`docs/whitepaper-design-rules.md`** (page frame, type scale, components). Read it before building any white paper, case study or other long-form print piece.

@@ -84,7 +84,7 @@ RR, _style = pages('Sonim_Radio_Replacement_Whitepaper.html', 'rr', 'Radio repla
     ('story', 'Why the Sonim XP Series?', 'Designer V1 · full-bleed closing photo')])
 RR = [(s, h.replace('<div class="wpdoc wp-rr abs"', _style + '<div class="wpdoc wp-rr abs"', 1) if i else h) for i, (s, h) in enumerate(RR)]
 
-RR2, _style = pages('Sonim_Radio_Replacement_Whitepaper_V2.html', 'rr2', 'Radio replacement white paper V2', [
+RR2, _style = pages('Sonim_Radio_Replacement_Whitepaper_V2.html', 'rr2', 'Radio replacement white paper', [
     ('cover', 'Cover', 'US Letter · full blog text · V1 photo and title, the four key reasons'),
     ('interop', 'Introduction and interoperability', 'Interior · introduction, pull statement, LMR interoperability diagram'),
     ('cost', 'When the cost of LMR adds up', 'Interior · V1 photo, two customer stories with their numbers'),

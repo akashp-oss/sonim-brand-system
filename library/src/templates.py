@@ -17,8 +17,7 @@ F = []
 import templates_wpdoc as TW
 F.extend(TW.EMS)
 # Radio replacement white paper (5 pages, client-approved V7 layout: no red closing band, full-bleed photo close)
-F.extend(TW.RR)
-F.extend(TW.RR2)
+F.extend(TW.RR2)   # the radio replacement white paper (V2 replaced V1 on 7 Dec 2026)
 # Long-form case study template (repeatable Challenge / Solution / Why Sonim / Results blocks, paginated)
 F.extend(TW.CS)
 
