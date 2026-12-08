@@ -9,6 +9,8 @@ const MARG = { web: 12, blog: 96, doc: 60, slide: 120, post: 80, story: 80, land
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 2200, height: 2000 } });
   await p.goto('file://' + path.resolve(__dirname, '../dist/Sonim_Brand_Template_Library.html') + '?figma'); await p.waitForTimeout(800);
+  await p.evaluate(() => { document.querySelectorAll('.docset').forEach(d => d.classList.add('show-all')); window.dispatchEvent(new Event('resize')); });   // audit every version's pages (re-run the layout so they don't overlap)
+  await p.waitForTimeout(300);
   await p.addScriptTag({ path: path.join(__dirname, 'contrast.js') });
   const only = process.argv[2] ? process.argv[2].split(',') : null;
   const res = await p.evaluate(({ MARG, only }) => {
@@ -64,6 +66,7 @@ const MARG = { web: 12, blog: 96, doc: 60, slide: 120, post: 80, story: 80, land
           }
         }
       }
+      ab.scrollIntoView({ block: 'center', inline: 'center' });   // contrast samples what is painted under each text: the page must be on screen
       issues.push(...contrastIssues(txs.filter(t => !bleed(t)), ab, t => `${(t.closest('.tx') || t).dataset.name} "${t.textContent.trim().slice(0, 28)}"`));
       // text on text / text on logo or icon
       const marks = [...ab.querySelectorAll('.logo, .icon')];

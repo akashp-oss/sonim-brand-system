@@ -84,7 +84,7 @@ RR, _style = pages('Sonim_Radio_Replacement_Whitepaper.html', 'rr', 'Radio white
     ('story', 'Closing', 'Designer V1')])
 RR = [(s, h.replace('<div class="wpdoc wp-rr abs"', _style + '<div class="wpdoc wp-rr abs"', 1) if i else h) for i, (s, h) in enumerate(RR)]
 
-RR2, _style = pages('Sonim_Radio_Replacement_Whitepaper_V2.html', 'rr2', 'Radio white paper', [
+RR2, _style = pages('Sonim_Radio_Replacement_Whitepaper_V2.html', 'rr2', 'Radio white paper V2', [
     ('cover', 'Cover', 'Approved V2'),
     ('interop', 'Interoperability', 'Approved V2'),
     ('cost', 'Cost of LMR', 'Approved V2'),
@@ -95,6 +95,12 @@ RR2, _style = pages('Sonim_Radio_Replacement_Whitepaper_V2.html', 'rr2', 'Radio 
 RR2 = [(s, h.replace('<div class="wpdoc wp-rr2 abs"', _style + '<div class="wpdoc wp-rr2 abs"', 1) if i else h) for i, (s, h) in enumerate(RR2)]
 
 # Long-form case study (whitepaper/src/case-studies/*.html → scripts/paginate.js → Sonim_CaseStudy_*.html): page count varies
+RR3, _style = pages('Sonim_Radio_Replacement_Whitepaper_V3.html', 'rr3', 'Radio white paper V3', [
+    ('cover', 'Cover', 'Client V3 layout, rebuilt'), ('interop', 'Interoperability', 'Client V3 layout, rebuilt'),
+    ('cost', 'Cost', 'Client V3 layout, rebuilt'), ('rugged', 'Ultra-rugged', 'Client V3 layout, rebuilt'),
+    ('ecosystem', 'Ecosystem', 'Client V3 layout, rebuilt'), ('closing', 'Closing', 'Client V3 layout, rebuilt')])
+RR3 = [(s, h.replace('<div class="wpdoc wp-rr3 abs"', _style + '<div class="wpdoc wp-rr3 abs"', 1) if i else h) for i, (s, h) in enumerate(RR3)]
+
 CS, _style = pages('Sonim_CaseStudy_Disney_Marathon.html', 'cs', 'Case study · Marathon', [
     ('opening', 'Cover', 'Long-form case study'),
     ('p2', 'Page 2', 'Long-form case study'),
@@ -113,3 +119,23 @@ INOVA, _style = pages('Sonim_Inova_Whitepaper.html', 'inova', 'Inova white paper
     ('conclusion', 'Conclusion', 'Approved V3'),
     ('about', 'About us', 'Approved V3')])
 INOVA = [(s, h.replace('<div class="wpdoc wp-inova abs"', _style + '<div class="wpdoc wp-inova abs"', 1) if i else h) for i, (s, h) in enumerate(INOVA)]
+
+
+# ---------------------------------------------------------------- versioned document sets
+# Each white paper / case study is one set in the library: a cover card with a version dropdown that expands to all
+# its pages. Newest version first; the newest is shown by default. Add a version: build its pages above, list it here.
+def _versioned(set_id, title, versions):
+    out = []
+    for label, note, pages_ in versions:
+        for i, (sec, h) in enumerate(pages_):
+            h = h.replace('<figure class="frame"', f'<figure class="frame" data-set="{set_id}" data-set-title="{title}" '
+                          f'data-ver="{label}" data-ver-note="{note}" data-page="{i + 1}"', 1)
+            out.append((sec, h))
+    return out
+DOCSETS = [
+    ('radio', 'Radio replacement white paper', [('V3', 'client layout, rebuilt', RR3), ('V2', 'full blog text', RR2), ('V1', 'designer', RR)]),
+    ('ems', 'EMS white paper', [('V7', 'approved final', EMS)]),
+    ('inova', 'Inova white paper', [('V3', 'approved final', INOVA)]),
+    ('marathon', 'Case study · Marathon', [('V1', 'long-form case study', CS)]),
+]
+VERSIONED = {sid: _versioned(sid, t, v) for sid, t, v in DOCSETS}

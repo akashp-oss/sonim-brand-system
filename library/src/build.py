@@ -36,9 +36,41 @@ def tag(h):
 T.F = [(s, tag(h)) for s, h in T.F]
 DEVICE_COUNTS = {d: sum(1 for _, h in T.F if re.search(r'data-devices="[^"]*' + re.escape(d) + r'(?:\||")', h)) for d, _ in DEVICES}
 
+# Versioned document sets (white papers, case studies): one card per set with a version dropdown; collapsed it shows the
+# cover of the selected version, expanded all its pages. Versions are listed newest first; the newest is the default.
+def group_sets(frames):
+    order, sets = [], {}
+    for h in frames:
+        m = re.search(r'data-set="([^"]+)"', h)
+        if not m: order.append(h); continue
+        if m.group(1) not in sets: sets[m.group(1)] = []; order.append(('SET', m.group(1)))
+        sets[m.group(1)].append(h)
+    out = []
+    for x in order:
+        if isinstance(x, str): out.append(x); continue
+        hs = sets[x[1]]
+        title = re.search(r'data-set-title="([^"]*)"', hs[0]).group(1)
+        vers = []
+        for h in hs:
+            v, n = re.search(r'data-ver="([^"]+)"', h).group(1), re.search(r'data-ver-note="([^"]*)"', h).group(1)
+            if (v, n) not in vers: vers.append((v, n))
+        pages = {v: sum(1 for h in hs if f'data-ver="{v}"' in h) for v, _ in vers}
+        if len(vers) > 1:
+            pick = (f'<label class="docset-ver"><span>Version</span><select aria-label="Version of {esc(title)}">'
+                    + ''.join(f'<option value="{v}">{v} · {esc(n)}{" (latest)" if i == 0 else ""}</option>' for i, (v, n) in enumerate(vers))
+                    + '</select></label>')
+        else:
+            pick = f'<span class="docset-ver single">{vers[0][0]} · {esc(vers[0][1])}</span>'
+        out.append(f'<div class="docset" data-set="{x[1]}" data-name="{esc(title)}">'
+                   f'<div class="docset-bar"><div class="docset-title"><b>{esc(title)}</b>'
+                   f'<span class="docset-count">{pages[vers[0][0]]} pages · {len(vers)} version{"s" if len(vers) > 1 else ""}</span></div>'
+                   f'{pick}<button class="docset-toggle" type="button">Show all pages</button></div>'
+                   f'<div class="docset-frames">{"".join(hs)}</div></div>')
+    return out
+
 sections_html, nav = [], []
 for sid, title, intro in T.SECTION_META:
-    frames = [h for s, h in T.F if s == sid]
+    frames = group_sets([h for s, h in T.F if s == sid])
     nav.append(f'<a class="nav-item" href="#sec-{sid}" data-sec="{sid}"><span>{esc(title)}</span><em>{len(frames)}</em></a>')
     sections_html.append(
         f'<section class="lib-section" id="sec-{sid}" data-name="{esc(title)}">'
@@ -139,6 +171,24 @@ button{font-family:var(--ui)}
 .sec-head h2{font-size:40px;line-height:1;letter-spacing:-.025em;margin:0 0 12px}
 .sec-head p{font-size:14px;line-height:1.45;margin:0;max-width:680px}
 .frames{display:flex;flex-wrap:wrap;gap:64px 48px;align-items:flex-start}
+/* versioned document sets */
+.docset{flex:0 0 100%;min-width:0}
+.docset-bar{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin:0 0 22px;padding:12px 14px 12px 18px;background:#fff;border:1px solid #d9dfe1;border-left:4px solid #CF102D}
+.docset-title{display:flex;align-items:baseline;gap:12px;min-width:0}
+.docset-title b{font-size:17px;line-height:1.2}
+.docset-count{font-size:12px;color:#5f6b70;white-space:nowrap}
+.docset-ver{display:flex;align-items:center;gap:8px;font-size:12px;color:#5f6b70}
+.docset-ver select{font:600 13px/1.2 var(--ui);color:#000;padding:7px 28px 7px 10px;border:1px solid #b9c3c7;background:#fff;border-radius:0;cursor:pointer}
+.docset-ver.single{font-weight:600;color:#000}
+.docset-toggle{margin-left:auto;font:700 13px/1 var(--ui);color:#fff;background:#CF102D;border:0;height:34px;padding:0 16px;cursor:pointer}
+.docset-toggle:hover{background:#a50d24}
+.docset-frames{display:flex;flex-wrap:wrap;gap:64px 48px;align-items:flex-start}
+.docset .frame:not(.vis){display:none}
+.docset:not(.open) .frame.vis{cursor:zoom-in}
+body.searching .docset .frame:not(.filtered){display:block}
+.docset.show-all .frame{display:block}
+body.figma .docset-bar{display:none}
+body.figma .docset .frame.cur{display:block}
 .frame{margin:0;min-width:0}
 .frame-meta{display:flex;flex-direction:column;gap:3px;margin-bottom:12px;font-size:12px;line-height:1.35;width:0;min-width:100%}   /* the caption never widens its column: it takes the artboard's width */
 .frame-meta b,.frame-meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* full text on hover */
