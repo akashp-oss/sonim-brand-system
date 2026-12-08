@@ -5,7 +5,12 @@
 **Client-approved finals** in `reference/` override anything coded here:
 
 - White papers: `reference/Ambulance EMS White Paper V7 01/` and `reference/Inova and FirstNet Whitepaper V3/` (Illustrator .ai and PDF).
-- Radio replacement white paper: **V2 is the approved version** (`whitepaper/src/Sonim_Radio_Replacement_Whitepaper_V2.html`, the only radio paper in the library since 7 Dec 2026). It has the full blog text and uses V1's photos (`assets/img/rr2/`). The designer's V1 stays in `reference/Radio Replacement Whitepaper V1/` for reference only. When the client sends a layout back, start from it and change only what they flag.
+- Radio replacement white paper: three versions, all in the library, with **V3 the latest**.
+  - **V3:** `whitepaper/src/Sonim_Radio_Replacement_Whitepaper_V3.html`, 6 pages. The client's file (`reference/Radio Replacement Whitepaper V3/`) is flattened, with every page a picture plus an OCR text layer. It is rebuilt as code from that file: its words and layout, set in Akzidenz (the file used a fallback font).
+  - **V2:** 7 pages, the full blog text.
+  - **V1:** the designer's version, imported from `reference/Radio Replacement Whitepaper V1/`.
+  - All three use the same photos (`assets/img/rr2/`).
+  - When the client sends a layout back, start from it and change only what they flag.
 - Social: `reference/figma-final/` (masters of the Figma posts).
 
 Measured rules: **`docs/whitepaper-design-rules.md`** (page frame, type scale, components). Read it before building any white paper, case study or other long-form print piece.
@@ -39,6 +44,8 @@ Measured rules: **`docs/whitepaper-design-rules.md`** (page frame, type scale, c
     - it maps the PDF's unnamed Type 3 fonts back to Akzidenz-Grotesk Pro Regular and Bold.
     - **Never touch a text frame after `remove()`:** Illustrator throws error 45, "Object is invalid", even inside try/catch.
 - **Content from a source (blog, docx, brief): use its words.** Shorten by cutting, never by rewriting. Don't add facts, comparison tables, stats or use cases the source doesn't have, even if an older template had them. Older templates are layout inspiration only. Headings are the source's headings, or phrases lifted from the section they open.
+- **Document versions in the library:** each white paper or case study is one set (`DOCSETS` in `library/src/templates_wpdoc.py`), shown as a collapsed cover card with a version dropdown. The newest version comes first and is the default, and the card expands to show every page.
+  - To add a version: build its pages with `pages(...)` and add it to the set's list. **Never replace a version.**
 - **Library organization:** sections by format (Social posts, Carousels, Landscape posts, Stories…), not by product. There is a search box and a device filter (XP3plus 5G, XP5plus 5G, XP Pro, XP Pro Thermal, MegaConnect).
 - **Brand basics:**
   - Akzidenz-Grotesk Pro only;

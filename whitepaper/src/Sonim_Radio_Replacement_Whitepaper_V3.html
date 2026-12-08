@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Radio simplicity, broadband capability — Sonim white paper V3</title>
+<link rel="stylesheet" href="assets/sonim-whitepaper.css">
+<style>
+  /* Radio replacement white paper V3 (Dec 2026), 6 pages.
+     SOURCE: the client's V3 PDF (reference/Radio Replacement Whitepaper V3/). That file is flattened (each page is
+     one picture with an OCR text layer), so V3 is rebuilt here as live code: its text word for word, its layout,
+     the photos and product cut-outs of V1/V2 (assets/img/rr2/), the approved type scale and spacing rhythm. */
+  :root { --ink-lead: #515151; }
+  .ico { display: inline-block; line-height: 0; }
+  .ico svg { width: 100%; height: 100%; }
+  .lead { color: var(--ink-lead); }
+  p b, p strong, li b { color: var(--sonim-black); font-weight: 700; }
+  .page p + p { margin-top: 8pt; }
+  .page-note { color: var(--ink-lead); }
+  .h3 { color: var(--sonim-black); }
+  a.link { color: var(--sonim-red); font-weight: 700; text-decoration: underline; text-underline-offset: 1.5pt; }
+
+  /* rhythm (EMS V7): 14pt inside a section, 27-43pt between sections, dividers midway */
+  .page.v3 { display: flex; flex-direction: column; padding-bottom: 68pt; }
+  .page.v3 > * { flex-shrink: 0; }   /* photos and blocks keep their size; only the .grow gaps flex */
+  .page.v3 > .grow { flex: 1 1 0; min-height: var(--s5); max-height: 43pt; }
+  .page.v3 .rule-gap { height: 36pt; flex: none; background: linear-gradient(var(--rule), var(--rule)) no-repeat center / 100% .75pt; }
+  .page.v3 .rule-gap.sm { height: 26pt; }
+
+  /* red bar lists */
+  .bars3 { list-style: none; }
+  .bars3 li { position: relative; padding-left: 11pt; font-size: var(--body-size); line-height: var(--body-lead); }
+  .bars3 li + li { margin-top: 4pt; }
+  .bars3 li::before { content: ""; position: absolute; left: 0; top: 3pt; width: 3pt; height: 8pt; background: var(--sonim-red); }
+
+  /* p1 */
+  .hero1 { height: 226pt; }
+  .needs-box { background: var(--sonim-gray); padding: 14pt 16pt 12pt; }
+  .needs-box .h2 { margin-bottom: 9pt; }
+  .needs-box li { display: flex; justify-content: space-between; gap: 8pt; }
+  .needs-box li span { color: var(--ink-lead); white-space: nowrap; }
+  .needs-box .bars3 li + li { margin-top: 5pt; }
+  .voice-row { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 10pt; }
+  .voice-row > div { display: flex; flex-direction: column; align-items: center; gap: 4pt; font-size: var(--body-size); line-height: 12pt; font-weight: 700; }
+  .voice-row .ico { width: 30pt; height: 30pt; margin-bottom: 2pt; }
+  .small-h { font-size: var(--body-size); line-height: 12pt; font-weight: 700; }
+
+  /* p2 */
+  .diagram { background: var(--sonim-gray); padding: 14pt 14pt; }
+  .diagram .flow3 { display: grid; grid-template-columns: 1fr 26pt 1fr 26pt 1fr; align-items: stretch; }
+  .diagram .node { background: var(--white); padding: 10pt 10pt 10pt; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .diagram .node .ico { width: 40pt; height: 40pt; display: block; margin: -4pt auto 0; }
+  .diagram .node b { display: block; font-size: 9.375pt; line-height: 12pt; }
+  .diagram .node span { display: block; margin-top: 2pt; font-size: 9pt; line-height: 11pt; color: var(--ink-lead); }
+  .diagram .node.hub { box-shadow: inset 0 0 0 1.2pt var(--sonim-red); }
+  .diagram .arrow { color: var(--sonim-red); display: flex; align-items: center; padding: 0 4pt; }
+  .diagram .arrow svg { width: 100%; height: 9pt; display: block; }
+  .two-lists { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24pt; }
+  .two-lists .small-h { margin-bottom: 6pt; }
+  .cmp { display: grid; grid-template-columns: 1fr 120pt 1fr; }
+  .cmp .hd { padding: 6pt 10pt; font-size: 10.5pt; line-height: 12.5pt; font-weight: 700; background: var(--sonim-black); color: var(--white); }
+  .cmp .c { padding: 5pt 10pt; font-size: 9pt; line-height: 11pt; min-height: 25pt; display: flex; align-items: center; }
+  .cmp .l { background: var(--sonim-gray); border-top: .75pt solid var(--white); }
+  .cmp .r { background: var(--sonim-red); color: var(--white); border-top: .75pt solid rgba(255,255,255,.35); }
+  .cmp .ar { display: flex; align-items: center; justify-content: flex-end; padding-right: 8pt; color: var(--sonim-red); }
+  .cmp .ar svg { width: 9pt; height: 9pt; }
+  .uses { display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 14pt; margin-top: 10pt; }
+  .uses .ico { width: 30pt; height: 30pt; display: block; margin-bottom: 6pt; }
+  .uses b { display: block; font-size: var(--body-size); line-height: 12pt; margin-bottom: 3pt; }
+  .uses p { font-size: 9pt; line-height: 11.5pt; }
+
+  /* p3 */
+  .hero3 { height: 224pt; }
+  .cases3 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 26pt; }
+  .cases3 .tag { font-size: 9.375pt; line-height: 12pt; color: var(--sonim-red); }
+  .cases3 .n { font-size: 37.5pt; line-height: 38pt; font-weight: 700; letter-spacing: -0.03em; color: var(--sonim-red); margin-top: 2pt; }
+  .cases3 .cap { font-size: var(--body-size); line-height: 12.5pt; color: var(--ink-lead); margin-top: 2pt; }
+  .cases3 .h2 { margin: 16pt 0 8pt; }
+  .cases3 .bars3 { margin-top: 8pt; }
+  .page-note.src { left: var(--m-x); right: auto; text-align: left; bottom: 52pt; max-width: 400pt; }
+
+  /* p4 */
+  .rug-grid { display: grid; grid-template-columns: 1fr 156pt; column-gap: 26pt; align-items: start; }
+  .tile { background: var(--sonim-gray); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12pt; }
+  .tile img { height: 100%; width: auto; min-height: 0; }
+  .tile .cap { margin-top: 6pt; font-size: 9pt; line-height: 11pt; font-weight: 700; }
+  .tile.xp5 { height: 218pt; } .tile.xp5 .pic { height: 176pt; display: flex; justify-content: center; }
+  .band { position: relative; background: var(--sonim-gray); margin: 0 calc(-1 * var(--m-x)); padding: 16pt var(--m-x) 14pt; }
+  .band::before { content: ""; position: absolute; left: var(--m-x); top: -8pt; width: 162pt; height: 8pt; background: var(--sonim-gray);
+    clip-path: polygon(0 100%, 6pt 0, calc(100% - 6pt) 0, 100% 100%); }
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 22pt; }
+  .feats > div { display: grid; grid-template-columns: 34pt 1fr; column-gap: 9pt; align-items: start; font-size: var(--body-size); line-height: 13pt; }
+  .feats .ico { width: 34pt; height: 34pt; margin-top: -4pt; }
+  .feats b { display: block; font-size: 9.375pt; line-height: 12pt; margin-bottom: 2pt; }
+  .ps-h { font-size: 20pt; line-height: 23pt; letter-spacing: -0.015em; font-weight: 700; margin-top: 4pt; }
+  .ps-grid { display: grid; grid-template-columns: 130pt 1fr; column-gap: 26pt; margin-top: 14pt; align-items: start; }
+  .tile.xppro { height: 150pt; } .tile.xppro .pic { height: 116pt; display: flex; justify-content: center; }
+  .bars3.cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18pt; row-gap: 4pt; margin-top: 8pt; }
+  .bars3.cols li + li { margin-top: 0; }
+  .carriers { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 12pt; margin-top: 12pt; }
+  .carriers div { padding-top: 6pt; border-top: 1.5pt solid var(--sonim-red); font-size: 11pt; line-height: 13pt; font-weight: 700; }
+  .fine { margin-top: 7pt; font-size: 9pt; line-height: 11pt; color: var(--ink-lead); }
+
+  /* p5 */
+  .sec-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .sec-row .h2 { font-size: 15pt; }
+  .sec-row .more { font-size: 9pt; line-height: 11pt; }
+  .apps3 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22pt; row-gap: 12pt; margin-top: 10pt; }
+  .apps3 > div { display: grid; grid-template-columns: 34pt 1fr; column-gap: 11pt; align-items: start; }
+  .apps3 .itile { width: 34pt; height: 34pt; background: var(--sonim-gray); display: flex; align-items: center; justify-content: center; }
+  .apps3 .itile .ico { width: 30pt; height: 30pt; }
+  .apps3 b { display: block; font-size: 9.375pt; line-height: 12pt; margin-bottom: 1pt; }
+  .apps3 p { font-size: var(--body-size); line-height: 13pt; }
+  .sos-band { position: relative; background: var(--sonim-gray); margin: 0 var(--x); padding: 10pt 14pt; display: grid; grid-template-columns: 40pt 1fr; column-gap: 12pt; align-items: center; }
+  .sos-band .ico { width: 40pt; height: 40pt; }
+  .sos-band b { font-size: 10.5pt; line-height: 13pt; }
+  .pill { display: inline-block; margin-left: 6pt; padding: 1pt 5pt; background: var(--sonim-red); color: var(--white); font-size: 9pt; line-height: 11pt; font-weight: 700; vertical-align: 1pt; }
+  .sos-band p { font-size: var(--body-size); line-height: 13pt; margin-top: 2pt; }
+  .acc3 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22pt; row-gap: 12pt; margin-top: 10pt; }
+  .acc3 > div { display: grid; grid-template-columns: 66pt 1fr; column-gap: 11pt; align-items: start; }
+  .acc3 .itile { width: 66pt; height: 66pt; background: var(--sonim-gray); display: flex; align-items: center; justify-content: center; padding: 5pt; }
+  .acc3 .itile img { height: 100%; width: auto; }
+  .acc3 .itile .ico { width: 48pt; height: 48pt; }
+  .acc3 b { display: block; font-size: 9.375pt; line-height: 12pt; margin-bottom: 1pt; }
+  .acc3 p { font-size: var(--body-size); line-height: 13pt; }
+
+  /* p6 */
+  .close-photo { position: absolute; left: 0; right: 0; top: 0; height: 524pt; }
+  .close-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+  .card { position: absolute; left: var(--m-x); top: 50pt; width: 228pt; background: var(--white); padding: 16pt 16pt 16pt; z-index: 2; }
+  .card .h1 { font-size: 24pt; line-height: 25pt; margin-top: 8pt; }
+  .card p { font-size: var(--body-size); line-height: 13.5pt; margin-top: 12pt; }
+  .card p + p { margin-top: 8pt; }
+  .red-notch { position: absolute; left: 0; width: var(--x); height: var(--notch-h); background: var(--sonim-red); z-index: 3;
+    clip-path: polygon(0 0, 100% var(--notch-slope), 100% calc(100% - var(--notch-slope)), 0 100%); }
+  .band6 { position: absolute; left: 0; right: 0; top: 524pt; bottom: 0; background: var(--sonim-gray); padding: 26pt var(--m-x) 0; }
+  .band6-grid { display: grid; grid-template-columns: 1fr 300pt; column-gap: 24pt; align-items: start; }
+  .band6 .h2 { font-size: 15pt; line-height: 18pt; margin-top: 18pt; }
+  .band6 p { margin-top: 8pt; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 8pt; }
+  .trio figure { text-align: center; }
+  .trio img { height: 132pt; width: auto; display: block; margin: 0 auto; }
+  .trio figcaption { margin-top: 8pt; font-size: 9pt; line-height: 11pt; font-weight: 700; }
+  .trio figcaption span { display: block; font-weight: 400; color: var(--ink-lead); }
+  .page-note.on-band, .page-logo.on-band { z-index: 2; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 · Opening ================= -->
+<section class="page v3 frame-b notch-in-image">
+  <div class="photo hero1 bleed-top"><img src="assets/img/rr2/firefighter_radio.jpg" alt="Firefighter using a two-way radio in front of a fire truck" style="object-position: 50% 25%"></div>
+  <div class="img-notch" style="top: 32pt"></div>
+  <div class="notch-anchor" style="margin-top: 14pt;">
+    <div class="label">White paper · Radio replacement</div>
+    <h1 class="display" style="margin-top: 6pt;">Radio simplicity.<br><span class="em">Broadband capability.</span></h1>
+  </div>
+  <div class="grid" style="margin-top: 14pt;">
+    <div class="c1-7">
+      <p class="lead">Interoperability, price, application support and accessory support are four key reasons the Sonim XP Series of rugged devices is a strong replacement for, or addition to, your existing radio system when used for push-to-talk (PTT) over cellular (PTToC).</p>
+      <h2 class="h2" style="margin-top: 14pt;">The radio communication challenge</h2>
+      <p style="margin-top: 5pt;"><b>Push-to-talk still matters.</b> Land mobile radio (LMR) and walkie-talkies have long been a cornerstone of critical communications in public safety and transportation, as well as construction, hospitality, retail and more. In dangerous or high-pressure situations, dependable ease of use is a top priority.</p>
+    </div>
+    <div class="c8-12">
+      <div class="needs-box" style="margin-top: 4pt;">
+        <div class="h2">Today’s frontline teams need:</div>
+        <ul class="bars3">
+          <li>Instant push-to-talk <span>p. 5</span></li>
+          <li>Interoperability with LMR <span>p. 2</span></li>
+          <li>Coverage beyond radio range <span>p. 3</span></li>
+          <li>Lower radio costs <span>p. 3</span></li>
+          <li>Rugged devices for the job <span>p. 4</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p style="margin-top: 12pt;"><b>The job now runs on more than voice.</b> With advances in cellular communications and low-cost devices, moving beyond a simple verbal exchange can be just as important in emergency and business-critical situations.</p>
+  <p><b>One series, three form factors.</b> The Sonim XP Series includes the XP3plus 5G (flip), the XP5plus 5G (keypad handset) and the XP Pro (touchscreen smartphone).</p>
+  <div class="grow"></div>
+  <div style="padding-top: 12pt; border-top: .75pt solid var(--rule);">
+    <div class="small-h">The job requires more than voice.</div>
+    <div class="voice-row">
+      <div><span class="ico">{{icon:voice}}</span>Voice</div>
+      <div><span class="ico">{{icon:data-transfer}}</span>Messaging</div>
+      <div><span class="ico">{{icon:gps}}</span>Location</div>
+      <div><span class="ico">{{icon:visible-camera}}</span>Image sharing</div>
+      <div><span class="ico">{{icon:sos}}</span>SOS alerts</div>
+    </div>
+  </div>
+  <div class="page-note">© 2026. Sonim, a NEXA company. All rights reserved. / 01</div>
+  <div class="page-logo">{{LOGO}}</div>
+</section>
+
+<!-- ================= PAGE 2 · Interoperability ================= -->
+<section class="page v3 frame-b">
+  <div class="notch-anchor">
+    <div class="label">Interoperability</div>
+    <h1 class="h1" style="margin-top: 4pt;">Why organizations are moving <span class="em">beyond radio-only communications.</span></h1>
+  </div>
+  <p class="lead" style="margin-top: 12pt; max-width: 520pt;">The XP Series with PTToC can work alongside existing LMR systems, so organizations can modernize without an all-or-nothing transition away from radio.</p>
+  <div class="diagram" style="margin-top: 14pt;">
+    <div class="flow3">
+      <div class="node"><span class="ico">{{icon:tower}}</span><b>Traditional two-way radios</b><span>Teams operating on existing LMR infrastructure</span></div>
+      <div class="arrow"><svg viewBox="0 0 24 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5h22M5 1L1 5l4 4M19 1l4 4-4 4"/></svg></div>
+      <div class="node hub"><span class="ico">{{icon:wireless-hub}}</span><b>PTToC with LMR interoperability</b><span>Supported PTToC solutions</span></div>
+      <div class="arrow"><svg viewBox="0 0 24 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5h22M5 1L1 5l4 4M19 1l4 4-4 4"/></svg></div>
+      <div class="node"><span class="ico">{{icon:devices}}</span><b>Sonim XP Series devices</b><span>The benefits of broadband connectivity</span></div>
+    </div>
+  </div>
+  <div class="two-lists" style="margin-top: 14pt;">
+    <div><div class="small-h">Extend the radios you already have</div>
+      <ul class="bars3"><li>Talk with teams on traditional two-way radios</li><li>Add messaging, location services, image sharing and other data-enabled workflows</li><li>Introduce advanced communications where and when you need them</li></ul></div>
+    <div><div class="small-h">Share one operating picture</div>
+      <ul class="bars3"><li>With the XP5plus 5G handset, connect to Wi-Fi and Bluetooth devices such as body cameras and wireless headsets</li><li>Share captured information over PTToC in real time with broadband and LMR-connected users</li></ul></div>
+  </div>
+  <div class="grow"></div>
+  <div class="cmp">
+    <div class="hd">Traditional LMR</div><div></div><div class="hd">Sonim XP Series with PTToC</div>
+    <div class="c l">Simple verbal exchange</div><div class="ar"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6h9M6.5 2.5L10 6l-3.5 3.5"/></svg></div><div class="c r">Voice, messaging, location and image sharing</div>
+    <div class="c l">Radios, repeaters, towers and upkeep</div><div class="ar"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6h9M6.5 2.5L10 6l-3.5 3.5"/></svg></div><div class="c r">Push-to-talk over cellular networks</div>
+    <div class="c l">Coverage within radio boundaries</div><div class="ar"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6h9M6.5 2.5L10 6l-3.5 3.5"/></svg></div><div class="c r">Coverage beyond traditional radio boundaries</div>
+    <div class="c l">Rented or aging radios</div><div class="ar"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6h9M6.5 2.5L10 6l-3.5 3.5"/></svg></div><div class="c r">Rugged devices with a 3-year warranty</div>
+    <div class="c l">All-or-nothing transition</div><div class="ar"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6h9M6.5 2.5L10 6l-3.5 3.5"/></svg></div><div class="c r">Works alongside existing LMR</div>
+  </div>
+  <div class="grow"></div>
+  <div>
+    <div class="small-h">Where push-to-talk over cellular works</div>
+    <div class="uses">
+      <div><span class="ico">{{icon:rps-general}}</span><b>Public safety</b><p>Talk across agencies and with dispatch, on LMR and broadband.</p></div>
+      <div><span class="ico">{{icon:vehicle}}</span><b>Transportation</b><p>Coordinate drivers and fleets beyond repeater range.</p></div>
+      <div><span class="ico">{{icon:rugged}}</span><b>Construction</b><p>Crew-wide PTT on loud, dusty job sites.</p></div>
+      <div><span class="ico">{{icon:multiple-users}}</span><b>Hospitality</b><p>Instant team calls across large properties.</p></div>
+      <div><span class="ico">{{icon:devices}}</span><b>Retail</b><p>Store-floor PTT and messaging on one device.</p></div>
+    </div>
+  </div>
+  <div class="page-note">© 2026. Sonim, a NEXA company. All rights reserved. / 02</div>
+  <div class="page-logo">{{LOGO}}</div>
+</section>
+
+<!-- ================= PAGE 3 · Cost ================= -->
+<section class="page v3 frame-b notch-in-image">
+  <div class="photo hero3 bleed-top"><img src="assets/img/rr2/school_buses.jpg" alt="Yellow school buses parked in a row" style="object-position: 50% 62%"></div>
+  <div class="img-notch" style="top: 31pt"></div>
+  <div class="notch-anchor" style="margin-top: 20pt;">
+    <div class="label">Cost</div>
+    <h1 class="h1" style="margin-top: 4pt;">When LMR <span class="em">costs add up.</span></h1>
+  </div>
+  <p class="lead" style="margin-top: 12pt; max-width: 520pt;">Traditional LMR systems can require significant investment in radios, repeaters, towers and ongoing maintenance. As organizations grow, so do those costs, whether they are building infrastructure or paying to rent radios.</p>
+  <div class="rule-gap"></div>
+  <div class="cases3">
+    <article>
+      <div class="tag">Case study 01 · School district, Midwest</div>
+      <div class="n">$130,000+</div>
+      <div class="cap">Quoted for an LMR expansion the district avoided</div>
+      <h2 class="h2">Avoiding a $130,000+ LMR upgrade</h2>
+      <p>A Midwest school district was quoted more than <b>$130,000 to expand its existing LMR environment with just two repeaters and radios.</b></p>
+      <p>Rather than make another major investment in aging LMR infrastructure, the district deployed Sonim XP5plus 5G devices with PTToC and interoperability software. It saved <b>tens of thousands of dollars in upfront infrastructure costs</b> and gained:</p>
+      <ul class="bars3"><li>Encrypted, multi-channel communications</li><li>GPS location services</li><li>Cloud-based device management</li><li>Coverage beyond traditional radio boundaries</li></ul>
+    </article>
+    <article>
+      <div class="tag">Case study 02 · Energy and environmental services</div>
+      <div class="n">Nearly $2,600</div>
+      <div class="cap">Saved per deployed device, based on the customer’s own cost analysis*</div>
+      <h2 class="h2">Cutting nearly $2,600 per device from LMR rental costs</h2>
+      <p>For another organization, the challenge wasn’t upgrading LMR infrastructure. <b>It was the ongoing expense of renting LMR devices.</b></p>
+      <p>A global leader in energy and environmental technologies and services compared its existing LMR rental model against Sonim XP5plus 5G and XP Pro devices.</p>
+      <p>Its analysis showed <b>nearly $2,600 in savings per deployed communication device.</b> At fleet scale, the comparison demonstrated just how quickly the recurring cost of rented LMR devices can grow.</p>
+    </article>
+  </div>
+  <div class="page-note src">* Savings reflect the customer’s own analysis; results vary.</div>
+  <div class="page-note">© 2026. Sonim, a NEXA company. All rights reserved. / 03</div>
+  <div class="page-logo">{{LOGO}}</div>
+</section>
+
+<!-- ================= PAGE 4 · Ultra-rugged + public safety networks ================= -->
+<section class="page v3 frame-b">
+  <div class="notch-anchor">
+    <div class="label">Ultra-rugged capabilities</div>
+    <h1 class="h1" style="margin-top: 4pt;">Clean away <span class="em">without worry.</span></h1>
+  </div>
+  <div class="rug-grid" style="margin-top: 14pt;">
+    <div>
+      <p>Like all Sonim devices, the XP5plus 5G is tested with industry-leading Rugged Performance Standards in mind and is military rated for its durability. All of Sonim’s ultra-rugged devices can be aggressively cleaned and disinfected:</p>
+      <ul class="bars3" style="margin: 8pt 0;"><li>Fully submerged</li><li>Cleaned with simple soap and water</li><li>Disinfected with heavy-duty products, such as bleach and isopropyl alcohol</li></ul>
+      <p>Many consumer devices come with advice to clean them “gently”, or to avoid aerosol sprays, antibacterial products and bleaches or risk voiding the warranty. <b>This is not necessary with a Sonim device.</b></p>
+      <p>For more on Rugged Performance Standards and the total cost of ownership of rugged vs. standard consumer devices, download the <a class="link">Ultimate Guide to Understanding Ultra-Rugged</a>.</p>
+    </div>
+    <div class="tile xp5"><div class="pic"><img src="assets/img/rr2/xp5plus_5g.png" alt="Sonim XP5plus 5G"></div><div class="cap">XP5plus 5G</div></div>
+  </div>
+  <div class="grow"></div>
+  <div class="band">
+    <div class="feats">
+      <div><span class="ico">{{icon:rps-general}}</span><span><b>Military rated</b>Tested with industry-leading Rugged Performance Standards in mind.</span></div>
+      <div><span class="ico">{{icon:spray}}</span><span><b>Aggressively cleaned</b>From simple soap and water to bleach and isopropyl alcohol.</span></div>
+      <div><span class="ico">{{icon:warranty-3yr}}</span><span><b>3-year robust warranty</b>Clean without worry that you’ll ruin your device or lose your warranty.</span></div>
+    </div>
+  </div>
+  <div class="grow"></div>
+  <div>
+    <div class="label">Public safety network interoperability</div>
+    <div class="ps-h">Stay connected across devices, networks and agencies <span class="em">with the Sonim XP Pro.</span></div>
+    <div class="ps-grid">
+      <div class="tile xppro"><div class="pic"><img src="assets/img/rr2/xp_pro.png" alt="Sonim XP Pro"></div><div class="cap">XP Pro</div></div>
+      <div>
+        <p>Modern interoperability solutions help bring LMR and broadband push-to-talk together. They can connect broadband PTT users with a wide range of LMR systems, so existing radio infrastructure and broadband devices work together. Beyond voice, they add:</p>
+        <ul class="bars3 cols"><li>Secure messaging</li><li>Mutual aid coordination</li><li>Location services</li><li>Dispatch tools</li></ul>
+        <div class="carriers"><div>AT&amp;T FirstNet</div><div>Verizon Frontline</div><div>T-Mobile T-Priority</div></div>
+        <div class="fine" data-name="Note">Availability and features vary by carrier and PTT application.</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-note">© 2026. Sonim, a NEXA company. All rights reserved. / 04</div>
+  <div class="page-logo">{{LOGO}}</div>
+</section>
+
+<!-- ================= PAGE 5 · Application and accessory support ================= -->
+<section class="page v3 frame-b">
+  <div class="notch-anchor">
+    <div class="label">Application and accessory support</div>
+    <h1 class="h1" style="margin-top: 4pt;">The push-to-talk <span class="em">ecosystem.</span></h1>
+  </div>
+  <p class="lead" style="margin-top: 12pt; max-width: 470pt;">Sonim’s partner applications and top-of-the-line accessories work together with its PTT-enabled devices to make PTToC easy and productive.</p>
+  <div class="rule-gap sm"></div>
+  <div class="sec-row"><div class="h2">PTT applications</div><div class="more">Full list: <a class="link">sonimtech.com/partners/applications</a></div></div>
+  <div class="apps3">
+    <div><span class="itile"><span class="ico">{{icon:lock}}</span></span><span><b>ESChat</b><p>Encrypted push-to-talk, secure group messaging and location mapping, with a radio-over-IP link to dispatch and LMR.</p></span></div>
+    <div><span class="itile"><span class="ico">{{icon:multiple-users}}</span></span><span><b>Zello</b><p>A leading push-to-talk solution for mobile workforces, with instant voice, text, photo sharing, location and emergency alerts.</p></span></div>
+    <div><span class="itile"><span class="ico">{{icon:software}}</span></span><span><b>TASSTA</b><p>3GPP-standard mission-critical push-to-talk (MCPTT), Push to Video and Lone Worker Protection in the T.Flex app.</p></span></div>
+    <div><span class="itile"><span class="ico">{{icon:video}}</span></span><span><b>Visual Labs</b><p>Now part of Versaterm. Body camera software for the XP Pro that uses its built-in camera and programmable keys.</p></span></div>
+    <div><span class="itile"><span class="ico">{{icon:gps}}</span></span><span><b>FLORIAN®</b><p>By 3AM Innovations. Real-time personnel location with 3D mapping, including elevation, on the XP Pro and XP5plus 5G.</p></span></div>
+    <div><span class="itile"><span class="ico">{{icon:support}}</span></span><span><b>Kodiak</b><p>Instant PTT that interoperates with two-way radio and supports third-party apps and a wide scope of accessories.</p></span></div>
+  </div>
+  <div class="sos-band" style="margin-top: 16pt;">
+    <span class="ico">{{icon:sos}}</span>
+    <div><b>SonimSOS</b><span class="pill">Built in, at no cost</span><p>With the press of a button, SonimSOS sends instant messages and location data to emergency contacts. Available on the XP3plus 5G, XP5plus 5G and XP Pro.</p></div>
+  </div>
+  <div class="grow"></div>
+  <div class="sec-row"><div class="h2">Accessories</div><div class="more">Shop all: <a class="link">store.sonimtech.com</a></div></div>
+  <div class="acc3">
+    <div><span class="itile"><img src="assets/img/rr2/acc_rsm.png" alt="Remote speaker microphone"></span><span><b>Stone Mountain</b><p>Epic Series remote speaker microphones (RSMs) with ProClear™ signal processing, for clear audio in loud environments on the XP Pro and XP5plus 5G.</p></span></div>
+    <div><span class="itile"><span class="ico">{{icon:vehicle}}</span></span><span><b>RAM® Mounts</b><p>An RSM with a powered, locking dock and adjustable mount keeps the device secure, accessible and charged in vehicles.</p></span></div>
+    <div><span class="itile"><span class="ico">{{icon:custom-side-button}}</span></span><span><b>AdvanceTec</b><p>AdvanceProComm® hands-free car kit and AdvanceCommunicator™ desktop base station extend PTT to vehicles and desks.</p></span></div>
+    <div><span class="itile"><img src="assets/img/rr2/acc_earpiece.png" alt="Wired PTT headset"></span><span><b>Klein Electronics</b><p>Wired headsets and RSMs with large, tactile PTT controls for gloved hands, plus noise-reduction microphones and amplified audio options.</p></span></div>
+  </div>
+  <div class="page-note">© 2026. Sonim, a NEXA company. All rights reserved. / 05</div>
+  <div class="page-logo">{{LOGO}}</div>
+</section>
+
+<!-- ================= PAGE 6 · Why the Sonim XP Series? ================= -->
+<section class="page frame-b">
+  <div class="close-photo"><img src="assets/img/rr2/worker_roof.jpg" alt="Worker in a safety harness on a metal roof"></div>
+  <div class="red-notch" style="top: 64pt"></div>
+  <div class="card">
+    <div class="label">Why the Sonim XP Series?</div>
+    <h1 class="h1">Maintaining the simplicity <span class="em">of push-to-talk communications.</span></h1>
+    <p>The Sonim XP Series gives organizations flexible options to replace or supplement traditional radio systems.</p>
+    <p>From the familiar form factors of the XP3plus 5G and XP5plus 5G to the robust XP Pro smartphone, it combines rugged, purpose-built devices with modern broadband communications that support everything from legacy LMR systems to advanced enterprise workflows.</p>
+  </div>
+  <div class="band6">
+    <div class="band6-grid">
+      <div>
+        <h2 class="h2">Talk to a Sonim representative or your network provider.</h2>
+        <p>Learn how XP Series devices can support your communications strategy as a replacement for, or complement to, existing radio systems.</p>
+      </div>
+      <div class="trio">
+        <figure><img src="assets/img/rr2/xp3plus_5g.png" alt="Sonim XP3plus 5G"><figcaption>XP3plus 5G<span>Flip</span></figcaption></figure>
+        <figure><img src="assets/img/rr2/xp5plus_5g.png" alt="Sonim XP5plus 5G"><figcaption>XP5plus 5G<span>Keypad handset</span></figcaption></figure>
+        <figure><img src="assets/img/rr2/xp_pro.png" alt="Sonim XP Pro"><figcaption>XP Pro<span>Touchscreen smartphone</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="page-note on-band">© 2026. Sonim, a NEXA company. All rights reserved. / 06</div>
+  <div class="page-logo on-band">{{LOGO}}</div>
+</section>
+</body>
+</html>

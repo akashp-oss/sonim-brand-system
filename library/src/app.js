@@ -120,6 +120,20 @@
 
   function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),2600); }
 
+  /* ---------- versioned document sets: version dropdown, cover only / all pages ---------- */
+  $$('.docset').forEach(ds=>{
+    const sel=$('select',ds), btn=$('.docset-toggle',ds), cnt=$('.docset-count',ds), frames=$$('.frame',ds);
+    const nver=new Set(frames.map(f=>f.dataset.ver)).size;
+    function upd(){ const v=sel?sel.value:frames[0].dataset.ver, open=ds.classList.contains('open'); let n=0;
+      frames.forEach(f=>{ const cur=f.dataset.ver===v; if(cur) n++; f.classList.toggle('cur',cur); f.classList.toggle('vis',cur&&(open||f.dataset.page==='1')); });
+      cnt.textContent=n+' pages · '+nver+(nver>1?' versions':' version');
+      btn.textContent=open?'Show cover only':'Show all '+n+' pages'; if(typeof layout==='function') layout(); }
+    if(sel) sel.addEventListener('change',upd);
+    btn.addEventListener('click',()=>{ ds.classList.toggle('open'); upd(); });
+    frames.forEach(f=>f.addEventListener('click',e=>{ if(ds.classList.contains('open')||editing||e.target.closest('.frame-tools')) return; ds.classList.add('open'); upd(); }));
+    upd();
+  });
+
   /* ---------- search + device filter (top of the canvas); "/" focuses search, Esc clears it ---------- */
   (function(){ const q=$('#q'); if(!q) return; let dev='';
     function apply(){
@@ -129,7 +143,7 @@
       $$('.lib-section').forEach(sec=>{ const k=$$('.frame:not(.filtered)',sec).length; sec.classList.toggle('filtered',!k);
         const a=$(`.nav-item[data-sec="${sec.id.slice(4)}"]`); if(a){ a.classList.toggle('filtered',!k); $('em',a).textContent=k; } });
       $('#found').textContent = (words.length||dev) ? `${n} of ${total} templates` : `${total} templates`;
-      document.body.classList.toggle('no-results', !n); layout(); }
+      document.body.classList.toggle('no-results', !n); document.body.classList.toggle('searching', !!(words.length||dev)); layout(); }
     q.addEventListener('input',apply);
     q.addEventListener('keydown',e=>{ if(e.key==='Escape'){ q.value=''; apply(); q.blur(); } });
     $$('.dchip').forEach(b=>b.onclick=()=>{ dev=b.dataset.dev; $$('.dchip').forEach(x=>x.classList.toggle('on',x===b)); apply(); });

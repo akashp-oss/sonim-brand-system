@@ -15,11 +15,11 @@ F = []
 # EMS white paper: the client's 4-page layout, rendered from the white paper source itself
 # (whitepaper/src/Sonim_EMS_Whitepaper.html), so the library, the PDF and the editor are the same pages
 import templates_wpdoc as TW
-F.extend(TW.EMS)
+F.extend(TW.VERSIONED['ems'])
 # Radio replacement white paper (5 pages, client-approved V7 layout: no red closing band, full-bleed photo close)
-F.extend(TW.RR2)   # the radio replacement white paper (V2 replaced V1 on 7 Dec 2026)
+F.extend(TW.VERSIONED['radio'])   # all versions; the library shows them as one set with a version dropdown
 # Long-form case study template (repeatable Challenge / Solution / Why Sonim / Results blocks, paginated)
-F.extend(TW.CS)
+F.extend(TW.VERSIONED['marathon'])
 
 # ---------------------------------------------------------------- PRESENTATION 1920x1080
 X, M = 24, 120
@@ -338,7 +338,7 @@ SECTION_META.extend(TA.SECTION_META_EXTRA)
 # healthcare white paper (client Word content: hospital "red phone" replacement)
 # (the coded Inova paper, templates_healthcare.py, is replaced by the approved final V3: TW.INOVA)
 _last_wp = max(i for i, (s, _) in enumerate(F) if s == 'wp')
-F[_last_wp + 1:_last_wp + 1] = TW.INOVA
+F[_last_wp + 1:_last_wp + 1] = TW.VERSIONED['inova']
 
 # XP Pro Thermal blog covers (client feedback round: varied layouts, use-case photos, feature icons)
 import templates_blog as TB
