@@ -1,13 +1,17 @@
 # Sonim · Join text lines (Illustrator script)
 
-When you open a PDF from the brand library in Illustrator, every line of text arrives as its own text object. This script joins the lines of each paragraph into one area-text box that rewraps when you edit it.
+Text from the brand library can reach Illustrator in two ways, and neither one rewraps when you edit it:
+
+- **Opening a library PDF:** every line arrives as its own text object. That's how a browser-made PDF stores text, on Mac and Windows alike.
+- **Pasting "Copy SVG":** one text object per paragraph, but with a hard line break at the end of every line.
 
 ## What it does
 
-- **Paragraphs:** lines that share a size, start at the same x (or share a centre or right edge) and follow at the same line spacing become one box. It sits where the paragraph was and keeps its line spacing.
-- **Formatting:** bold and red words are copied character by character.
-- **Bold titles:** a bold title line with text under it (feature lists, callouts) becomes two paragraphs in one box.
-- **Fonts:** browser-made PDFs embed Akzidenz as unnamed "Type 3" fonts. The script maps them back to the installed **Akzidenz-Grotesk Pro** Regular and Bold. One-line text such as labels and footers keeps its position but gets the brand font too.
+- **Separate lines** (PDF): the lines of each paragraph become one area-text box. A paragraph is lines that share a size, start at the same edge (or share a centre or right edge), and follow at the same line spacing. The box sits where the paragraph was and keeps its line spacing. Bold and red words are copied character by character.
+- **Pasted SVG text:** multi-line text becomes area text, and the line breaks inside a paragraph turn back into spaces.
+- **Bold titles:** a bold title line with text under it (feature lists, callouts) stays its own paragraph in the same box.
+- **Fonts:** browser-made PDFs embed Akzidenz as unnamed "Type 3" fonts. The script maps them back to the installed **Akzidenz-Grotesk Pro** Regular and Bold.
+- **Problems:** if something can't be changed, it's left as it was and counted in the final message. The script doesn't stop.
 
 ## Use
 

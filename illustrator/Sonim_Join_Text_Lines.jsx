@@ -1,18 +1,21 @@
 /*  Sonim · Join text lines (Adobe Illustrator script)
 
-    A PDF opened in Illustrator brings every line of text in as its own text object, so paragraphs can't be edited
-    or rewrapped. This script joins the lines of each paragraph into one area-text box that wraps like the original:
-      - same font, size, colour, bold and red runs (copied character by character from the lines);
-      - the box sits where the paragraph was, as wide as its longest line, with the original line spacing;
-      - left, centred and right-aligned paragraphs are recognised;
-      - single lines (labels, headings that fit on one line, footers) stay as they are.
+    Text from the brand library can reach Illustrator in two ways, and neither rewraps when you edit it:
+      - opening a library PDF: every line is its own text object (that is how a browser-made PDF stores text);
+      - pasting "Copy SVG": one text object per paragraph, but with a hard line break at the end of every line.
+    This script fixes both:
+      - separate lines of a paragraph are joined into one area-text box, where the paragraph was, as wide as its longest
+        line, with the original line spacing and every character's font, size and colour (bold and red runs kept);
+      - multi-line pasted text becomes area text, and the breaks inside a paragraph become spaces again;
+      - a bold title line over regular text stays its own paragraph in the same box;
+      - single lines (labels, one-line headings, footers) stay as they are;
+      - the PDF's unnamed "Type 3" fonts are mapped back to Akzidenz-Grotesk Pro Regular and Bold when it is installed.
 
-    Use:  open the PDF in Illustrator, then File › Scripts › Other Script… and pick this file.
-          With nothing selected it works on the whole document; select some text first to limit it to that.
-          Save a copy first: Illustrator records each change as its own undo step.
+    Use:  File › Scripts › Other Script… and pick this file. With nothing selected it works on the whole document;
+          select some text first to limit it. Save a copy first: Illustrator records each change as its own undo step.
 
-    How lines are grouped into a paragraph: they share a font size, start at the same x (or share a centre or a
-    right edge), and follow each other at the same line spacing. A bigger gap means a new paragraph. */
+    Grouping rule for separate lines: same font size, same left edge (or the same centre or right edge), and the same
+    line spacing from one line to the next. A bigger gap starts a new paragraph. */
 
 #target illustrator
 
@@ -128,85 +131,141 @@ function sonimRun() {
         return isBold(font) ? BOLD : REG;
     }
 
-    // describe each one-line point-text frame
-    var lines = [], skipped = 0;
+    function dominantSize(f) {
+        var size = 0, counts = {}, best = 0, k2, sz;
+        for (k2 = 0; k2 < f.characters.length; k2++) {          // ignores superscripts
+            sz = Math.round(f.characters[k2].characterAttributes.size * 100) / 100;
+            counts[sz] = (counts[sz] || 0) + 1; if (counts[sz] > best) { best = counts[sz]; size = sz; }
+        }
+        return size;
+    }
+    function lineIsBold(chars) {
+        var any = false;
+        for (var q = 0; q < chars.length; q++) {
+            if (!/\S/.test(chars[q].contents)) continue;
+            any = true;
+            if (!isBold(chars[q].characterAttributes.textFont)) return false;
+        }
+        return any;
+    }
+
+    // 1) one text object per line (a PDF opened in Illustrator): describe each line
+    // 2) one object holding several lines with hard breaks (an SVG pasted into Illustrator): handled in step 2 below
+    var lines = [], multi = [], skipped = 0;
     for (i = 0; i < frames.length; i++) {
         var f = frames[i];
-        if (f.kind !== TextType.POINTTEXT || f.locked || f.hidden || f.lines.length > 1 || !f.contents.replace(/\s/g, '')) { skipped++; continue; }
-        if (f.parent.typename === 'GroupItem' && f.parent.clipped === false) { /* fine */ }
-        var gb = f.geometricBounds;                       // [left, top, right, bottom], y up
-        var ab = doc.artboards.getActiveArtboardIndex();
-        var size = 0, counts = {}, best = 0;
-        for (k = 0; k < f.characters.length; k++) {      // dominant size (ignores superscripts)
-            var s = Math.round(f.characters[k].characterAttributes.size * 100) / 100;
-            counts[s] = (counts[s] || 0) + 1; if (counts[s] > best) { best = counts[s]; size = s; }
-        }
-        var allBold = true;
-        for (k = 0; k < f.characters.length; k++) {
-            if (!/\S/.test(f.characters[k].contents)) continue;
-            if (!isBold(f.characters[k].characterAttributes.textFont)) { allBold = false; break; }
-        }
-        lines.push({ left: gb[0], right: gb[2], base: -f.anchor[1], size: size, text: f.contents, bold: allBold, id: i, frame: f, top: gb[1] });
+        try {
+            if (f.kind !== TextType.POINTTEXT || f.locked || f.hidden || !f.contents.replace(/\s/g, '')) { skipped++; continue; }
+            if (f.lines.length > 1) { multi.push(f); continue; }
+            var gb = f.geometricBounds;                       // [left, top, right, bottom], y up
+            var chars = [];
+            for (k = 0; k < f.characters.length; k++) chars.push(f.characters[k]);
+            lines.push({ left: gb[0], right: gb[2], base: -f.anchor[1], size: dominantSize(f), text: f.contents,
+                         bold: lineIsBold(chars), id: i, frame: f, top: gb[1], removed: false });
+        } catch (e) { skipped++; }
     }
-    var paras = sonimGroupLines(lines), joined = 0;
 
+    // step 1: join the lines of each paragraph into one area-text box
+    var paras = sonimGroupLines(lines), joined = 0, failed = 0;
     for (var p = 0; p < paras.length; p++) {
         var P = paras[p];
         if (P.lines.length < 2) continue;
-        var first = P.lines[0].frame, minL = 1e9, maxR = -1e9;
-        for (k = 0; k < P.lines.length; k++) { minL = Math.min(minL, P.lines[k].left); maxR = Math.max(maxR, P.lines[k].right); }
-        var width = (maxR - minL) * 1.02 + 3;
-        var left = P.align === 'center' ? (minL + maxR) / 2 - width / 2 : P.align === 'right' ? maxR - width : minL;
-        var top = P.lines[0].top;
-        var height = P.lead * (P.lines.length + 1) + P.size;
-
-        var holder = first.parent;
-        var rect = holder.pathItems.rectangle(top, left, width, height);
-        var tf = holder.textFrames.areaText(rect);
-        tf.move(first, ElementPlacement.PLACEBEFORE);
-
-        // copy the characters with their formatting, line by line
-        var text = '';
-        var seps = [''];
-        for (k = 1; k < P.lines.length; k++) seps.push(sonimSep(P.lines[k - 1], P.lines[k]));
-        for (k = 0; k < P.lines.length; k++) text = k ? sonimJoin(text, P.lines[k].text, seps[k]) : P.lines[k].text.replace(/\s+$/, '');
-        tf.contents = text;
-        // start from the first line's style everywhere (so the joining spaces match), then copy each character
+        var tf = null;
         try {
-            var a0 = first.characters[0].characterAttributes, all = tf.textRange.characterAttributes;
-            all.textFont = brandFont(a0.textFont); all.size = P.size; all.fillColor = a0.fillColor; all.tracking = a0.tracking;
-        } catch (e) {}
-        var pos = 0;
-        for (k = 0; k < P.lines.length; k++) {
-            var src = P.lines[k].frame, s0 = src.contents.replace(/\s+$/, '').replace(/^\s+/, '');
-            var lead = src.contents.length - src.contents.replace(/^\s+/, '').length;
-            if (k) pos += seps[k].length;
-            for (var c = 0; c < s0.length && pos + c < tf.characters.length; c++) {
-                var a = src.characters[lead + c].characterAttributes, b = tf.characters[pos + c].characterAttributes;
-                try { b.textFont = brandFont(a.textFont); b.size = a.size; b.fillColor = a.fillColor; b.tracking = a.tracking; b.baselineShift = a.baselineShift; b.horizontalScale = a.horizontalScale; } catch (e) {}
+            var first = P.lines[0].frame, minL = 1e9, maxR = -1e9;
+            for (k = 0; k < P.lines.length; k++) { minL = Math.min(minL, P.lines[k].left); maxR = Math.max(maxR, P.lines[k].right); }
+            var width = (maxR - minL) * 1.02 + 3;
+            var left = P.align === 'center' ? (minL + maxR) / 2 - width / 2 : P.align === 'right' ? maxR - width : minL;
+            var top = P.lines[0].top;
+            var height = P.lead * (P.lines.length + 1) + P.size;
+
+            var holder = first.parent;
+            var rect = holder.pathItems.rectangle(top, left, width, height);
+            tf = holder.textFrames.areaText(rect);
+            tf.move(first, ElementPlacement.PLACEBEFORE);
+
+            var text = '', seps = [''];
+            for (k = 1; k < P.lines.length; k++) seps.push(sonimSep(P.lines[k - 1], P.lines[k]));
+            for (k = 0; k < P.lines.length; k++) text = k ? sonimJoin(text, P.lines[k].text, seps[k]) : P.lines[k].text.replace(/\s+$/, '');
+            tf.contents = text;
+            // the first line's style everywhere (so the joining spaces match), then each character's own style
+            try {
+                var a0 = first.characters[0].characterAttributes, all = tf.textRange.characterAttributes;
+                all.textFont = brandFont(a0.textFont); all.size = P.size; all.fillColor = a0.fillColor; all.tracking = a0.tracking;
+            } catch (e) {}
+            var pos = 0;
+            for (k = 0; k < P.lines.length; k++) {
+                var src = P.lines[k].frame, s0 = src.contents.replace(/\s+$/, '').replace(/^\s+/, '');
+                var lead = src.contents.length - src.contents.replace(/^\s+/, '').length;
+                if (k) pos += seps[k].length;
+                for (var c = 0; c < s0.length && pos + c < tf.characters.length; c++) {
+                    try {
+                        var a = src.characters[lead + c].characterAttributes, b = tf.characters[pos + c].characterAttributes;
+                        b.textFont = brandFont(a.textFont); b.size = a.size; b.fillColor = a.fillColor; b.tracking = a.tracking;
+                        b.baselineShift = a.baselineShift; b.horizontalScale = a.horizontalScale;
+                    } catch (e) {}
+                }
+                pos += s0.length;
             }
-            pos += s0.length;
-        }
-        // the space characters between lines take the style of the character before them
-        var paraAttr = tf.textRange.paragraphAttributes;
-        try {
-            paraAttr.justification = P.align === 'center' ? Justification.CENTER : P.align === 'right' ? Justification.RIGHT : Justification.LEFT;
-            paraAttr.hyphenation = false;
-        } catch (e) {}
-        try { tf.textRange.characterAttributes.autoLeading = false; tf.textRange.characterAttributes.leading = P.lead; } catch (e) {}
-        tf.name = text.substring(0, 40);
+            try {
+                var paraAttr = tf.textRange.paragraphAttributes;
+                paraAttr.justification = P.align === 'center' ? Justification.CENTER : P.align === 'right' ? Justification.RIGHT : Justification.LEFT;
+                paraAttr.hyphenation = false;
+            } catch (e) {}
+            try { tf.textRange.characterAttributes.autoLeading = false; tf.textRange.characterAttributes.leading = P.lead; } catch (e) {}
+            try { tf.name = text.substring(0, 40); } catch (e) {}
 
-        for (k = 0; k < P.lines.length; k++) P.lines[k].frame.remove();
-        joined++;
+            // the new box is in place: now remove the old lines, and remember they are gone
+            for (k = 0; k < P.lines.length; k++) { P.lines[k].frame.remove(); P.lines[k].removed = true; }
+            joined++;
+        } catch (e) {
+            failed++;
+            try { if (tf) tf.remove(); } catch (e2) {}   // leave this paragraph's original lines untouched
+        }
     }
-    // one-line text that stayed as it was: give it the brand font too
-    var fixed = 0;
+
+    // step 2: text that came in as one object with a hard break at the end of every line (pasted SVG):
+    // make it area text and turn the breaks inside a paragraph back into spaces, so it rewraps when edited
+    var reflowed = 0;
+    for (i = 0; i < multi.length; i++) {
+        var m = multi[i];
+        try {
+            var area = m.convertPointObjectToAreaObject ? m.convertPointObjectToAreaObject() : null;
+            if (!area) { failed++; continue; }
+            try { area.textPath.width = area.textPath.width * 1.02 + 3; } catch (e) {}
+            // line breaks, last to first: keep one after a bold title line, drop one after a hyphen, else a space
+            var cs = area.characters, starts = [0], breaks = [], n;
+            for (n = 0; n < cs.length; n++) if (/[\r\n\u0003]/.test(cs[n].contents)) { breaks.push(n); starts.push(n + 1); }
+            for (n = breaks.length - 1; n >= 0; n--) {
+                var bi = breaks[n], prevChars = [], nextChars = [], q;
+                for (q = starts[n]; q < bi; q++) prevChars.push(cs[q]);
+                var stop = n + 1 < breaks.length ? breaks[n + 1] : cs.length;
+                for (q = bi + 1; q < stop; q++) nextChars.push(cs[q]);
+                var prevText = '';
+                for (q = 0; q < prevChars.length; q++) prevText += prevChars[q].contents;
+                var sep = sonimSep({ text: prevText, bold: lineIsBold(prevChars) }, { bold: lineIsBold(nextChars) });
+                if (sep === '\r') continue;
+                if (sep === '') cs[bi].remove(); else cs[bi].contents = ' ';
+            }
+            for (n = 0; n < area.characters.length; n++) { var ca2 = area.characters[n].characterAttributes; ca2.textFont = brandFont(ca2.textFont); }
+            reflowed++;
+        } catch (e) { failed++; }
+    }
+
+    // one-line text that stayed as it was (labels, footers): give it the brand font too.
+    // Lines joined in step 1 were deleted: never touch those again (Illustrator: "Object is invalid").
     if (REG && BOLD) for (i = 0; i < lines.length; i++) {
-        var ln = lines[i].frame; try { if (!ln.parent) continue; } catch (e) { continue; }
-        try { for (k = 0; k < ln.characters.length; k++) { var ca = ln.characters[k].characterAttributes; ca.textFont = brandFont(ca.textFont); } fixed++; } catch (e) {}
+        if (lines[i].removed) continue;
+        try {
+            var ln = lines[i].frame;
+            for (k = 0; k < ln.characters.length; k++) { var ca = ln.characters[k].characterAttributes; ca.textFont = brandFont(ca.textFont); }
+        } catch (e) {}
     }
-    alert('Joined ' + joined + ' paragraph' + (joined === 1 ? '' : 's') + ' into single text boxes.\nOne-line text was left as it is.'
-        + (REG && BOLD ? '\nText is set in Akzidenz-Grotesk Pro (Regular and Bold).' : '\nAkzidenz-Grotesk Pro is not installed, so the fonts from the PDF were kept.'));
+    alert('Joined ' + joined + ' paragraph' + (joined === 1 ? '' : 's') + ' from separate lines'
+        + (reflowed ? ', and made ' + reflowed + ' pasted text block' + (reflowed === 1 ? '' : 's') + ' rewrap' : '') + '.'
+        + '\nOne-line text was left as it is.'
+        + (failed ? '\n' + failed + ' item' + (failed === 1 ? '' : 's') + ' could not be changed and were left as they were.' : '')
+        + (REG && BOLD ? '\nText is set in Akzidenz-Grotesk Pro (Regular and Bold).' : '\nAkzidenz-Grotesk Pro is not installed, so the original fonts were kept.'));
 }
 
 if (typeof app !== 'undefined' && app.name && /Illustrator/.test(app.name)) sonimRun();

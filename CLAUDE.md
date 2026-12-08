@@ -33,7 +33,11 @@ Measured rules: **`docs/whitepaper-design-rules.md`** (page frame, type scale, c
   Library exports (hover tools on every template):
   - **Copy for Figma** (`library/src/figma_export.js` + the plugin in `figma-plugin/`): one text layer per paragraph, auto layout, separate photos. Figma's own SVG paste splits text per line and drops bold, so plain **Copy SVG** is only the quick flat option.
   - **Word** (white papers and case studies; `library/src/word_export.js`): the whole paper's text, headings and photos as an editable .docx. It carries the content, not the layout.
-  - **Illustrator** (`illustrator/Sonim_Join_Text_Lines.jsx`, top-bar download): open a library PDF in Illustrator and run the script. It joins each paragraph's lines (a browser PDF stores one text object per line) into one area-text box, and maps the PDF's unnamed Type 3 fonts back to Akzidenz-Grotesk Pro Regular and Bold.
+  - **Illustrator** (`illustrator/Sonim_Join_Text_Lines.jsx`, top-bar download). Open a library PDF, or paste Copy SVG, then run the script:
+    - it joins each paragraph's separate lines into one area-text box (a browser PDF stores one text object per line);
+    - it turns pasted multi-line text into area text, removing the hard line breaks inside paragraphs;
+    - it maps the PDF's unnamed Type 3 fonts back to Akzidenz-Grotesk Pro Regular and Bold.
+    - **Never touch a text frame after `remove()`:** Illustrator throws error 45, "Object is invalid", even inside try/catch.
 - **Content from a source (blog, docx, brief): use its words.** Shorten by cutting, never by rewriting. Don't add facts, comparison tables, stats or use cases the source doesn't have, even if an older template had them. Older templates are layout inspiration only. Headings are the source's headings, or phrases lifted from the section they open.
 - **Library organization:** sections by format (Social posts, Carousels, Landscape posts, Stories…), not by product. There is a search box and a device filter (XP3plus 5G, XP5plus 5G, XP Pro, XP Pro Thermal, MegaConnect).
 - **Brand basics:**
