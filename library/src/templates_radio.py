@@ -19,7 +19,7 @@ def post(aid, name, bg, inner, use):
 # The client finished the carousel, listicle, tagline card, stat card and myth vs. fact carousel in Figma
 # (NEXA file, section "Social media", node 3854:3). Those are the approved versions, rebuilt here layer for layer
 # (live text, auto layout stacks, separate photo and vector layers) by templates_figma.poster().
-# Masters: reference/figma-final/radio-linkedin/. Note: the Figma file sets them in Inter, not Akzidenz.
+# Masters: reference/figma-final/radio-linkedin/. The Figma file set them in Inter; the library renders them in Akzidenz (brand fonts only).
 from templates_figma import poster
 FIGMA = [('rr-car-1', 'Radio carousel · 1 Cover'), ('rr-car-2', 'Radio carousel · 2 The quote'), ('rr-car-3', 'Radio carousel · 3 The switch'),
          ('rr-car-4', 'Radio carousel · 4 What they gained'), ('rr-car-5', 'Radio carousel · 5 The result'), ('rr-car-6', 'Radio carousel · 6 End slide'),

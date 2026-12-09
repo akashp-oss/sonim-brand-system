@@ -8,15 +8,21 @@ import json, re
 #   * photos and product shots are separate image layers (img/fg_<node>.*), cropped to the post
 #   * notches, icons, swipe cue and the Verizon logo are the Figma vectors (figma/svg/); the Sonim logo is the library lockup
 # Reference masters (the Figma renders): reference/figma-final/<section>/.
-# The Figma file sets these posts in Inter, Arial, Roboto and Alumni Sans as well as Akzidenz; kept as designed.
+# The Figma file also uses Inter, Arial, Roboto and Alumni Sans; brand rule is Akzidenz-Grotesk Pro only, so every
+# family maps to Akzidenz (Regular 400, Bold/Extra Bold 700).
 FG = ROOT / 'library/src/figma'
 LAYERS = {**json.load(open(FG / 'layers_radio.json')), **json.load(open(FG / 'layers_xp.json'))}
 ASSETS = json.load(open(FG / 'assets.json'))
 STACKS = json.load(open(FG / 'stacks.json')) if (FG / 'stacks.json').exists() else {}
 
-FAMILY = {'Akzidenz-Grotesk Pro': "'Akzidenz-Grotesk Pro',sans-serif", 'Inter': 'Inter,sans-serif', 'Roboto': 'Roboto,sans-serif',
-          'Alumni Sans': "'Alumni Sans',sans-serif", 'Arial': "Arial,'Liberation Sans',Helvetica,sans-serif"}
-WEIGHT = {'Regular': 400, 'Bold': 700, 'Extra Bold': 800, 'ExtraBold': 800}
+FAMILY = {k: "'Akzidenz-Grotesk Pro',sans-serif" for k in ('Akzidenz-Grotesk Pro', 'Inter', 'Roboto', 'Alumni Sans', 'Arial')}
+WEIGHT = {'Regular': 400, 'Bold': 700, 'Extra Bold': 700, 'ExtraBold': 700}
+# Akzidenz is wider than the narrower families the Figma file used; scale those segments so the
+# Figma line breaks hold (ratios measured: Roboto ~0.9, Alumni Sans digits ~0.6, letters ~1.0).
+def _fit(txt, fam):
+    if fam == 'Roboto': return 0.9
+    if fam == 'Alumni Sans': return 0.6 if txt.strip().replace('G', '').isdigit() else 0.96
+    return 1.0
 
 def _lh(v, fs):
     if v == 'a': return 'normal'
@@ -27,6 +33,7 @@ def _ls(v):
     return f'{v}px' if v else None
 def _seg_style(sg, auto_lh=None):
     txt, fam, sty, fs, lh, ls, col = sg[:7]
+    fs = fs * _fit(txt, fam)
     return {'font-family': FAMILY[fam], 'font-weight': str(WEIGHT[sty]), 'font-size': px(round(fs, 2)),
             'line-height': f'{auto_lh}px' if lh == 'a' and auto_lh else _lh(lh, fs),
             'letter-spacing': _ls(ls), 'color': col}
