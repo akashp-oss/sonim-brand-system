@@ -33,37 +33,38 @@ def post(n, key, label, headline, line, pos='50% 50%', hsize=56):
                                    f'Post {n} · landscape', 'land')))
 
 
-# Copy in the style of the brief's reference samples: a short two-beat headline, one spec line.
-# Facts are the brief's own; no "Sonim is…" openers.
+# Copy: the brief's own phrases (cut, never rewritten) in the voice of the approved posts
+# ("Built for the job.", "Heard over the noise.", "Large, tactile keys", "100 dB+ dual front speakers").
+# The brief's sample images were references only. No "Sonim is…" openers.
 post(1, 'intro', 'Rugged Performance Standards',
      'Your device can’t be\n**the weak link.**',
      '12 benchmarks for durability and endurance, shaped by more than a decade of real-world feedback.', '50% 45%')
 post(2, 'water', 'Waterproof',
-     'Severe weather moves in.\n**The mission doesn’t stop.**',
-     'IPX8: withstands freshwater submersion up to 6.5 feet for 30 minutes.', '45% 55%', hsize=48)
+     'Severe weather\nmoves in.\n**The mission\ndoesn’t stop.**',
+     'IPX8: freshwater submersion up to 6.5 feet for 30 minutes.', '45% 55%', hsize=48)
 post(3, 'temp', 'Extreme temperatures',
-     'Freezing cold. Intense heat.\n**Still on the job.**',
-     'Fully operational from -4°F to 131°F, with a 4900mAh quick-charge battery for long days.', '45% 50%', hsize=48)
+     'Ready for\n**the extremes.**',
+     'Fully operational from -4°F to 131°F, with a 4900mAh Li-Ion quick-charge battery.', '45% 50%')
 post(4, 'glove', 'Glove-friendly display',
-     'Gloves on.\n**Work on.**',
-     'Large, glove-friendly keys keep you connected without removing your gear.', '55% 50%')
+     'Gloves on.\n**Communication\nstays simple.**',
+     'Large, glove-friendly physical keys, so teams don’t stop to remove their protective gear.', '55% 50%', hsize=48)
 post(5, 'dust', 'Dust protection',
-     'Keep dust out.\n**Keep work moving.**',
+     'Keep the\n**dust out.**',
      'IP6X-rated protection. Completely dust-tight.', '60% 50%')
 post(6, 'drop', 'Drop resistant',
-     'Drop it.\n**Keep working.**',
+     'Built to\n**take the fall.**',
      'Drop-resistant up to 2 meters (6.5 feet) onto concrete.', '50% 30%')
 post(7, 'audio', 'Extra-loud audio',
-     'Loud site.\n**Louder audio.**',
-     '100dB+ speaker and noise cancellation cut through engines and machinery.', '30% 50%')
+     'Heard\n**over the noise.**',
+     '100 dB+ speaker performance with noise cancellation for loud, clear audio.', '30% 50%')
 post(9, 'shock', 'Shocks and vibration',
-     'Rough roads.\n**Steady connection.**',
-     'Withstands shocks up to 30G and vibration from 5Hz to 500Hz.', '50% 50%')
+     'Stays strong\n**when the job\ngets rough.**',
+     'Withstands sudden shocks up to 30G and vibration from 5Hz to 500Hz.', '50% 50%', hsize=48)
 post(10, 'puncture', 'Puncture resistant',
-     'Knocks happen.\n**It holds up.**',
-     'Gorilla Glass lens and hardened rubber housing withstand impacts up to 4J.', '50% 50%')
+     'Protection\n**where it counts.**',
+     'A Gorilla Glass lens and hardened rubber housing withstand impacts up to 4J.', '50% 50%')
 post(11, 'chem', 'Oil and chemical resistant',
-     'Ready for\nthe mess.\n**Ready for\nthe next call.**',
+     'Made for\n**the realities\nof the job.**',
      'Resists petroleum oils and cleaning solvents.', '60% 50%', hsize=48)
 post(12, 'pressure', 'Pressure resistant',
      'Built to take\nthe pressure.\n**Literally.**',
