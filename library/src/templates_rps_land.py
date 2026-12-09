@@ -43,11 +43,11 @@ post(2, 'water', 'Waterproof',
      'Severe weather\nmoves in.\n**The mission\ndoesn’t stop.**',
      'IPX8: freshwater submersion up to 6.5 feet for 30 minutes.', '45% 55%', hsize=48)
 post(3, 'temp', 'Extreme temperatures',
-     'Ready for\n**the extremes.**',
-     'Fully operational from -4°F to 131°F, with a 4900mAh Li-Ion quick-charge battery.', '45% 50%')
+     'Freezing cold.\nIntense heat.\n**Ready for\nthe extremes.**',
+     'Fully operational from -4°F to 131°F, with a 4900mAh Li-Ion quick-charge battery.', '45% 50%', hsize=48)
 post(4, 'glove', 'Glove-friendly display',
-     'Gloves on.\n**Communication\nstays simple.**',
-     'Large, glove-friendly physical keys, so teams don’t stop to remove their protective gear.', '55% 50%', hsize=48)
+     'Gloves on.\n**Work on.**',
+     'Large, glove-friendly physical keys, so teams don’t stop to remove their protective gear.', '55% 50%')
 post(5, 'dust', 'Dust protection',
      'Keep the\n**dust out.**',
      'IP6X-rated protection. Completely dust-tight.', '60% 50%')
@@ -55,7 +55,7 @@ post(6, 'drop', 'Drop resistant',
      'Built to\n**take the fall.**',
      'Drop-resistant up to 2 meters (6.5 feet) onto concrete.', '50% 30%')
 post(7, 'audio', 'Extra-loud audio',
-     'Heard\n**over the noise.**',
+     'Loud site.\n**Louder audio.**',
      '100 dB+ speaker performance with noise cancellation for loud, clear audio.', '30% 50%')
 post(9, 'shock', 'Shocks and vibration',
      'Stays strong\n**when the job\ngets rough.**',
