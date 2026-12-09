@@ -358,6 +358,13 @@ def _format_of(sid, h):
     if hh >= w * 1.6: return 'stories'
     if w > hh * 1.3: return 'social'
     return 'ig'
+# RPS social series: one set with two versions (V2 landscape, one post per standard; V1 the earlier 4:5 portrait posts),
+# shown under Landscape posts with a version dropdown
+import templates_rps_land as TRL
+_rps_v1 = [x for x in F if x[0] == 'rps']
+F = [x for x in F if x[0] != 'rps']
+F.extend(('social', h) for _, h in TW._versioned('rps', 'Rugged Performance Standards · social series',
+         [('V2', 'landscape, one post per standard', TRL.F), ('V1', '4:5 portrait', _rps_v1)]))
 import templates_xp3_refresh as TX3   # XP3plus 5G device refresh series (Dec 2026)
 F.extend(TX3.F)
 _FOLD = {'radio', 'rps', 'xp3', 'xp5s', 'xppt', 'moments'}
