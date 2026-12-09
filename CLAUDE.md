@@ -48,7 +48,7 @@ Measured rules: **`docs/whitepaper-design-rules.md`** (page frame, type scale, c
   - To add a version: build its pages with `pages(...)` and add it to the set's list. **Never replace a version.**
 - **Library organization:** sections by format (Social posts, Carousels, Landscape posts, Stories…), not by product. There is a search box and a device filter (XP3plus 5G, XP5plus 5G, XP Pro, XP Pro Thermal, MegaConnect).
 - **Brand basics:**
-  - Akzidenz-Grotesk Pro only;
+  - Akzidenz-Grotesk Pro only, in every artwork, including imported client Figma posts (their Inter/Roboto/Arial/Alumni Sans map to Akzidenz in `templates_figma.py`, with narrow fonts scaled so the line breaks hold);
   - colours #CF102D, #000000, #E5ECEE, #FFFFFF (plus #515151 for lead and notes);
   - sentence case;
   - carrier names as text, no third-party logos unless supplied;
