@@ -358,6 +358,8 @@ def _format_of(sid, h):
     if hh >= w * 1.6: return 'stories'
     if w > hh * 1.3: return 'social'
     return 'ig'
+import templates_xp3_refresh as TX3   # XP3plus 5G device refresh series (Dec 2026)
+F.extend(TX3.F)
 _FOLD = {'radio', 'rps', 'xp3', 'xp5s', 'xppt', 'moments'}
 F = [(_format_of(s, h) if s in _FOLD else s, h) for s, h in F]
 _TITLES = {
