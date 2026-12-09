@@ -18,7 +18,7 @@ PHOTOS = {  # library/src/img/rpsl_<key>.jpg  <-  pexels.com/photo/<id>
 F = []
 
 
-def post(n, key, label, headline, line, pos='50% 50%', hsize=48):
+def post(n, key, label, headline, line, pos='50% 50%', hsize=56):
     inner = (photo(f'Photo · {label}', f'rpsl_{key}', PHOTO_L, 0, W - PHOTO_L, H, pos)
              + page_notch(X, 72)
              + stack('Text', [
@@ -33,36 +33,38 @@ def post(n, key, label, headline, line, pos='50% 50%', hsize=48):
                                    f'Post {n} · landscape', 'land')))
 
 
+# Copy in the style of the brief's reference samples: a short two-beat headline, one spec line.
+# Facts are the brief's own; no "Sonim is…" openers.
 post(1, 'intro', 'Rugged Performance Standards',
      'Your device can’t be\n**the weak link.**',
      '12 benchmarks for durability and endurance, shaped by more than a decade of real-world feedback.', '50% 45%')
 post(2, 'water', 'Waterproof',
-     'When severe weather moves in, **the mission doesn’t stop.**',
-     'With IPX8 protection, Sonim devices can withstand freshwater submersion up to 6.5 feet for 30 minutes.', '45% 55%')
+     'Severe weather moves in.\n**The mission doesn’t stop.**',
+     'IPX8: withstands freshwater submersion up to 6.5 feet for 30 minutes.', '45% 55%', hsize=48)
 post(3, 'temp', 'Extreme temperatures',
-     'Sonim is built\n**for the extremes.**',
-     'Fully operational from -4°F to 131°F, with a 4900mAh Li-Ion quick-charge battery supporting long days on the job.', '45% 50%')
+     'Freezing cold. Intense heat.\n**Still on the job.**',
+     'Fully operational from -4°F to 131°F, with a 4900mAh quick-charge battery for long days.', '45% 50%', hsize=48)
 post(4, 'glove', 'Glove-friendly display',
-     'When the job requires gloves, **communication still needs to be quick and simple.**',
-     'Large, glove-friendly physical keys make the device easier to operate while wearing heavy work gloves.', '55% 50%', hsize=38)
+     'Gloves on.\n**Work on.**',
+     'Large, glove-friendly keys keep you connected without removing your gear.', '55% 50%')
 post(5, 'dust', 'Dust protection',
-     'Sonim is built to\n**keep the dust out.**',
-     'With IP6X-rated protection, Sonim devices are completely dust-tight.', '60% 50%')
+     'Keep dust out.\n**Keep work moving.**',
+     'IP6X-rated protection. Completely dust-tight.', '60% 50%')
 post(6, 'drop', 'Drop resistant',
-     'Sonim is built to\n**take the fall.**',
-     'Impact-resistant construction designed to withstand drops of up to 2 meters (6.5 feet) onto concrete.', '50% 30%')
+     'Drop it.\n**Keep working.**',
+     'Drop-resistant up to 2 meters (6.5 feet) onto concrete.', '50% 30%')
 post(7, 'audio', 'Extra-loud audio',
-     'Sonim is built to\n**cut through the noise.**',
-     '100dB+ speaker performance and noise cancellation, designed to deliver loud, clear audio in demanding environments.', '30% 50%')
+     'Loud site.\n**Louder audio.**',
+     '100dB+ speaker and noise cancellation cut through engines and machinery.', '30% 50%')
 post(9, 'shock', 'Shocks and vibration',
-     'Engineered to stay strong **when the job gets rough.**',
-     'Designed to withstand sudden shocks of up to 30G and vibrations ranging from 5Hz to 500Hz.', '50% 50%')
+     'Rough roads.\n**Steady connection.**',
+     'Withstands shocks up to 30G and vibration from 5Hz to 500Hz.', '50% 50%')
 post(10, 'puncture', 'Puncture resistant',
-     'Sonim is built with\n**protection where it counts.**',
-     'A durable Gorilla Glass lens and hardened rubber housing are engineered to withstand impacts of up to 4J of energy.', '50% 50%')
+     'Knocks happen.\n**It holds up.**',
+     'Gorilla Glass lens and hardened rubber housing withstand impacts up to 4J.', '50% 50%')
 post(11, 'chem', 'Oil and chemical resistant',
-     'Sonim is built for\n**the realities of the job.**',
-     'Designed to resist petroleum oils and cleaning solvents.', '60% 50%')
+     'Ready for\nthe mess.\n**Ready for\nthe next call.**',
+     'Resists petroleum oils and cleaning solvents.', '60% 50%', hsize=48)
 post(12, 'pressure', 'Pressure resistant',
-     'Sonim is built to\n**take the pressure. Literally.**',
-     'Engineered to withstand loads of up to one metric ton.', '55% 60%')
+     'Built to take\nthe pressure.\n**Literally.**',
+     'Engineered to withstand loads up to one metric ton.', '55% 60%', hsize=48)
