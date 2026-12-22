@@ -339,6 +339,9 @@ SECTION_META.extend(TA.SECTION_META_EXTRA)
 # (the coded Inova paper, templates_healthcare.py, is replaced by the approved final V3: TW.INOVA)
 _last_wp = max(i for i, (s, _) in enumerate(F) if s == 'wp')
 F[_last_wp + 1:_last_wp + 1] = TW.VERSIONED['inova']
+# Reports (landscape long-form PDFs): the corporate sustainability report, client final V2.2
+F.extend(('report', h) for _, h in TW.VERSIONED['csr'])
+SECTION_META.append(('report', 'Reports', ''))
 
 # XP Pro Thermal blog covers (client feedback round: varied layouts, use-case photos, feature icons)
 import templates_blog as TB
@@ -371,6 +374,7 @@ _FOLD = {'radio', 'rps', 'xp3', 'xp5s', 'xppt', 'moments'}
 F = [(_format_of(s, h) if s in _FOLD else s, h) for s, h in F]
 _TITLES = {
     'wp': ('Whitepapers', 'Long-form print and PDF. 45 pt margins, 12-column grid, notch-anchored headlines.'),
+    'report': ('Reports', 'Landscape long-form PDFs such as the corporate sustainability report: client finals, reproduced page for page and fully editable.'),
     'slides': ('Presentations', '16:9 master slides: label, bold headline with a red key phrase, one idea per slide.'),
     'ig': ('Social posts', 'Single feed posts, 4:5 and square: campaign posts, product posts, series and client finals.'),
     'carousel': ('Carousels', 'Multi-slide document posts for LinkedIn and Instagram. Upload LinkedIn carousels as a PDF.'),
@@ -378,5 +382,5 @@ _TITLES = {
     'stories': ('Stories', '9:16 with platform safe zones: keep type and logo out of the top 250 px and bottom 340 px.'),
 }
 SECTION_META = [(sid, *_TITLES.get(sid, (t, i))) for sid, t, i in SECTION_META if sid not in _FOLD]
-_order = ['wp', 'slides', 'ig', 'carousel', 'social', 'stories']
+_order = ['wp', 'report', 'slides', 'ig', 'carousel', 'social', 'stories']
 SECTION_META.sort(key=lambda m: _order.index(m[0]) if m[0] in _order else len(_order))

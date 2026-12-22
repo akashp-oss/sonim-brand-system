@@ -92,7 +92,9 @@
       const cls=[...$('.wpdoc',ab).classList].find(c=>/^wp-/.test(c));
       const frames=$$('.frame').filter(x=>{ const w=$('.wpdoc',x); return w && w.classList.contains(cls); });
       const title=($('.frame-meta b',f).textContent||'Sonim white paper').split(' · ')[0];
-      const blob=await sonimWord.toWord(frames.map(x=>$('.wpdoc .page',x)||$('.wpdoc',x)), title);
+      const sets=[...new Set(frames.map(x=>x.closest('.docset')).filter(Boolean))], shown=sets.filter(d=>!d.classList.contains('show-all'));
+      shown.forEach(d=>d.classList.add('show-all'));   // collapsed pages are hidden; show them while their photos are measured
+      let blob; try{ blob=await sonimWord.toWord(frames.map(x=>$('.wpdoc .page',x)||$('.wpdoc',x)), title); } finally{ shown.forEach(d=>d.classList.remove('show-all')); }
       download(blob, 'Sonim_'+title.replace(/[^A-Za-z0-9]+/g,'_').replace(/_$/,'')+'.docx'); return 'Word file downloaded: '+frames.length+' pages of text, headings and photos.'; } finally{ done(); } },
     figma: async (ab,f)=>{ const done=prep(); try{ const json=sonimFigma.toFigma(ab);
       if(await copyText(json)) return 'Copied. In Figma run the Sonim plugin and press Ctrl/Cmd + V in its window.';

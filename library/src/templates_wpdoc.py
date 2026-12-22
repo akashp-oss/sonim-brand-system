@@ -41,7 +41,7 @@ def RESET(S): return (', '.join(f'{S} .{c}' for c in _SHARED)
          f'{S} img{{display:inline;max-width:100%}}{S} svg{{display:inline;overflow:hidden}}')
 def PLACE(S): return f'{S} .page{{margin:0;position:absolute;left:0;top:0}}'   # after the white paper rules (they set a screen margin)
 
-def pages(src_name, id_prefix, title, uses):
+def pages(src_name, id_prefix, title, uses, w=816, h=1056, client=False):
     S = f'.ab .wpdoc.wp-{id_prefix}'          # each paper's stylesheet only reaches its own pages
     html = open(WP / src_name).read().replace('{{LOGO}}', LOGO)
     html = re.sub(r'\{\{icon:([a-z0-9-]+)\}\}', lambda m: ICONS_ALL.get(m.group(1), m.group(0)), html)
@@ -63,8 +63,8 @@ def pages(src_name, id_prefix, title, uses):
     for n, sec in enumerate(re.findall(r'<section class="page[^"]*"[^>]*>.*?</section>', html, flags=re.S)):
         sec = re.sub(r'src="(assets/img/[^"]+)"', img, sec)
         aid, name, use = uses[n] if n < len(uses) else (f'p{n + 1}', f'Page {n + 1}', 'Interior page')
-        inner = f'{style if n == 0 else ""}<div class="wpdoc wp-{id_prefix} abs" data-name="Page" style="left:0;top:0;width:816px;height:1056px">{sec}</div>'
-        out.append(('wp', artboard(f'{id_prefix}-{aid}', f'{title} · {name}', 816, 1056, WHITE, inner, use, 'doc')))
+        inner = f'{style if n == 0 else ""}<div class="wpdoc wp-{id_prefix} abs" data-name="Page" style="left:0;top:0;width:{w}px;height:{h}px">{sec}</div>'
+        out.append(('wp', artboard(f'{id_prefix}-{aid}', f'{title} · {name}', w, h, WHITE, inner, use, 'doc', client)))
     return out, style
 
 EMS, _style = pages('Sonim_EMS_Whitepaper.html', 'ems', 'EMS white paper', [
@@ -120,6 +120,20 @@ INOVA, _style = pages('Sonim_Inova_Whitepaper.html', 'inova', 'Inova white paper
     ('about', 'About us', 'Approved V3')])
 INOVA = [(s, h.replace('<div class="wpdoc wp-inova abs"', _style + '<div class="wpdoc wp-inova abs"', 1) if i else h) for i, (s, h) in enumerate(INOVA)]
 
+# Corporate sustainability report 2026: the client's final V2.2 (reference/CSR Report 2026 V2.2), imported page for
+# page with pdf2html.py + fit_text.js. Landscape, 1088 x 612 (1 PDF unit = 1 px). The red hand-drawn underlines and
+# circles on key figures are part of the design (vectors), not review marks.
+_CSR_PAGES = ['Cover', 'Contents', 'Executive summary', '1 · About this report', 'Report profile', 'GRI statement of use',
+    '2 · Strategy and policy', 'Mission', 'Policy commitments', '3 · About Sonim and governance', '4 · Stakeholders',
+    'Material topics', '5 · Environmental responsibility', 'Environmental management', 'Energy, water and emissions',
+    'Climate targets', 'Environmental objectives', 'Materials and packaging', '6 · End-of-life and take-back',
+    '7 · Human rights', 'Raising concerns', '8 · Labor practices', 'Training and development', 'Diversity',
+    'Health and safety', '9 · Society', 'Business ethics', 'Responsible supply chain', 'Communities',
+    '10 · Product responsibility', '11 · Public access', 'Appendix A · GRI index', 'GRI index, continued']
+CSR, _style = pages('Sonim_CSR_Report_2026.html', 'csr', 'CSR report 2026',
+    [(f'p{i + 1:02d}', n, 'Client final V2.2') for i, n in enumerate(_CSR_PAGES)], w=1088, h=612, client=True)
+CSR = [(s, h.replace('<div class="wpdoc wp-csr abs"', _style + '<div class="wpdoc wp-csr abs"', 1) if i else h) for i, (s, h) in enumerate(CSR)]
+
 
 # ---------------------------------------------------------------- versioned document sets
 # Each white paper / case study is one set in the library: a cover card with a version dropdown that expands to all
@@ -137,5 +151,6 @@ DOCSETS = [
     ('ems', 'EMS white paper', [('V7', 'approved final', EMS)]),
     ('inova', 'Inova white paper', [('V3', 'approved final', INOVA)]),
     ('marathon', 'Case study · Marathon', [('V1', 'long-form case study', CS)]),
+    ('csr', 'Corporate sustainability report 2026', [('V2.2', 'client final', CSR)]),
 ]
 VERSIONED = {sid: _versioned(sid, t, v) for sid, t, v in DOCSETS}

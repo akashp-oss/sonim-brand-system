@@ -11,6 +11,10 @@
   - **V1:** the designer's version, imported from `reference/Radio Replacement Whitepaper V1/`.
   - All three use the same photos (`assets/img/rr2/`).
   - When the client sends a layout back, start from it and change only what they flag.
+- Corporate sustainability report 2026: `reference/CSR Report 2026 V2.2/` (client final, landscape 1088 × 612, live Akzidenz text).
+  - Imported page for page as `whitepaper/src/Sonim_CSR_Report_2026.html` (`make finals`: `pdf2html.py` + `fit_text.js`; the importer keeps any page size).
+  - In the library: **Reports** section, docset `csr` (`templates_wpdoc.py`, `client=True`).
+  - The red hand-drawn underlines and circles on key figures are part of the design, not review marks: keep them.
 - Social: `reference/figma-final/` (masters of the Figma posts).
 
 Measured rules: **`docs/whitepaper-design-rules.md`** (page frame, type scale, components). Read it before building any white paper, case study or other long-form print piece.

@@ -59,7 +59,11 @@
   }
   async function imageRun(img) {
     if (!img.naturalWidth) return null;
-    const r = img.getBoundingClientRect(); if (r.width < 120 || r.height < 60) return null;   // icons and logos stay out
+    // layout size in CSS px (not the zoomed screen size); pages of a collapsed set are hidden and measure 0 on screen
+    const cs = getComputedStyle(img), b = img.getBoundingClientRect();
+    const px = v => (v.endsWith('px') ? parseFloat(v) : 0);
+    const r = { width: px(cs.width) || b.width, height: px(cs.height) || b.height };
+    if (r.width < 120 || r.height < 60) return null;   // icons and logos stay out
     const k = Math.min(1, 1600 / img.naturalWidth), c = document.createElement('canvas');
     c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
     const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
