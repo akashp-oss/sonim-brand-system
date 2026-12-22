@@ -23,6 +23,7 @@ whitepaper:       ## PDFs for the white paper, blank template and design system
 	node whitepaper/scripts/render.js whitepaper/src/Sonim_Radio_Replacement_Whitepaper_V3.html whitepaper/dist/Sonim_Radio_Replacement_Whitepaper_V3.pdf
 	node whitepaper/scripts/paginate.js whitepaper/src/case-studies/disney-marathon.html
 	node whitepaper/scripts/render.js whitepaper/src/Sonim_CaseStudy_Disney_Marathon.html whitepaper/dist/Sonim_CaseStudy_Disney_Marathon.pdf
+	node whitepaper/scripts/render.js whitepaper/src/Sonim_CSR_Report_2026.html whitepaper/dist/Sonim_Corporate_Sustainability_Report_2026.pdf
 	node whitepaper/scripts/render.js whitepaper/src/whitepaper-template.html whitepaper/dist/Sonim_Whitepaper_Template_Blank.pdf
 	node whitepaper/scripts/render.js whitepaper/src/design-system.html whitepaper/dist/Sonim_Whitepaper_Design_System.pdf "" .sheet
 	rm -f whitepaper/src/*.built.html
@@ -34,6 +35,8 @@ finals:           ## re-import the approved Illustrator finals (reference/) as e
 	node whitepaper/scripts/fit_text.js whitepaper/src/Sonim_Inova_Whitepaper.html
 	python3.13 whitepaper/scripts/pdf2html.py "reference/Radio Replacement Whitepaper V1/Radio_Replacement_Whitepaper_V1.pdf" whitepaper/src/Sonim_Radio_Replacement_Whitepaper.html rr "Radio replacement — Sonim white paper"
 	node whitepaper/scripts/fit_text.js whitepaper/src/Sonim_Radio_Replacement_Whitepaper.html
+	python3.13 whitepaper/scripts/pdf2html.py "reference/CSR Report 2026 V2.2/Sonim_Corporate_Sustainability_Report_2026_V2.2.pdf" whitepaper/src/Sonim_CSR_Report_2026.html csr "Corporate sustainability report 2026 — Sonim"
+	node whitepaper/scripts/fit_text.js whitepaper/src/Sonim_CSR_Report_2026.html
 	python3.13 whitepaper/scripts/rr_page3.py whitepaper/src/Sonim_Radio_Replacement_Whitepaper.html
 
 editor:           ## whitepaper/dist/Sonim_EMS_Whitepaper_EDITOR.html
